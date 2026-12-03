@@ -1,0 +1,22 @@
+{{ define "main" }}
+<main class="page">
+  <article class="prose">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+    </header>
+    {{ .Content }}
+    {{- range hugo.Data.bookmarks.groups }}
+    <h2 id="{{ .id }}">{{ .name }}</h2>
+    <ul class="bm-list">
+      {{- range .items }}
+      <li>
+        <a href="{{ .url }}">{{ .title }}</a>
+        {{ with .note }}<span class="bm-note">{{ . }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </article>
+</main>
+{{ end }}

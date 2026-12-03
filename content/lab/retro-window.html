@@ -1,0 +1,29 @@
++++
+title = "Retro Window Experiment"
+date = 2026-12-02
+layout = "raw"
++++
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro Window Experiment — wesley.deal</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #008080; font-family: "MS Sans Serif", Tahoma, sans-serif; font-size: 13px; }
+  .win { width: min(420px, 92vw); background: #c0c0c0; border: 2px outset #fff; box-shadow: 2px 2px 0 #000; }
+  .bar { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: 700; padding: 4px 8px; display: flex; justify-content: space-between; }
+  .bar a { color: #fff; text-decoration: none; }
+  .body { padding: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="win">
+    <div class="bar"><span>retro-window.html</span><a href="/lab/">[x]</a></div>
+    <div class="body">
+      <p>This page uses <code>layout = "raw"</code> in Hugo—so it still appears in <code>/lab/</code> listings, while delivering 100% bespoke HTML with zero shared CSS or template wrapper.</p>
+      <p><a href="/">Return to wesley.deal</a></p>
+    </div>
+  </div>
+</body>
+</html>

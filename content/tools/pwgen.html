@@ -1,0 +1,22 @@
++++
+title = "Client-side Passphrase Generator"
+subtitle = "HTML page living directly inside content/tools/ with zero Markdown mangling"
+date = 2025-02-01
++++
+<p>This page is a raw <code>.html</code> file with Hugo frontmatter—it gets the shared breadcrumb titlebar and appears in section listings, while keeping full inline HTML/JS untouched.</p>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;">
+  <input id="pw-out" type="text" readonly style="flex:1;min-width:220px;padding:8px 10px;font-family:monospace;font-size:14px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;">
+  <button id="pw-btn" type="button" style="padding:8px 14px;border-radius:4px;border:1px solid var(--bar-bot);background:linear-gradient(180deg,var(--accent-2),var(--accent));color:var(--hover-ink);font-weight:700;cursor:pointer;">Generate</button>
+</div>
+<script>
+(function(){
+  const words = ["amber","anvil","birch","cedar","cobalt","flint","granite","harbor","juniper","lantern","maple","obsidian","pebble","quartz","ridge","slate","spruce","summit","timber","zenith"];
+  function gen(){
+    const buf = new Uint32Array(4);
+    crypto.getRandomValues(buf);
+    document.getElementById("pw-out").value = Array.from(buf, n => words[n % words.length]).join("-");
+  }
+  document.getElementById("pw-btn").addEventListener("click", gen);
+  gen();
+})();
+</script>

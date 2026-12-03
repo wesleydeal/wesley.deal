@@ -1,0 +1,16 @@
+groups:
+  - id: ui-history
+    name: UI & Computing History
+    items:
+      - title: MacThemes Garden
+        url: https://macthemes.garden/
+        note: Archive of classic Mac OS X visual themes and interface craft.
+      - title: Webamp Skin Museum
+        url: https://skins.webamp.org/
+        note: Thousands of playable Winamp 2.x skins—endless tactile UI inspiration.
+  - id: systems
+    name: Systems & Infrastructure
+    items:
+      - title: Year of the Linux Desktop
+        url: https://yearofthelinuxdesktop.net/
+        note: Thorough tracking of the remaining rough edges on desktop Linux.

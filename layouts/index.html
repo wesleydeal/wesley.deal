@@ -1,0 +1,53 @@
+{{ define "main" }}
+<div class="panes">
+  <main class="main">
+    <header class="hero">
+      <svg class="hero-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 132" fill="none" aria-label="WD Colophon">
+        <g stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3">
+          <path d="M20.5 22 L90 22 A44 44 0 0 1 90 110 L47 110" stroke-width="6"/>
+          <path d="M24 22 L50 110 L78 46 L106 110 L134 22" stroke-width="7.2"/>
+        </g>
+      </svg>
+      <div>
+        <h1>Wesley Deal</h1>
+        <div class="sub">Information Systems Engineer</div>
+        <p>It's a pleasure to meet you! I build and maintain campus networks, Linux and Windows-backed infrastructure, leveraging automation and broad industry knowledge. In my spare time, you might find me tinkering or hiking.</p>
+      </div>
+    </header>
+
+    <div class="section-bar"><h2>Recent Writing &amp; Utilities</h2></div>
+    <ul class="notes">
+      {{- range first 8 (where .Site.RegularPages "Section" "in" (slice "writing" "tools" "notes")) }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </main>
+
+  <aside class="sidebar">
+    <div class="group">
+      <div class="group-head">On this site</div>
+      <ul>
+        <li><a href="/writing/"><span class="link-l">Writing</span><span class="tag">Essays</span></a></li>
+        <li><a href="/tools/"><span class="link-l">Tools</span><span class="tag">Utilities</span></a></li>
+        <li><a href="/lab/"><span class="link-l">Lab</span><span class="tag">Play</span></a></li>
+        <li><a href="/notes/"><span class="link-l">Notes</span><span class="tag">Garden</span></a></li>
+        <li><a href="/bookmarks/"><span class="link-l">Bookmarks</span><span class="tag">Links</span></a></li>
+        <li><a href="/now/"><span class="link-l">Now</span><span class="tag">Current</span></a></li>
+        <li><a href="/archive/"><span class="link-l">Archive</span><span class="tag">Mirrors</span></a></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <div class="group-head">Elsewhere</div>
+      <ul>
+        <li><a href="https://github.com/wesleydeal"><span class="link-l">GitHub</span><span class="tag">@wesleydeal</span></a></li>
+        <li><a href="https://linkedin.com/in/wesleydeal"><span class="link-l">LinkedIn</span><span class="tag">Profile</span></a></li>
+        <li><a href="mailto:{{ .Site.Params.email }}"><span class="link-l">Email</span><span class="tag">Direct</span></a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{{ end }}

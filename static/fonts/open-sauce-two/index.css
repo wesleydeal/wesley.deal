@@ -1,0 +1,99 @@
+/* Open Sauce Two — upstream TTFs from marcologous/Open-Sauce-Fonts */
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("./OpenSauceTwo-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("./OpenSauceTwo-LightItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./OpenSauceTwo-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./OpenSauceTwo-Italic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./OpenSauceTwo-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./OpenSauceTwo-MediumItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./OpenSauceTwo-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./OpenSauceTwo-SemiBoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./OpenSauceTwo-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./OpenSauceTwo-BoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./OpenSauceTwo-ExtraBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./OpenSauceTwo-ExtraBoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("./OpenSauceTwo-Black.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Two";
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url("./OpenSauceTwo-BlackItalic.ttf") format("truetype");
+}

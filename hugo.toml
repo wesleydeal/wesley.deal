@@ -1,0 +1,23 @@
+baseURL = "https://wesley.deal/"
+locale = "en-us"
+title = "wesley.deal"
+
+[security]
+allowContent = ['^text/markdown$', '^text/html$']
+
+[params]
+author = "Wesley Deal"
+email = "hello@wesley.deal"
+defaultPalette = "gmk-jamon"
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.highlight]
+noClasses = false
+style = "monokailight"
+
+[outputs]
+home = ["HTML", "RSS"]
+section = ["HTML", "RSS"]
+page = ["HTML"]
