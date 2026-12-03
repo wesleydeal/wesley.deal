@@ -1,55 +1,74 @@
 {{ define "main" }}
-<main class="page">
-  <article class="prose">
-    <header class="page-head">
-      <h1>{{ .Title }}</h1>
-      {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
-    </header>
-    {{ .Content }}
-    {{- with hugo.Data.bookmarks.groups }}
-    <nav class="bm-toc" aria-label="Bookmark sections">
-      {{- range . }}
-      <a href="#{{ .id }}">{{ .name }}</a>
+{{- $groups := hugo.Data.bookmarks.groups -}}
+<div class="page-panes">
+  <main class="page">
+    <article class="prose">
+      <header class="page-head">
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+      </header>
+      {{ .Content }}
+      {{- range $groups }}
+      <h2 id="{{ .id }}">{{ .name }}</h2>
+      {{- with .intro }}
+      <p class="bm-intro">{{ . | markdownify }}</p>
       {{- end }}
-    </nav>
-    {{- range . }}
-    <h2 id="{{ .id }}">{{ .name }}</h2>
-    {{- with .intro }}
-    <p class="bm-intro">{{ . | markdownify }}</p>
-    {{- end }}
-    {{- with .items }}
-    <ul class="bm-list">
-      {{- range . }}
-      <li>
-        {{- if .links -}}
-          {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
-          {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
-        {{- else -}}
-          <a href="{{ .url }}">{{ .title }}</a>
-        {{- end -}}
-        {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
-      </li>
+      {{- with .items }}
+      <ul class="bm-list">
+        {{- range . }}
+        <li{{ if not .note }} class="bm-single"{{ end }}>
+          <span class="bm-title">
+            {{- if .links -}}
+              {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
+              {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
+            {{- else -}}
+              <a href="{{ .url }}">{{ .title }}</a>
+            {{- end -}}
+          </span>
+          {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
       {{- end }}
-    </ul>
-    {{- end }}
-    {{- range .subgroups }}
-    <h3 id="{{ .id }}" class="bm-subhead">{{ .name }}</h3>
-    <ul class="bm-list">
-      {{- range .items }}
-      <li>
-        {{- if .links -}}
-          {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
-          {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
-        {{- else -}}
-          <a href="{{ .url }}">{{ .title }}</a>
-        {{- end -}}
-        {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
-      </li>
+      {{- range .subgroups }}
+      <h3 id="{{ .id }}" class="bm-subhead">{{ .name }}</h3>
+      <ul class="bm-list">
+        {{- range .items }}
+        <li{{ if not .note }} class="bm-single"{{ end }}>
+          <span class="bm-title">
+            {{- if .links -}}
+              {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
+              {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
+            {{- else -}}
+              <a href="{{ .url }}">{{ .title }}</a>
+            {{- end -}}
+          </span>
+          {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
       {{- end }}
-    </ul>
-    {{- end }}
-    {{- end }}
-    {{- end }}
-  </article>
-</main>
+      {{- end }}
+    </article>
+  </main>
+  {{- with $groups }}
+  <aside class="rail rail--toc-first" aria-label="Bookmark sections">
+    <div class="rail-inner">
+      <section class="rail-group">
+        <div class="group-head">Sections</div>
+        <nav class="rail-toc">
+          <ul>
+            {{- range . }}
+            <li><a href="#{{ .id }}">{{ .name }}</a></li>
+            {{- end }}
+          </ul>
+        </nav>
+      </section>
+    </div>
+    <div class="rail-colophon" aria-hidden="true">
+      {{ partial "monogram.html" "rail-mark" }}
+    </div>
+  </aside>
+  {{- end }}
+</div>
 {{ end }}
