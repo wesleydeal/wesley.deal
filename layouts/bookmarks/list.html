@@ -6,16 +6,49 @@
       {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
     </header>
     {{ .Content }}
-    {{- range hugo.Data.bookmarks.groups }}
+    {{- with hugo.Data.bookmarks.groups }}
+    <nav class="bm-toc" aria-label="Bookmark sections">
+      {{- range . }}
+      <a href="#{{ .id }}">{{ .name }}</a>
+      {{- end }}
+    </nav>
+    {{- range . }}
     <h2 id="{{ .id }}">{{ .name }}</h2>
+    {{- with .intro }}
+    <p class="bm-intro">{{ . | markdownify }}</p>
+    {{- end }}
+    {{- with .items }}
     <ul class="bm-list">
-      {{- range .items }}
+      {{- range . }}
       <li>
-        <a href="{{ .url }}">{{ .title }}</a>
-        {{ with .note }}<span class="bm-note">{{ . }}</span>{{ end }}
+        {{- if .links -}}
+          {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
+          {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
+        {{- else -}}
+          <a href="{{ .url }}">{{ .title }}</a>
+        {{- end -}}
+        {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
       </li>
       {{- end }}
     </ul>
+    {{- end }}
+    {{- range .subgroups }}
+    <h3 id="{{ .id }}" class="bm-subhead">{{ .name }}</h3>
+    <ul class="bm-list">
+      {{- range .items }}
+      <li>
+        {{- if .links -}}
+          {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
+          {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
+        {{- else -}}
+          <a href="{{ .url }}">{{ .title }}</a>
+        {{- end -}}
+        {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- end }}
     {{- end }}
   </article>
 </main>
