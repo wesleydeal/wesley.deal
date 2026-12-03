@@ -1,0 +1,18 @@
+{{- $resume := hugo.Data.resume -}}
+{{- $default := $resume.default_variant | default "general" -}}
+{{- range $resume.variants -}}
+  {{- if ne .id $default -}}
+    {{- $.AddPage (dict
+      "kind" "page"
+      "path" .id
+      "title" (printf "%s — Resume (%s)" $resume.name .label)
+      "type" "resume"
+      "params" (dict
+        "variant" .id
+        "variantLabel" .label
+        "isDefault" false
+        "listed" (.listed | default false)
+      )
+    ) -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,235 @@
+{{- $r := hugo.Data.resume -}}
+{{- $v := .Params.variant | default ($r.default_variant | default "general") -}}
+{{- $default := $r.default_variant | default "general" -}}
+{{- $listed := where $r.variants "listed" true -}}
+{{- $isListed := .Params.listed | default false -}}
+{{- $allIds := slice -}}
+{{- range $r.variants }}{{ $allIds = $allIds | append .id }}{{ end -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }}</title>
+<script>document.documentElement.classList.add("has-js");</script>
+{{- if .Params.isDefault }}
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var v = q.get("variant");
+  var known = {{ $allIds | jsonify | safeJS }};
+  if (v && v !== {{ $default | jsonify | safeJS }} && known.indexOf(v) !== -1) {
+    q.delete("variant");
+    var qs = q.toString();
+    location.replace("/resume/" + encodeURIComponent(v) + "/" + (qs ? "?" + qs : ""));
+  }
+})();
+</script>
+{{- end }}
+<link rel="stylesheet" href="/fonts/stix-two-text/index.css">
+<link rel="stylesheet" href="/fonts/open-sauce-two/index.css">
+<link rel="stylesheet" href="/css/resume.css">
+</head>
+<body>
+
+<a class="home-corner" href="/" title="Back to wesley.deal">
+  <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11.8 11.8L4.2 4.2M4.2 10.2V4.2H10.2"/>
+  </svg>
+  <span>Home</span>
+</a>
+
+<div class="sheet-wrap">
+  {{- if and $isListed (gt (len $listed) 1) }}
+  <nav class="res-tabs" aria-label="Resume variants">
+    {{- range $i, $item := $listed }}
+      {{- $href := cond (eq $item.id $default) "/resume/" (printf "/resume/%s/" $item.id) -}}
+      <a class="res-tab{{ if eq $item.id $v }} is-active{{ end }}" style="--tab-z: {{ sub 20 $i }}" href="{{ $href }}"{{ if eq $item.id $v }} aria-current="page"{{ end }}>
+        <span class="res-tab-inner">
+          {{- if eq $item.id "security" }}
+          <svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.2L13 4.2v3.6c0 3.1-2.1 5.3-5 6.2-2.9-.9-5-3.1-5-6.2V4.2L8 2.2z" fill="currentColor" fill-opacity="0.14"/>
+          </svg>
+          {{- else if eq $item.id "neteng" }}
+          <svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="3.8" r="1.7" fill="currentColor" fill-opacity="0.18"/>
+            <circle cx="3.6" cy="12" r="1.7" fill="currentColor" fill-opacity="0.18"/>
+            <circle cx="12.4" cy="12" r="1.7" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M8 5.5v2.7M8 8.2L4.7 10.7M8 8.2l3.3 2.5"/>
+          </svg>
+          {{- else }}
+          <svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2.5h5.2L12.5 5.8V13.5H4z" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M9 2.5v3.5h3.5M6 8.5h4.5M6 11h3"/>
+          </svg>
+          {{- end }}
+          <span>{{ $item.label }}</span>
+        </span>
+      </a>
+    {{- end }}
+  </nav>
+  {{- end }}
+
+  <main class="sheet" id="resume-sheet">
+    <div class="page-guides" id="page-guides" aria-hidden="true"></div>
+    <header>
+      <div>
+        <h1>{{ $r.name }}</h1>
+        <div class="contact">
+          <a href="mailto:{{ $r.email }}">{{ $r.email }}</a>
+          &nbsp;·&nbsp;
+          <a href="https://{{ $r.website }}"><span class="proto">https://</span>{{ $r.website }}<span class="proto">/</span></a>
+          &nbsp;·&nbsp;
+          {{ $r.location }}
+        </div>
+      </div>
+      {{ partial "monogram.html" "mark" }}
+    </header>
+
+    <section>
+      <h2>Work Experience</h2>
+      {{- range $r.experience }}
+      <div class="job">
+        <div class="job-head">
+          <div><span class="job-title">{{ .title }}</span>, <span class="job-org">{{ .org }}</span></div>
+          <span class="dates">{{ .dates }}</span>
+        </div>
+        <ul>
+          {{- range .bullets }}
+            {{- $show := true -}}
+            {{- with .only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
+            {{- with .exclude }}{{ if in . $v }}{{ $show = false }}{{ end }}{{ end -}}
+            {{- if $show }}
+              {{- $txt := .text -}}
+              {{- with .variants }}{{ with index . $v }}{{ $txt = . }}{{ end }}{{ end -}}
+              <li>{{ $txt | markdownify }}</li>
+            {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </section>
+
+    <section>
+      <h2>Education &amp; Certifications</h2>
+      {{- range $r.education }}
+        {{- $show := true -}}
+        {{- with .only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
+        {{- with .exclude }}{{ if in . $v }}{{ $show = false }}{{ end }}{{ end -}}
+        {{- if $show }}
+        <div class="edu-entry">
+          <div class="edu-line">
+            <div><strong>{{ .title }}</strong>{{ with .org }}, {{ . }}{{ end }}</div>
+            <span class="dates">{{ .dates }}</span>
+          </div>
+          {{- with .note }}
+          <div class="edu-note">{{ . | markdownify }}</div>
+          {{- end }}
+        </div>
+        {{- end }}
+      {{- end }}
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <table class="spec-table">
+        {{- range $r.skills }}
+          {{- $show := true -}}
+          {{- with .only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
+          {{- with .exclude }}{{ if in . $v }}{{ $show = false }}{{ end }}{{ end -}}
+          {{- if $show }}
+            {{- $txt := .text -}}
+            {{- with .variants }}{{ with index . $v }}{{ $txt = . }}{{ end }}{{ end -}}
+            <tr>
+              <th>{{ .label }}</th>
+              <td>{{ $txt | markdownify }}</td>
+            </tr>
+          {{- end }}
+        {{- end }}
+      </table>
+    </section>
+
+    <footer>
+      <span>Revised {{ $r.revised }}</span>
+      <span>{{ $r.website }}/resume{{ if not .Params.isDefault }}/{{ $v }}{{ end }}</span>
+    </footer>
+  </main>
+</div>
+
+<div class="tool-dock js-only" role="toolbar" aria-label="Resume tools">
+  <div class="td-zoom" role="group" aria-label="Zoom">
+    <button type="button" class="td-btn td-ico-btn" id="rb-zoom-out" title="Zoom out" aria-label="Zoom out">
+      <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L13.8 13.8M5 7h4"/>
+      </svg>
+    </button>
+    <button type="button" class="td-btn td-zoom-val" id="rb-zoom-reset" title="Reset zoom">115%</button>
+    <button type="button" class="td-btn td-ico-btn" id="rb-zoom-in" title="Zoom in" aria-label="Zoom in">
+      <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L13.8 13.8M5 7h4M7 5v4"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="td-tune-wrap">
+    <button type="button" class="td-btn" id="rb-tune-toggle" aria-expanded="false" aria-controls="rb-tune-drawer">
+      <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+        <circle cx="5.5" cy="4.5" r="1.4" fill="var(--paper)"/>
+        <circle cx="10.5" cy="8" r="1.4" fill="var(--paper)"/>
+        <circle cx="6.5" cy="11.5" r="1.4" fill="var(--paper)"/>
+      </svg>
+      <span>Tune</span>
+    </button>
+    <div class="td-tune-drawer" id="rb-tune-drawer" role="region" aria-label="Layout and editing tools">
+      <div class="td-tune-head">
+        <span>Tune</span>
+        <span class="td-page-count" id="td-page-count">1 page</span>
+        <button type="button" class="td-tune-reset" id="rb-tune-reset">Reset</button>
+      </div>
+      <div class="td-tune-body">
+        <label class="td-edit-row">
+          <span class="td-edit-lbl">
+            <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11.2 2.4l2.4 2.4-7.8 7.8-3 .6.6-3 7.8-7.8z" fill="currentColor" fill-opacity="0.14"/>
+            </svg>
+            Edit text directly
+          </span>
+          <input type="checkbox" id="tune-editable">
+        </label>
+        <div class="td-sep"></div>
+        <label>
+          <span>Font size</span>
+          <span class="td-tune-ctrl"><input type="range" id="tune-size" min="8.4" max="10.8" step="0.1" value="9.6"><output id="tune-size-out">9.6pt</output></span>
+        </label>
+        <label>
+          <span>Line height</span>
+          <span class="td-tune-ctrl"><input type="range" id="tune-lh" min="1.2" max="1.55" step="0.02" value="1.38"><output id="tune-lh-out">1.38</output></span>
+        </label>
+        <label>
+          <span>Bullet gap</span>
+          <span class="td-tune-ctrl"><input type="range" id="tune-gap" min="0" max="5" step="0.5" value="2"><output id="tune-gap-out">2px</output></span>
+        </label>
+        <label>
+          <span>Section gap</span>
+          <span class="td-tune-ctrl"><input type="range" id="tune-sec" min="8" max="22" step="1" value="15"><output id="tune-sec-out">15px</output></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="td-btn td-primary" id="rb-print">
+    <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4.5 6V2.5h7V6"/>
+      <rect x="2.5" y="6" width="11" height="5" rx="1" fill="currentColor" fill-opacity="0.16"/>
+      <path d="M4.5 9.5h7v4h-7z" fill="var(--paper)" stroke="currentColor"/>
+    </svg>
+    <span>Print</span>
+  </button>
+</div>
+
+<script src="/js/palettes.js"></script>
+<script>WD_PALETTES.mount("royal-blue");</script>
+<script src="/js/resume.js"></script>
+</body>
+</html>
