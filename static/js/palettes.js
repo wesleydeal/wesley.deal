@@ -187,6 +187,15 @@
     document.querySelectorAll(".wd-pal-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.id === p.id);
     });
+    const activeSw = document.querySelector(".wd-pal-active-sw");
+    if (activeSw) {
+      activeSw.innerHTML = `<i style="background:${p.paper}"></i><i style="background:${p.ink}"></i><i style="background:${p.accent}"></i>`;
+    }
+    const toggleBtn = document.querySelector(".wd-pal-toggle");
+    if (toggleBtn) {
+      toggleBtn.title = `Theme: ${p.name}`;
+      toggleBtn.setAttribute("aria-label", `Change theme (current: ${p.name})`);
+    }
   }
 
   function mountSwitcher(defaultId) {
@@ -199,78 +208,127 @@
     style.textContent = `
       .wd-pal-wrap {
         position: fixed;
-        left: max(12px, env(safe-area-inset-left));
-        bottom: max(12px, env(safe-area-inset-bottom));
+        left: max(14px, env(safe-area-inset-left));
+        bottom: max(14px, env(safe-area-inset-bottom));
         z-index: 9999;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 13px;
+        font-family: "Open Sauce Two", "Segoe UI", Tahoma, sans-serif;
+        font-size: 12.5px;
         -webkit-tap-highlight-color: transparent;
       }
       .wd-pal-toggle {
-        background: #18191b;
-        color: #f4f2ec;
-        border: 1px solid rgba(255,255,255,0.22);
-        padding: 9px 14px;
-        min-height: 40px;
-        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, var(--paper) 0%, var(--surface) 100%);
+        border: 1px solid var(--rule);
+        padding: 7px;
+        border-radius: 5px;
         cursor: pointer;
-        font-weight: 600;
-        font-size: 13px;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+        box-shadow:
+          inset 0 1px 0 var(--highlight),
+          0 4px 12px rgba(0,0,0,0.22),
+          0 1px 3px rgba(0,0,0,0.12);
         touch-action: manipulation;
+        transition: border-color 0.14s ease, box-shadow 0.14s ease;
+      }
+      .wd-pal-toggle .wd-sw i {
+        width: 7px;
+        height: 16px;
+      }
+      .wd-pal-toggle:hover,
+      .wd-pal-wrap.open .wd-pal-toggle {
+        border-color: var(--accent);
+        box-shadow:
+          inset 0 1px 0 var(--highlight),
+          0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent),
+          0 5px 14px rgba(0,0,0,0.26);
       }
       .wd-pal-drawer {
         display: none;
         position: absolute;
         left: 0;
-        bottom: 48px;
-        width: min(250px, calc(100vw - 24px));
-        max-height: min(65vh, 420px);
+        bottom: 44px;
+        width: min(238px, calc(100vw - 28px));
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow:
+          inset 0 1px 0 var(--highlight),
+          0 12px 28px rgba(0,0,0,0.34),
+          0 2px 6px rgba(0,0,0,0.16);
+      }
+      .wd-pal-wrap.open .wd-pal-drawer {
+        display: block;
+      }
+      .wd-pal-head {
+        background: linear-gradient(
+          180deg,
+          var(--bar-top) 0%,
+          var(--bar-mid) 49%,
+          var(--bar-bot) 51%,
+          var(--bar-mid) 100%
+        );
+        color: var(--bar-ink);
+        padding: 6px 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-shadow: 0 1px 1px rgba(0,0,0,0.32);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+        border-bottom: 1px solid var(--bar-bot);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .wd-pal-list {
+        max-height: min(58vh, 340px);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
-        background: #18191b;
-        color: #f4f2ec;
-        border: 1px solid rgba(255,255,255,0.18);
-        border-radius: 8px;
-        padding: 8px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.42);
-      }
-      .wd-pal-wrap.open .wd-pal-drawer {
+        padding: 5px;
         display: grid;
         grid-template-columns: 1fr;
-        gap: 4px;
+        gap: 2px;
+        background: linear-gradient(180deg, var(--surface) 0%, var(--paper) 100%);
       }
       .wd-pal-btn {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         width: 100%;
-        min-height: 38px;
+        min-height: 33px;
         background: transparent;
-        color: #e6e4de;
+        color: var(--ink);
         border: 1px solid transparent;
-        border-radius: 5px;
-        padding: 7px 9px;
+        border-radius: 4px;
+        padding: 5px 8px;
         cursor: pointer;
         text-align: left;
-        font-size: 13px;
+        font: 500 12.5px/1.2 "Open Sauce Two", "Segoe UI", Tahoma, sans-serif;
         touch-action: manipulation;
       }
-      .wd-pal-btn:hover { background: rgba(255,255,255,0.08); }
+      .wd-pal-btn:hover {
+        background: var(--paper);
+        border-color: var(--rule);
+        box-shadow: inset 0 1px 0 var(--highlight);
+      }
       .wd-pal-btn.active {
-        background: rgba(255,255,255,0.15);
-        border-color: rgba(255,255,255,0.3);
-        font-weight: 600;
+        background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+        color: var(--hover-ink);
+        border-color: var(--bar-bot);
+        font-weight: 700;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
       }
       .wd-sw {
         display: inline-flex;
         border-radius: 2px;
         overflow: hidden;
-        border: 1px solid rgba(255,255,255,0.22);
+        border: 1px solid rgba(0,0,0,0.28);
+        box-shadow: 0 1px 0 rgba(255,255,255,0.24);
         flex-shrink: 0;
       }
-      .wd-sw i { display: block; width: 11px; height: 14px; }
+      .wd-sw i { display: block; width: 9px; height: 12px; }
       @media print { .wd-pal-wrap { display: none !important; } }
     `;
     document.head.appendChild(style);
@@ -279,18 +337,23 @@
     wrap.className = "wd-pal-wrap";
     wrap.innerHTML = `
       <div class="wd-pal-drawer" role="menu">
-        ${PALETTES.map(p => `
-          <button class="wd-pal-btn" type="button" data-id="${p.id}">
-            <span class="wd-sw">
-              <i style="background:${p.paper}"></i>
-              <i style="background:${p.ink}"></i>
-              <i style="background:${p.accent}"></i>
-            </span>
-            <span>${p.name}</span>
-          </button>
-        `).join("")}
+        <div class="wd-pal-head"><span>Appearance</span><span>${PALETTES.length} themes</span></div>
+        <div class="wd-pal-list">
+          ${PALETTES.map(p => `
+            <button class="wd-pal-btn" type="button" data-id="${p.id}">
+              <span class="wd-sw">
+                <i style="background:${p.paper}"></i>
+                <i style="background:${p.ink}"></i>
+                <i style="background:${p.accent}"></i>
+              </span>
+              <span>${p.name}</span>
+            </button>
+          `).join("")}
+        </div>
       </div>
-      <button class="wd-pal-toggle" type="button" aria-expanded="false">Palettes (${PALETTES.length})</button>
+      <button class="wd-pal-toggle" type="button" aria-expanded="false" aria-label="Change theme">
+        <span class="wd-sw wd-pal-active-sw"></span>
+      </button>
     `;
     document.body.appendChild(wrap);
 
