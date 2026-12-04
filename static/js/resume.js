@@ -96,8 +96,8 @@
   }
 
   const controls = [
-    { id: "tune-size", out: "tune-size-out", prop: "--res-size", unit: "pt", def: "9.6" },
-    { id: "tune-lh", out: "tune-lh-out", prop: "--res-lh", unit: "", def: "1.38" },
+    { id: "tune-size", out: "tune-size-out", prop: "--res-size", unit: "pt", def: "9" },
+    { id: "tune-lh", out: "tune-lh-out", prop: "--res-lh", unit: "", def: "1.46" },
     { id: "tune-gap", out: "tune-gap-out", prop: "--res-bullet-gap", unit: "px", def: "2" },
     { id: "tune-sec", out: "tune-sec-out", prop: "--res-sec-gap", unit: "px", def: "15" }
   ];

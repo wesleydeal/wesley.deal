@@ -13,8 +13,8 @@
   --hover-ink: #ffffff;
   --highlight: rgba(255, 255, 255, 0.75);
 
-  --res-size: 9.6pt;
-  --res-lh: 1.38;
+  --res-size: 9pt;
+  --res-lh: 1.46;
   --res-bullet-gap: 2px;
   --res-sec-gap: 15px;
   --zoom: 1;
@@ -48,7 +48,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 55%, var(--paper)) 100%);
-  font-family: "STIX Two Text", Georgia, serif;
+  font-family: "Open Sauce Two", "Segoe UI", sans-serif;
   color: var(--ink);
   font-size: var(--res-size);
   line-height: var(--res-lh);
@@ -77,7 +77,6 @@ body {
   gap: 6px;
   height: 34px;
   padding: 0 15px 0 11px;
-  font-family: "Open Sauce Two", "Segoe UI", Tahoma, sans-serif;
   font-size: 13.5px;
   font-weight: 700;
   line-height: 1;
@@ -126,7 +125,6 @@ body {
   margin-bottom: -1px;
   position: relative;
   z-index: 2;
-  font-family: "Open Sauce Two", "Segoe UI", Tahoma, sans-serif;
 }
 
 .res-tab {
@@ -226,7 +224,7 @@ body {
   position: relative;
   width: 8.5in;
   min-height: 11in;
-  padding: 0.52in 0.7in 0.44in;
+  padding: 0.47in 0.62in 0.39in;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 3px;
@@ -270,7 +268,6 @@ body {
   top: 4px;
   padding: 1px 6px;
   border-radius: 3px;
-  font-family: "Open Sauce Two", sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -296,7 +293,6 @@ body {
     inset 0 1px 0 var(--highlight),
     0 6px 18px rgba(0, 0, 0, 0.24),
     0 1px 3px rgba(0, 0, 0, 0.12);
-  font-family: "Open Sauce Two", "Segoe UI", Tahoma, sans-serif;
   font-size: 12px;
 }
 
@@ -435,7 +431,8 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 3px;
   padding: 1px 7px;
-  font: 600 10.5px/1.4 "Open Sauce Two", sans-serif;
+  font: inherit;
+  font-size: 10.5px;
   cursor: pointer;
 }
 
@@ -521,12 +518,20 @@ body {
 }
 
 /* Document typography & layout */
+header,
+h2,
+.job-head,
+.edu-entry,
+footer {
+  line-height: 1.38;
+}
+
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 21px;
 }
 
 .mark {
@@ -538,8 +543,7 @@ header {
 }
 
 h1 {
-  margin: 0 0 5px;
-  font-family: "Open Sauce Two", sans-serif;
+  margin: 0 0 8px;
   font-size: 22pt;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -547,13 +551,33 @@ h1 {
 }
 
 .contact {
-  font-family: "STIX Two Text", Georgia, serif;
-  font-size: 9.2pt;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.94em;
   color: var(--muted);
 }
 
+.contact > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.contact-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .contact a {
-  color: var(--ink);
+  color: inherit;
   text-decoration: none;
 }
 
@@ -562,19 +586,17 @@ h1 {
   text-decoration: underline;
 }
 
-.contact .proto {
-  color: var(--muted);
-  opacity: 0.68;
-}
-
 section {
   margin-bottom: var(--res-sec-gap);
 }
 
+section:last-of-type {
+  margin-bottom: 4px;
+}
+
 h2 {
   margin: 0 0 7px;
-  font-family: "Open Sauce Two", sans-serif;
-  font-size: 9.4pt;
+  font-size: 1.06em;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--accent);
@@ -593,7 +615,7 @@ h2::after {
 }
 
 .job {
-  margin-bottom: 10px;
+  margin-bottom: 13px;
 }
 .job:last-child { margin-bottom: 0; }
 
@@ -602,19 +624,18 @@ h2::after {
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 2.5px;
+  margin-bottom: 4px;
   break-after: avoid;
   page-break-after: avoid;
 }
 
-.job-title { font-weight: 700; font-size: 10.1pt; }
-.job-org { font-style: italic; color: var(--muted); }
+.job-title { font-weight: 700; }
 
 .dates {
-  font-style: italic;
-  font-size: 9pt;
+  font-size: 0.92em;
   color: var(--muted);
   white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 ul {
@@ -650,41 +671,37 @@ li::marker {
 }
 
 .edu-note {
-  margin-top: 1px;
-  font-size: 9pt;
+  margin-top: 2px;
+  font-size: 0.94em;
   color: var(--muted);
 }
 
-.spec-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 2px;
+.skills {
+  margin: 0;
 }
 
-.spec-table tr {
+.skill {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 7px;
   break-inside: avoid;
-  page-break-inside: avoid;
 }
 
-.spec-table tr:nth-child(odd) {
+.skill:nth-child(odd) {
   background: var(--surface);
 }
 
-.spec-table th,
-.spec-table td {
-  text-align: left;
-  vertical-align: baseline;
-  padding: 4.5px 7px;
-}
-
-.spec-table th {
-  width: 78px;
-  font-family: "Open Sauce Two", "Helvetica Neue", sans-serif;
-  font-size: 7.3pt;
+.skill dt {
+  font-size: 0.8em;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink);
+}
+
+.skill dd {
+  margin: 0;
 }
 
 footer {
@@ -692,7 +709,6 @@ footer {
   padding-top: 8px;
   display: flex;
   justify-content: space-between;
-  font-family: "Open Sauce Two", "Helvetica Neue", sans-serif;
   font-size: 7.5pt;
   color: var(--muted);
 }
@@ -703,7 +719,7 @@ footer {
     background: var(--paper);
     padding: 0;
     font-size: 14px;
-    line-height: 1.48;
+    line-height: 1.54;
   }
   .home-corner {
     position: fixed;
@@ -746,24 +762,14 @@ footer {
   h1 {
     font-size: 24px;
   }
-  .contact {
-    font-size: 13px;
-  }
-  .job-title {
-    font-size: 14.5px;
-  }
-  .dates,
-  .edu-note {
-    font-size: 12.5px;
-  }
   .job-head,
   .edu-line {
     flex-direction: column;
     gap: 1px;
   }
-  .spec-table th {
-    width: 74px;
-    font-size: 10.5px;
+  .skill {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
   .tool-dock {
     right: 12px;
@@ -774,10 +780,9 @@ footer {
 @media print {
   @page {
     size: letter;
-    margin: 0.52in 0.7in 0.44in;
+    margin: 0.47in 0.62in 0.39in;
   }
   :root {
-    --paper: #ffffff !important;
     --surface: #f1f0ec !important;
     --ink: #1d1e1f !important;
     --muted: #4b4c4d !important;
@@ -789,7 +794,9 @@ footer {
     margin: 0 !important;
     padding: 0 !important;
     min-height: 0 !important;
-    background: #fff !important;
+  }
+  :root[data-palette="infrared-dark"] {
+    --accent: #a4425e !important;
   }
   .home-corner,
   .res-tabs,
@@ -805,13 +812,17 @@ footer {
   }
   .sheet {
     width: auto;
-    min-height: calc(11in - 0.96in);
+    min-height: calc(11in - 0.86in);
     margin: 0;
     padding: 0;
     border: none;
     border-radius: 0;
     box-shadow: none !important;
-    background: #fff !important;
+  }
+  html,
+  body,
+  .sheet {
+    background: none !important;
   }
   .sheet.is-editing *:focus {
     outline: none !important;

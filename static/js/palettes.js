@@ -61,6 +61,26 @@
       backAccent: "#e9a1a1"
     },
     {
+      id: "infrared-dark",
+      name: "Infrared / Dark",
+      paper: "#291822",
+      surface: "#36232e",
+      ink: "#f8f0ee",
+      muted: "#cdb4bf",
+      rule: "#55404d",
+      accent: "#e9a1a1",
+      accent2: "#f3bdb9",
+      barTop: "#a6526d",
+      barMid: "#783148",
+      barBot: "#512536",
+      barInk: "#f8f0ee",
+      hoverInk: "#291822",
+      highlight: "rgba(255,255,255,0.08)",
+      backBg: "#20121b",
+      backInk: "#f8f0ee",
+      backAccent: "#e9a1a1"
+    },
+    {
       id: "forest-monograph",
       name: "Forest Monograph",
       paper: "#f6f4ee",
@@ -198,10 +218,10 @@
     }
   }
 
-  function mountSwitcher(defaultId) {
+  function mountSwitcher(defaultId, darkDefaultId = "slate-tangerine") {
     const params = new URLSearchParams(window.location.search);
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = params.get("palette") || (prefersDark ? "slate-tangerine" : (defaultId || "royal-blue"));
+    const initial = params.get("palette") || (prefersDark ? darkDefaultId : (defaultId || "royal-blue"));
     applyPalette(initial);
 
     const style = document.createElement("style");

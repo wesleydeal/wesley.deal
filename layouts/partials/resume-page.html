@@ -26,7 +26,6 @@
 })();
 </script>
 {{- end }}
-<link rel="stylesheet" href="/fonts/stix-two-text/index.css">
 <link rel="stylesheet" href="/fonts/open-sauce-two/index.css">
 <link rel="stylesheet" href="/css/resume.css">
 </head>
@@ -76,11 +75,26 @@
       <div>
         <h1>{{ $r.name }}</h1>
         <div class="contact">
-          <a href="mailto:{{ $r.email }}">{{ $r.email }}</a>
-          &nbsp;·&nbsp;
-          <a href="https://{{ $r.website }}"><span class="proto">https://</span>{{ $r.website }}<span class="proto">/</span></a>
-          &nbsp;·&nbsp;
-          {{ $r.location }}
+          <a href="mailto:{{ $r.email }}">
+            <svg class="contact-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <rect x="1.5" y="3" width="13" height="10" rx="1.2"/>
+              <path d="m2 4 6 5 6-5"/>
+            </svg>
+            {{ $r.email }}
+          </a>
+          <a href="https://{{ $r.website }}">
+            <svg class="contact-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="m6.5 4.5 2-2a3.54 3.54 0 0 1 5 5l-2 2M9.5 11.5l-2 2a3.54 3.54 0 0 1-5-5l2-2M6 10l4-4"/>
+            </svg>
+            {{ $r.website }}
+          </a>
+          <span>
+            <svg class="contact-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M13 6.25c0 3.15-5 8.25-5 8.25s-5-5.1-5-8.25a5 5 0 1 1 10 0Z"/>
+              <circle cx="8" cy="6.25" r="1.4"/>
+            </svg>
+            {{ $r.location }}
+          </span>
         </div>
       </div>
       {{ partial "monogram.html" "mark" }}
@@ -91,7 +105,7 @@
       {{- range $r.experience }}
       <div class="job">
         <div class="job-head">
-          <div><span class="job-title">{{ .title }}</span>, <span class="job-org">{{ .org }}</span></div>
+          <div><span class="job-title">{{ .title }}</span>, {{ .org }}</div>
           <span class="dates">{{ .dates }}</span>
         </div>
         <ul>
@@ -132,7 +146,7 @@
 
     <section>
       <h2>Technical Skills</h2>
-      <table class="spec-table">
+      <dl class="skills">
         {{- range $r.skills }}
           {{- $show := true -}}
           {{- with .only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
@@ -140,13 +154,13 @@
           {{- if $show }}
             {{- $txt := .text -}}
             {{- with .variants }}{{ with index . $v }}{{ $txt = . }}{{ end }}{{ end -}}
-            <tr>
-              <th>{{ .label }}</th>
-              <td>{{ $txt | markdownify }}</td>
-            </tr>
+            <div class="skill">
+              <dt>{{ .label }}</dt>
+              <dd>{{ $txt | markdownify }}</dd>
+            </div>
           {{- end }}
         {{- end }}
-      </table>
+      </dl>
     </section>
 
     <footer>
@@ -200,11 +214,11 @@
         <div class="td-sep"></div>
         <label>
           <span>Font size</span>
-          <span class="td-tune-ctrl"><input type="range" id="tune-size" min="8.4" max="10.8" step="0.1" value="9.6"><output id="tune-size-out">9.6pt</output></span>
+          <span class="td-tune-ctrl"><input type="range" id="tune-size" min="8.4" max="10.8" step="0.1" value="9"><output id="tune-size-out">9pt</output></span>
         </label>
         <label>
           <span>Line height</span>
-          <span class="td-tune-ctrl"><input type="range" id="tune-lh" min="1.2" max="1.55" step="0.02" value="1.38"><output id="tune-lh-out">1.38</output></span>
+          <span class="td-tune-ctrl"><input type="range" id="tune-lh" min="1.2" max="1.55" step="0.02" value="1.46"><output id="tune-lh-out">1.46</output></span>
         </label>
         <label>
           <span>Bullet gap</span>
@@ -229,7 +243,7 @@
 </div>
 
 <script src="/js/palettes.js"></script>
-<script>WD_PALETTES.mount("royal-blue");</script>
+<script>WD_PALETTES.mount("infrared", "infrared-dark");</script>
 <script src="/js/resume.js"></script>
 </body>
 </html>
