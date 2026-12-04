@@ -1,7 +1,8 @@
 +++
 title = "Password Generator"
-subtitle = "Generate 50 random passwords at a time, entirely in your browser."
+subtitle = "Generate secure random passwords on your device"
 date = 2025-02-21
+updated = 2026-12-04
 +++
 
 <link rel="stylesheet" href="/css/pwgen.css">
@@ -48,7 +49,7 @@ date = 2025-02-21
   <details>
     <summary>How the estimate works</summary>
     <p>Entropy is <var>length</var> × log₂(<var>alphabet size</var>). The estimate models an offline search for one password hashed with NTLM at 340.1 billion guesses per second. It divides the keyspace by two for an average search, then divides by the guess rate and 3,600 to get GPU-hours. Actual times depend on the hash and hardware. <a href="https://gist.github.com/Chick3nman/09bac0775e6393468c2925c1e1363d5c">RTX 5090 benchmark</a></p>
-    <p>Each batch uses fresh browser cryptographic randomness. Optional input samples stay in memory and are mixed into that randomness. The estimate counts only the generated character choices.</p>
+    <p>Each batch uses fresh browser cryptographic randomness, optionally mixed with entropy from your mouse movements.</p>
     <p>Current alphabet (<span id="pw-alphabet-size"></span> characters) <code id="pw-alphabet"></code></p>
   </details>
 </div>
