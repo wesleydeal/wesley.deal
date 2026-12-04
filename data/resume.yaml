@@ -1,0 +1,351 @@
+name: Wesley Deal
+email: resume@wesley.deal
+website: wesley.deal
+location: Sandy Springs, GA
+revised: December 2026
+default_variant: general
+variants:
+  - id: general
+    label: Systems / IT
+    listed: true
+  - id: devops
+    label: DevOps / SRE
+    listed: true
+  - id: security
+    label: Security
+    listed: true
+  - id: neteng
+    label: Networking
+    listed: true
+experience:
+  - title: IT Systems Engineer
+    org: Fellowship Christian School
+    dates: May 2017 – Present
+    bullets:
+      - order:
+          general: 1
+          devops: 4
+          security: 5
+          neteng: 5
+        text:
+          Own server infrastructure lifecycle (40 VMs across 6
+          Hyper-V/Proxmox hosts), managing patching, DNS/DHCP, and root cause
+          analysis; cut anticipated hardware and MS licensing costs by >60%
+          with right-sized procurement.
+        variants:
+          devops: Own bare-metal through container lifecycle across 39 VMs on 6
+            Hyper-V/Proxmox hosts and 3 Debian container hosts; cut physical
+            footprint 45% via virtualization and Linux adoption, limiting
+            Windows licensing to three EPYC all-flash hosts (~50% below
+            comparable Dell/HPE quotes).
+          security:
+            Overhauled legacy Windows server infrastructure (39 VMs across 6
+            hosts) via virtualization, standardized OS hardening, centralized
+            patching, and Linux adoption—cutting physical server footprint 45%
+            and limiting Windows licensing to three hosts.
+          neteng:
+            Own full-lifecycle server, storage, and network hardware from spec and
+            rack install to retirement (39 VMs across 6 hosts); cut server
+            footprint 45% and saved tens of thousands via three EPYC all-flash
+            hosts (~50% below comparable Dell/HPE quotes) and two surveillance
+            servers.
+      - order:
+          general: 2
+          devops: 6
+          security: 1
+        text:
+          Automated user provisioning and offboarding, syncing 1300+ users across
+          Active Directory, Entra ID, and Google Workspace using custom
+          PowerShell tooling with validation and recovery
+        variants:
+          security:
+            Automated identity lifecycle (provisioning, deprovisioning, group
+            policy alignment) for 1,300+ users across Active Directory, Entra
+            ID, and Google Workspace using hardened PowerShell tooling with
+            validation checks, failure recovery, and identity-collision
+            safeguards.
+        exclude:
+          - neteng
+      - order:
+          general: 3
+          security: 2
+        text: Administer and harden 1400+ endpoints (Windows, macOS, iPads,
+          Chromebooks) via Group Policy, Intune, and Mosyle, standardizing OS
+          deployments, patching, and software distribution.
+        variants:
+          security:
+            Hardened and administer ~1,400 endpoints (Windows, macOS, iPads,
+            Chromebooks) via Group Policy, Intune, and Mosyle, enforcing
+            certificate deployment, least privilege, Defender policies, and
+            checksum-verified Win32 packages.
+        exclude:
+          - devops
+          - neteng
+      - order:
+          general: 6
+          devops: 1
+        text:
+          Built a pyinfra-based configuration management system for managing
+          Debian-based Docker Compose container hosts, guarding services
+          behind an SSO-authenticated reverse proxy
+        variants:
+          devops:
+            Engineered an internal Python/pyinfra Infrastructure as Code (IaC) and
+            Docker Compose platform across 3 Debian container hosts, automating
+            host baselines, SSH/sudo reconciliation, local-build image
+            transfers, health checks, and secret delivery.
+        exclude:
+          - security
+          - neteng
+      - order:
+          general: 7
+          devops: 2
+        text:
+          Design and operate production Go services, notably an IT service desk with
+          AI-assisted intake (halving ticket resolution time YoY), a building
+          door-control service, and an OAuth 2.0 MCP server.
+        variants:
+          devops:
+            Migrated the internal helpdesk from Spiceworks/PHP/MySQL to a production
+            Go/PostgreSQL service on hardened minimal containers (Chainguard)
+            with durable job workers, automated backup sidecar, SLA tracking,
+            and AI intake—halving ticket resolution time year-over-year.
+        exclude:
+          - security
+          - neteng
+      - order:
+          devops: 3
+        text:
+          Architected a centralized Caddy/AuthCrunch SAML reverse proxy with per-app
+          isolated Docker networks fronting 6+ production Go/SQLite and Astro
+          services (door control, OAuth 2.0 MCP server, intranet KB); authored
+          internal app standards and review colleague-built services before
+          deployment.
+        only:
+          - devops
+      - order:
+          security: 3
+        text:
+          Architected a centralized Caddy/AuthCrunch Google Workspace SAML gateway
+          fronting 6+ internal web apps on isolated Docker networks, enforcing
+          centralized SSO authentication with zero published application host
+          ports.
+        only:
+          - security
+      - order:
+          security: 6
+        text:
+          Authored organizational AppSec standards and lead pre-deployment security
+          reviews for internal and colleague-built applications, enforcing
+          blast-radius assessments, non-root/read-only containers, and secure
+          coding controls.
+        only:
+          - security
+      - order:
+          security: 7
+        text:
+          "Built production Go services with defense-in-depth controls: an OAuth 2.0
+          + PKCE MCP server (rotating refresh tokens, AES-256-GCM credential
+          encryption) and a minimal-container helpdesk enforcing database-backed
+          RBAC, CSRF protection, and strict AI data boundaries."
+        only:
+          - security
+      - order:
+          general: 5
+          security: 4
+          neteng: 1
+        text:
+          Modernized campus networking across 18 HPE/Aruba switches and 46 Ruckus
+          wireless access points with redundancy, VLAN segmentation, Wi-Fi 6,
+          and 802.1X RADIUS; deployed NetBird as a zero-trust WireGuard VPN.
+        variants:
+          security:
+            Segmented campus networks across 18 switches and 46 wireless access
+            points with VLANs, inter-VLAN ACLs, and 802.1X RADIUS; deployed
+            self-hosted NetBird (WireGuard) mesh VPN with Duo OIDC SSO and
+            migrated FortiGate VPN from RADIUS to Duo SAML.
+          neteng:
+            "Architected and executed a campus-wide network overhaul across 18
+            managed switches and 46 wireless access points on refurbished
+            enterprise hardware (Cisco, Fortinet, HPE/Aruba, Ruckus): VLAN
+            segmentation, inter-VLAN ACLs, spanning tree (STP), link aggregation
+            (LACP), Wi-Fi 6, and 802.1X RADIUS."
+        exclude:
+          - devops
+      - order:
+          neteng: 2
+        text:
+          RF-tuned multi-building Ruckus high-density wireless deployments (minimum
+          data rates, 5GHz cell sizing, roaming stability) and led Tier-3
+          cross-layer root cause analysis, resolving campus Wi-Fi DHCP failures
+          traced to Hyper-V virtual switch TCP offloading (RSC).
+        only:
+          - neteng
+      - order:
+          neteng: 3
+        text:
+          Administer Fortinet FortiGate firewalls, DNS filtering, and DHCP/DNS;
+          migrated remote VPN from Duo RADIUS to Duo SAML SSO, deployed
+          self-hosted NetBird (WireGuard) mesh VPN with Duo OIDC and split DNS,
+          and run Caddy SAML ingress for container services.
+        only:
+          - neteng
+      - order:
+          general: 4
+          devops: 5
+          security: 8
+          neteng: 4
+        text:
+          Strengthened backup resilience and security posture via immutable Veeam
+          backups on Proxmox, Duo MFA/SSO, Defender, Graylog, centralized
+          patching, and pre-deployment AppSec reviews for internal and
+          colleague-built apps.
+        variants:
+          devops: Hardened operational reliability with immutable Veeam Hardened
+            Repository backups on Proxmox, LibreNMS/Graylog/Uptime Kuma
+            monitoring, Oxidized switch config backups, and pre-deployment
+            container-hardening reviews.
+          security:
+            Strengthened ransomware resilience and security operations via
+            immutable Veeam Hardened Repository backups on Proxmox, Duo MFA,
+            Microsoft Defender, Graylog log aggregation, centralized patching,
+            and version-controlled incident response and disaster recovery
+            playbooks.
+          neteng:
+            Operate LibreNMS network monitoring, Graylog syslog aggregation, and
+            Oxidized automated switch/router config backups; wrote Python
+            scripts to automate routine VLAN changes across managed switches.
+      - order:
+          devops: 7
+        text:
+          Deployed self-hosted NetBird (WireGuard) mesh VPN with Duo OIDC SSO and
+          split DNS, reproducible Win32 Intune packaging, and GitHub Actions
+          workflows for automated packaging and static site builds.
+        only:
+          - devops
+      - order:
+          general: 8
+          neteng: 6
+        text:
+          Built a version-controlled IT operations vault documenting architecture,
+          disaster recovery procedures, incident response playbooks, change
+          logs, and multi-year hardware lifecycle plans for IT staff and
+          leadership.
+        exclude:
+          - devops
+          - security
+  - title: IT Solutions Architect
+    org: Gtex Computers
+    dates: December 2015 – July 2017
+    bullets:
+      - text:
+          Planned, priced, pitched, and implemented hardware, software, and workflow
+          overhauls for small-business clients.
+      - text:
+          Installed and tuned Ubiquiti wireless networks at up to warehouse scale
+          for high reliability coverage.
+        variants:
+          neteng:
+            Designed, installed, and RF-tuned warehouse-scale Ubiquiti wireless
+            networks for high-density coverage, roaming stability, and
+            throughput.
+      - text:
+          Automated monthly PC maintenance with PowerShell, reducing
+          technician hands-on time by roughly 80%.
+      - text:
+          Developed a client ROI tracking portal for a legal firm, among other
+          web and software projects.
+        only: [general]
+education:
+  - title: B.Sc. in Information Technology
+    org: Kennesaw State University
+    dates: May 2023
+    note: Concentration in Cyber Operations Security; Minor in Computer Science;
+      *magna cum laude*
+  - title: CompTIA Security+
+    dates: April 2024 (Active)
+  - title: Cisco Certified Network Associate (CCNA)
+    org: Routing & Switching
+    dates: May 2022 (Inactive)
+    only:
+      - neteng
+skills:
+  - label: Systems & Infra
+    order:
+      general: 1
+      devops: 1
+      neteng: 2
+    text: Debian, Ubuntu, RHEL, Windows Server, Hyper-V, Proxmox/KVM, Docker,
+      Compose, pyinfra, Caddy, Veeam (Hardened Repository), Microsoft 365,
+      Google Workspace, Entra ID, Active Directory, Group Policy, Intune,
+      Mosyle, Defender, Duo SSO/MFA, PostgreSQL
+    variants:
+      devops:
+        Docker, Compose, Chainguard/distroless containers, pyinfra (IaC), GitHub
+        Actions, Debian/Ubuntu/RHEL, Proxmox/KVM, Hyper-V, PostgreSQL, SQLite,
+        Veeam (Immutable Backups), LibreNMS, Graylog, Uptime Kuma, Oxidized,
+        Entra ID, Intune
+      neteng:
+        Debian, Ubuntu, RHEL, Windows Server, Hyper-V, Proxmox/KVM, Docker,
+        Caddy, Veeam (Immutable Backups), Active Directory, Entra ID, Duo SSO,
+        DNS/DHCP, VoIP
+    exclude:
+      - security
+  - label: Networking
+    order:
+      general: 2
+      devops: 2
+      neteng: 1
+    text:
+      Cisco, Fortinet, HPE/Aruba, Ruckus, Ubiquiti; VLANs, inter-VLAN routing &
+      ACLs, 802.1X RADIUS, high-density Wi-Fi, NetBird (WireGuard), FortiGate
+      SAML/IPsec VPNs, LibreNMS, Graylog, Oxidized
+    variants:
+      devops: Caddy reverse proxy, SAML 2.0 / OAuth 2.0 / OIDC / JWT, NetBird
+        (WireGuard), Fortinet, Cisco, HPE/Aruba, Ruckus; VLANs, ACLs, DNS/DHCP,
+        TLS/ACME, split DNS, isolated container networking
+      neteng:
+        Cisco, Fortinet, HPE/Aruba, Brocade, Ruckus, Ubiquiti; 802.1X RADIUS,
+        STP, LACP, inter-VLAN routing & ACLs, high-density Wi-Fi RF tuning,
+        NetBird (WireGuard), FortiGate SAML/IPsec VPNs, LibreNMS, Graylog,
+        Oxidized
+    exclude:
+      - security
+  - label: Development
+    order:
+      general: 3
+      devops: 3
+      neteng: 3
+    text: Go, Python, PowerShell, Bash, SQL (Postgres/SQLite),
+      TypeScript/JavaScript, Astro, Git
+    variants:
+      devops: Go, Python, PowerShell, Bash, SQL (PostgreSQL/SQLite),
+        TypeScript/JavaScript, Astro, Git, REST / OAuth 2.0 / MCP APIs
+      neteng: Python, PowerShell, Git (VLAN automation, config backups, and
+        infrastructure tooling)
+    exclude:
+      - security
+  - label: IAM & Endpoints
+    order:
+      security: 1
+    text: Active Directory, Entra ID, Google Workspace, Duo SSO/MFA,
+      Caddy/AuthCrunch (SAML 2.0), OAuth 2.0/OIDC/PKCE, Group Policy, Intune,
+      Mosyle, Microsoft Defender.
+    only:
+      - security
+  - label: Infra & Network
+    order:
+      security: 2
+    text: Linux (Debian/RHEL), Windows Server, Docker hardening (Chainguard,
+      non-root, read-only rootfs), NetBird (WireGuard), Fortinet, Cisco, Ruckus;
+      VLANs/ACLs, 802.1X RADIUS, Graylog, Veeam (Immutable Backups)
+    only:
+      - security
+  - label: AppSec & Code
+    order:
+      security: 3
+    text: Go, Python, PowerShell, Bash, SQL; secure coding (RBAC, CSRF,
+      parameterized SQL, AES-256-GCM), threat modeling, pre-deployment AppSec
+      reviews, supply-chain vetting
+    only:
+      - security
