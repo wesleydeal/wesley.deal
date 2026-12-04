@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{- $groups := hugo.Data.bookmarks.groups -}}
+{{- $intro := .Content -}}
+<div class="page-panes">
+  <main class="page">
+    <article class="prose bm-directory">
+      <header class="page-head{{ if not (strings.TrimSpace (plainify $intro)) }} bm-head-no-intro{{ end }}">
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+      </header>
+      {{ $intro }}
+      {{- range $groups }}
+      <h2 class="bm-category" id="{{ .id }}">{{ .name }}</h2>
+      {{- with .intro }}
+      <p class="bm-intro">{{ . | markdownify }}</p>
+      {{- end }}
+      {{- with .items }}
+      {{ partial "bookmark-list.html" . }}
+      {{- end }}
+      {{- range .subgroups }}
+      <section class="bm-subgroup" aria-labelledby="{{ .id }}">
+        <h3 id="{{ .id }}" class="bm-subhead">{{ .name }}</h3>
+        {{ partial "bookmark-list.html" .items }}
+      </section>
+      {{- end }}
+      {{- end }}
+    </article>
+  </main>
+  {{- with $groups }}
+  <aside class="rail rail--toc-first" aria-label="Bookmark sections">
+    <div class="rail-inner">
+      <section class="rail-group">
+        <div class="group-head">Sections</div>
+        <nav class="rail-toc">
+          <ul>
+            {{- range . }}
+            <li><a href="#{{ .id }}">{{ .name }}</a></li>
+            {{- end }}
+          </ul>
+        </nav>
+      </section>
+    </div>
+    <div class="rail-colophon" aria-hidden="true">
+      {{ partial "monogram.html" "rail-mark" }}
+    </div>
+  </aside>
+  {{- end }}
+</div>
+{{ end }}

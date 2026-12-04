@@ -1,0 +1,55 @@
++++
+title = "Password Generator"
+subtitle = "Generate 50 random passwords at a time, entirely in your browser."
+date = 2025-02-21
++++
+
+<link rel="stylesheet" href="/css/pwgen.css">
+<div class="pwgen" id="pwgen">
+  <fieldset>
+    <legend>Password settings</legend>
+    <div class="pw-settings">
+      <div>
+        <div class="pw-length">
+          <label for="pw-length">Length</label>
+          <input id="pw-length" type="range" min="8" max="128" value="16">
+          <input id="pw-length-number" type="number" min="8" max="128" value="16" aria-label="Password length in characters">
+        </div>
+        <div class="pw-options">
+          <label><input id="pw-symbols" type="checkbox"> Symbols</label>
+          <label><input id="pw-ambiguous" type="checkbox"> Ambiguous characters</label>
+          <label><input id="pw-spaces" type="checkbox"> Spaces</label>
+          <label class="pw-mouse-entropy"><input id="pw-mix" type="checkbox" checked> Mix in mouse entropy</label>
+        </div>
+      </div>
+      <div id="pw-entropy-pad" class="pw-mouse-entropy">
+        <span>Move your cursor here to add entropy</span>
+        <small id="pw-samples">0 samples</small>
+      </div>
+    </div>
+  </fieldset>
+
+  <dl class="pw-stats">
+    <div><dt>Entropy per password</dt><dd id="pw-bits">—</dd></div>
+    <div><dt>Average GPU-hours to guess</dt><dd id="pw-hours">—</dd></div>
+  </dl>
+  <div class="pw-actions">
+    <button id="pw-generate" type="button">Generate more</button>
+    <div class="pw-feedback">
+      <small class="pw-copy-help">Select a password to copy.</small>
+      <span id="pw-status" role="status"></span>
+      <small id="pw-space-help" hidden>A middle dot (·) marks a space.</small>
+    </div>
+  </div>
+  <input id="pw-manual-copy" type="text" readonly hidden aria-label="Password for manual copy">
+  <ul id="pw-results" aria-label="Generated passwords"></ul>
+  <noscript><p>Enable JavaScript to generate passwords.</p></noscript>
+
+  <details>
+    <summary>How the estimate works</summary>
+    <p>Entropy is <var>length</var> × log₂(<var>alphabet size</var>). The estimate models an offline search for one password hashed with NTLM at 340.1 billion guesses per second. It divides the keyspace by two for an average search, then divides by the guess rate and 3,600 to get GPU-hours. Actual times depend on the hash and hardware. <a href="https://gist.github.com/Chick3nman/09bac0775e6393468c2925c1e1363d5c">RTX 5090 benchmark</a></p>
+    <p>Each batch uses fresh browser cryptographic randomness. Optional input samples stay in memory and are mixed into that randomness. The estimate counts only the generated character choices.</p>
+    <p>Current alphabet (<span id="pw-alphabet-size"></span> characters) <code id="pw-alphabet"></code></p>
+  </details>
+</div>
+<script src="/js/pwgen.js" defer></script>

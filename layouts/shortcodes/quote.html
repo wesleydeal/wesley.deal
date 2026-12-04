@@ -1,0 +1,6 @@
+<blockquote class="quote">
+  <p>{{ .Inner | markdownify }}</p>
+  {{- with .Get "author" }}
+  <cite>— {{ with $.Get "url" }}<a href="{{ . }}">{{ $.Get "author" }}</a>{{ else }}{{ . }}{{ end }}</cite>
+  {{- end }}
+</blockquote>

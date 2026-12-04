@@ -1,0 +1,4 @@
+{{- $artist := .Get "artist" -}}
+{{- $title := .Get "title" -}}
+{{- $url := .Get "url" -}}
+<li>{{ if $url }}<a href="{{ $url }}" rel="noopener">{{ end }}<span class="artist">{{ $artist }}</span> — <span class="track">{{ $title }}</span>{{ if $url }}</a>{{ end }}</li>

@@ -1,0 +1,20 @@
+<ul class="bm-list">
+  {{- range . }}
+  <li>
+    {{- if .links }}
+      {{- with .label }}<span class="bm-title bm-collection-title">{{ . }}</span>{{ end -}}
+      <span class="{{ if .label }}bm-collection-links{{ else }}bm-title{{ end }}">
+        {{- range $i, $link := .links -}}
+          {{- if $i }}, {{ end -}}
+          <a href="{{ $link.url }}">{{ $link.title }}</a>
+        {{- end -}}
+      </span>
+    {{- else }}
+      <a class="bm-title" href="{{ .url }}">{{ .title }}</a>
+    {{- end }}
+    {{- with .note -}}
+      <span class="bm-note"><span class="bm-note-separator" aria-hidden="true">&nbsp;•</span> {{ . | markdownify }}</span>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>

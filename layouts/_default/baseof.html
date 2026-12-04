@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}Wesley Deal — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+<link rel="stylesheet" href="/fonts/open-sauce-two/index.css">
+<link rel="stylesheet" href="/css/site.css">
+{{ range .AlternativeOutputFormats -}}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
+{{ end -}}
+</head>
+<body>
+<div class="frame">
+  {{ partial "titlebar.html" . }}
+  {{ block "main" . }}{{ end }}
+  <footer class="statusbar">
+    <span>{{ if .IsHome }}Revised <time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "January 2, 2006" }}</time>{{ else }}<a href="{{ with .Parent }}{{ .RelPermalink }}{{ else }}/{{ end }}">← Up</a>{{ end }}</span>
+    <span><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></span>
+  </footer>
+</div>
+<script src="/js/palettes.js"></script>
+<script>WD_PALETTES.mount("{{ .Params.palette | default .Site.Params.defaultPalette }}");</script>
+</body>
+</html>

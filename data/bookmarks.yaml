@@ -1,0 +1,336 @@
+groups:
+  - id: personal-sites
+    name: Personal Sites & Blogs
+    subgroups:
+      - id: web-blogs
+        name: Web & Design
+        items:
+          - title: taylor.town
+            url: https://taylor.town/
+          - title: Rachel Andrew
+            url: https://rachelandrew.co.uk/
+            note: Google technical writer.
+          - title: Mark Boulton
+            url: https://markboulton.co.uk/
+            note: Product designer.
+          - title: Aleksandr Hovhannisyan
+            url: https://www.aleksandrhovhannisyan.com/
+            note: "useful: [font fallbacks without layout shift](https://www.aleksandrhovhannisyan.com/blog/perfect-font-fallbacks/)"
+          - title: rsapkf
+            url: https://rsapkf.org/
+          - title: Amelia Wattenberger
+            url: https://wattenberger.com/
+            note: "Check out [fish eyes](https://wattenberger.com/thoughts/fish-eye)."
+          - title: Neil Panchal
+            url: https://neil.computer/
+          - title: Josh W. Comeau
+            url: https://www.joshwcomeau.com/
+            note: "Check out his guide to [hand-written SVGs](https://www.joshwcomeau.com/svg/friendly-introduction-to-svg/)."
+      - id: nix-retro
+        name: "*nix & Retro"
+        items:
+          - title: dade
+            url: https://0xda.de/blog/
+          - title: Vinc
+            url: https://vinc.cc/
+          - title: Nathan Lineback's Toasty Technology
+            url: https://toastytech.com/
+          - title: Ncommander's Tech Corner
+            url: https://casadevall.pro/
+            note: "See also his [YouTube channel](https://www.youtube.com/@NCommander/)."
+      - id: indie-web
+        name: Aesthetic & Indie Web
+        items:
+          - title: Poolsuite / Poolside FM
+            url: https://poolsuite.net/
+          - title: Windows 93
+            url: https://www.windows93.net/
+          - title: CoolModFiles
+            url: https://coolmodfiles.com/
+            note: "See also the [chiptune3.js demo](https://drsnuggles.github.io/chiptune/demo.html)."
+          - title: Cameron's World
+            url: https://www.cameronsworld.net/
+            note: A love letter to GeoCities.
+          - title: adryd
+            url: https://adryd.com/
+          - title: DIMDEN
+            url: https://dimden.dev/
+          - title: SYSTEM/LABYRINTH
+            url: https://syslbnth.neocities.org/
+          - title: neptune's save room
+            url: https://xpvm.net/
+          - title: corru observer
+            url: https://corru.observer/
+          - title: David Thorne's 27B/6
+            url: https://27bslash6.com/index.html
+            note: this guy's funny
+
+  - id: directories
+    name: Directories & Lists
+    items:
+      - label: Small Web Clubs
+        links:
+          - title: 250KB Club
+            url: https://250kb.club/
+          - title: 512KB Club
+            url: https://512kb.club/
+          - title: 1MB Club
+            url: https://1mb.club/
+      - label: Slash Pages
+        links:
+          - title: /now pages
+            url: https://nownownow.com/
+          - title: /uses pages
+            url: https://uses.tech/
+          - title: /about, /ideas, or /now
+            url: https://aboutideasnow.com/
+      - title: PersonalSit.es
+        url: https://personalsit.es/
+      - title: Web Desktops
+        url: https://simone.computer/#/webdesktops
+        note: Web desktops known to software engineer *Simone*.
+      - title: awesome-* on GitHub
+        url: https://github.com/sindresorhus/awesome#readme
+        note: Lists of lists.
+
+  - id: dev-design
+    name: Development & Design
+    subgroups:
+      - id: development
+        name: Development
+        items:
+          - title: The Grug Brained Developer
+            url: https://grugbrain.dev/
+            note: A layman's guide to thinking like the self-aware smol brained.
+          - title: Command-Line Interface Guidelines
+            url: https://clig.dev/
+          - title: Free for Developers
+            url: https://free-for.dev/
+            note: Tools and platforms with a free tier.
+          - title: CSS Context-Aware Colors
+            url: https://buttondown.com/cascade/archive/015-context-aware-colors/
+          - title: Visualizing algorithms for rate limiting
+            url: https://smudge.ai/blog/ratelimit-algorithms
+      - id: ui-themes
+        name: UI, Color & Themes
+        items:
+          - title: OKLCH
+            url: https://oklch.com/
+          - title: Selenized
+            url: https://github.com/jan-warchol/selenized
+            note: Syntax highlighting palette.
+          - title: Tempus
+            url: https://github.com/protesilaos/tempus-themes
+            note: Syntax highlighting themes.
+
+  - id: systems
+    name: Systems, Ops & Media
+    subgroups:
+      - id: infra
+        name: Infrastructure & Linux
+        items:
+          - title: Glory is only 11MB/sec away
+            url: https://thmsmlr.com/cheap-infra
+          - title: LowEndBox
+            url: https://lowendbox.com/
+            note: Promotions for cheap VPS, dedicated, and shared web hosting.
+          - title: Sad Servers
+            url: https://sadservers.com/
+          - title: Year of the Linux Desktop
+            url: https://yearofthelinuxdesktop.net/
+            note: Tracks what's still rough around the edges on desktop Linux.
+      - id: ops-humor
+        name: Stories & Humor
+        items:
+          - title: BOFH API
+            url: https://bombeck.io/projects/bastard-operator-from-hell-generator
+            note: "And the [excuse generator](https://it-excuse.bombeck.io/) using it."
+          - title: The case of the 500-mile email
+            url: https://www.ibiblio.org/harris/500milemail.html
+      - id: ffmpeg
+        name: FFmpeg
+        items:
+          - title: ffmpeg by example
+            url: https://ffmpegbyexample.com/
+          - title: FFmpeg Recipes
+            url: https://andy-preston.github.io/ffmpeg-recipes/
+          - title: FFmpeg Windows Builds
+            url: https://github.com/BtbN/FFmpeg-Builds/releases
+
+  - id: ui-emulation
+    name: UI History & Emulation
+    subgroups:
+      - id: ui-archives
+        name: Classic UI Archives
+        items:
+          - title: MacThemes Garden
+            url: https://macthemes.garden/
+            note: Archive of classic Mac OS X themes.
+          - title: Webamp Skin Museum
+            url: https://skins.webamp.org/
+            note: Thousands of playable Winamp 2.x skins.
+      - id: emulators
+        name: In-Browser Emulators
+        items:
+          - title: v86 by Fabian (copy.sh)
+            url: https://copy.sh/v86/
+            note: Runs a variety of OSes on an emulated P4-class machine in the browser.
+          - title: JSLinux by Fabrice Bellard
+            url: https://bellard.org/jslinux/
+            note: Emulates Windows 2000 impressively alongside RISC-V Linux.
+          - title: Infinite Mac
+            url: https://infinitemac.org/
+            note: Emulates Mac up to OS X Tiger.
+          - title: PCE.js by James Friend
+            url: https://jamesfriend.com.au/pce-js/
+            note: Emulates a Mac Plus, Atari ST, or IBM PC.
+          - title: MartyPC
+            url: https://martypc.net/
+            note: Cycle-accurate IBM PC 5150 emulator in the browser.
+
+  - id: typography
+    name: Typography
+    subgroups:
+      - id: type-tools
+        name: References & Tools
+        items:
+          - title: Modern Font Stacks
+            url: https://modernfontstacks.com/
+            note: System font stacks for the web, without any downloads.
+          - title: Matthew Butterick's Practical Typography
+            url: https://practicaltypography.com/
+            note: Good online book about the subject (though he is wrong about underlines).
+          - title: Variable Font Helper
+            url: https://variable-font-helper.web.app/
+            note: Select, compress, and self-host variable fonts from Google Fonts.
+      - id: type-collections
+        name: Collections
+        items:
+          - title: UNCUT
+            url: https://uncut.wtf/
+          - title: Fontesk
+            url: https://fontesk.com/
+          - title: The Ultimate Oldschool PC Font Pack
+            url: https://int10h.org/oldschool-pc-fonts/
+      - id: type-sans
+        name: Sans-serif
+        items:
+          - title: Alegreya Sans
+            url: https://fonts.google.com/specimen/Alegreya+Sans
+            note: Feels a bit older and more hand-etched than most sans-serifs.
+          - title: Marcellus
+            url: https://fonts.google.com/specimen/Marcellus
+            note: Trajan-esque title font with lowercase that feels a bit like Optima.
+          - title: Averia Sans
+            url: https://fonts.google.com/specimen/Averia+Sans+Libre
+            note: The average of every sans-serif on Dan Sayers' computer.
+          - title: National Park
+            url: https://nationalparktypeface.com/
+            note: Looks like router-cut signs with perfectly rounded ends.
+          - title: Rubik
+            url: https://fonts.google.com/specimen/Rubik
+            note: Rounded ends that feel more squircle than circle.
+          - title: Wolf Sans
+            url: https://fonts2u.com/wolf-sans-regular.font
+            note: Bears a striking resemblance to the legends on the IBM Model M keyboard.
+          - title: Nunito
+            url: https://fonts.google.com/specimen/Nunito
+            note: "Nicely balanced rounded sans-serif, as is its derivative [SN Pro](https://supernotes.app/open-source/sn-pro/)."
+          - title: Nunito Sans
+            url: https://fonts.google.com/specimen/Nunito+Sans
+            note: Lacks the aforementioned rounding.
+          - links:
+              - title: Red Hat Display
+                url: https://fonts.google.com/specimen/Red+Hat+Display
+              - title: Red Hat Text
+                url: https://fonts.google.com/specimen/Red+Hat+Text
+            note: Lovely readable sans-serifs, formerly used on my old site.
+          - title: Inter
+            url: https://rsms.me/inter/
+            note: Variable and pleasant, if a bit vanilla. Helvetica-esque.
+          - title: Open Sauce
+            url: https://github.com/marcologous/Open-Sauce-Fonts
+            note: "Another Helvetica-esque with distinctive inktraps ([demo](https://www.behance.net/gallery/94876543/Open-Sauce-Sans-Typeface)). Used on this site."
+          - title: Metropolis
+            url: https://fontesk.com/metropolis-typeface/
+            note: "Used for Mozilla Firefox titling; VMware's version [Clarity City](https://fontesk.com/clarity-city-typeface/) is nice too. The author seems to have gotten in some sort of spat with Jonathan Hoefler about its resemblance to Gotham."
+          - title: IBM Plex Sans
+            url: https://www.ibm.com/plex/
+            note: Has a bit of personality. Corporate, computery, and very safely playful. On-brand.
+      - id: type-serif
+        name: Serif
+        items:
+          - title: STIX Two Text
+            url: https://fonts.google.com/specimen/STIX+Two+Text
+            note: "A true rarity: a Times-based font that I don't find ugly. Designed for scientific journals, looks nice most anywhere."
+          - links:
+              - title: Averia
+                url: https://fonts.google.com/specimen/Averia+Libre
+              - title: Averia Serif
+                url: https://fonts.google.com/specimen/Averia+Serif+Libre
+            note: The average of every font on Dan Sayers' computer.
+          - title: Vollkorn
+            url: https://fonts.google.com/specimen/Vollkorn
+            note: Beefy and homegrown, like a stew.
+          - title: XCharter
+            url: https://fontesk.com/xcharter-typeface/
+            note: "Nicely extends Matthew Carter's simple screen font, [Charter](https://practicaltypography.com/charter.html)."
+          - title: Source Serif
+            url: https://fonts.google.com/specimen/Source+Serif+4
+            note: "In a similar vein to Charter, with more characters and weights. I love its distinctive '?' glyph."
+          - title: Libre Caslon Condensed
+            url: https://github.com/ertekinno/libre-caslon-condensed
+            note: Invokes memories of old Apple print ads.
+          - title: Instrument Serif
+            url: https://fonts.google.com/specimen/Instrument+Serif
+            note: Vintage-feeling condensed display type.
+      - id: type-mono-display
+        name: Monospace & Display
+        items:
+          - title: Cascadia Code
+            url: https://github.com/microsoft/cascadia-code
+            note: Yeah, I know it's M$ and it's now a default font, but it's pretty and readable.
+          - title: Block Mono
+            url: https://blockmonofont.com/
+          - title: Alagard
+            url: https://www.dafont.com/alagard.font
+            note: Readable bitmap gothic font.
+
+  - id: live
+    name: Live
+    subgroups:
+      - id: animal-cams
+        name: Animal Cams
+        items:
+          - label: Aquariums
+            links:
+              - title: Georgia
+                url: https://www.georgiaaquarium.org/webcam/
+              - title: Monterey Bay
+                url: https://www.montereybayaquarium.org/animals/live-cams
+              - title: Aquarium of the Pacific
+                url: https://www.aquariumofpacific.org/exhibits/webcams
+              - title: Shedd
+                url: https://www.sheddaquarium.org/
+              - title: Seattle
+                url: https://www.youtube.com/@seattleaquarium/streams
+          - label: Cats
+            links:
+              - title: Kittentaz Siamese
+                url: https://kittentanz.com/live-webcam
+          - label: Zoos
+            links:
+              - title: Chattanooga
+                url: https://chattzoo.org/explore/video-stream
+      - id: radio
+        name: Radio
+        items:
+          - title: Krelez's Chiptune and VaporFunk
+            url: http://79.120.11.40:8000/
+          - title: Nightwave Plaza
+            url: https://plaza.one/
+          - title: SomaFM
+            url: https://somafm.com/
+          - title: Kohina
+            url: https://www.kohina.com/
+            note: Chiptune.

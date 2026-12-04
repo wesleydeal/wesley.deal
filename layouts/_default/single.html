@@ -1,0 +1,69 @@
+{{ define "main" }}
+{{- $hasToc := and (ne .Params.toc false) (ge (strings.Count "<li>" .TableOfContents) 2) -}}
+{{- $tags := .GetTerms "tags" -}}
+{{- $target := .RelPermalink -}}
+{{- $slug := path.Base $target -}}
+{{- $backlinks := slice -}}
+{{- range where .Site.RegularPages "RelPermalink" "ne" $target -}}
+  {{- if or (strings.Contains .RawContent $target) (strings.Contains .RawContent (printf "(%s.md)" $slug)) -}}
+    {{- $backlinks = $backlinks | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $hasRail := or $hasToc (gt (len $tags) 0) (gt (len $backlinks) 0) -}}
+{{- if $hasRail }}
+<div class="page-panes">
+{{- end }}
+  <main class="page">
+    <article class="prose">
+      <header class="page-head">
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+        {{ if or (not .Date.IsZero) .Params.updated }}
+        <div class="page-meta">
+          {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
+          {{ with .Params.updated }}<span>Updated <time datetime="{{ . }}">{{ . }}</time></span>{{ end }}
+        </div>
+        {{ end }}
+      </header>
+      {{ .Content }}
+    </article>
+  </main>
+{{- if $hasRail }}
+  <aside class="rail" aria-label="Page details">
+    <div class="rail-inner">
+      {{- if $hasToc }}
+      <section class="rail-group">
+        <div class="group-head">On this page</div>
+        <nav class="rail-toc" aria-label="Table of contents">
+          {{ .TableOfContents }}
+        </nav>
+      </section>
+      {{- end }}
+      {{- with $tags }}
+      <section class="rail-group">
+        <div class="group-head">Tags</div>
+        <ul class="rail-tags">
+          {{- range . }}
+          <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+      {{- with $backlinks }}
+      <section class="rail-group">
+        <div class="group-head">Linked from</div>
+        <ul class="rail-links">
+          {{- range . }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+    <div class="rail-colophon" aria-hidden="true">
+      {{ partial "monogram.html" "rail-mark" }}
+    </div>
+  </aside>
+</div>
+{{- end }}
+{{ end }}

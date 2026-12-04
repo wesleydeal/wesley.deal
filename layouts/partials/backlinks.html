@@ -1,0 +1,18 @@
+{{- $target := .RelPermalink -}}
+{{- $slug := path.Base $target -}}
+{{- $backlinks := slice -}}
+{{- range where .Site.RegularPages "RelPermalink" "ne" $target -}}
+  {{- if or (strings.Contains .RawContent $target) (strings.Contains .RawContent (printf "(%s.md)" $slug)) -}}
+    {{- $backlinks = $backlinks | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- with $backlinks -}}
+<aside class="backlinks" aria-label="Linked from">
+  <h3>Linked from</h3>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end -}}
