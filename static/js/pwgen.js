@@ -1,5 +1,5 @@
 (() => {
-  const batchSize = 50;
+  const batchSize = 30;
   const guessesPerSecond = 340.1e9;
   const uint32Range = 2 ** 32;
   const alphanumeric = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
