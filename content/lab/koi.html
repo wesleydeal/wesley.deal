@@ -116,7 +116,6 @@ layout = "raw"
   const padSlider = document.getElementById("padSlider");
   const scaleSlider = document.getElementById("scaleSlider");
   const fishSlider = document.getElementById("fishSlider");
-  const ctx = canvas.getContext("2d", { alpha: false });
   const pond = document.createElement("canvas");
   const pctx = pond.getContext("2d", { alpha: true });
   const fishCvs = document.createElement("canvas");
@@ -127,12 +126,19 @@ layout = "raw"
   const RIPPLE_RETIRE_AGE = 6.0;
   const RIPPLE_FADE_SPEED = 1.8;
 
-  const glCanvas = document.createElement("canvas");
-  const gl = glCanvas.getContext("webgl", { alpha: false, antialias: false, preserveDrawingBuffer: true, premultipliedAlpha: false });
-  let glProg, glU, glWd, glTimes, compProg, compU, compALoc, waterFBO, waterTex, sceneTex, quadBuf;
+  const gl = canvas.getContext("webgl", {
+    alpha: false,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    preserveDrawingBuffer: false,
+    premultipliedAlpha: false,
+    powerPreference: "high-performance"
+  });
+  const ctx = gl ? null : canvas.getContext("2d", { alpha: false });
+  let heightProg, heightU, rippleProg, rippleU, rippleBuf, rippleVerts, glTimes, compProg, compU, heightFBO, heightTex, rippleFBO, rippleTex, sceneTex, overlayTex, bayerTex, palTex, quadBuf;
   if (gl) {
-    const maxFragUniforms = gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS) || 128;
-    MAX_UPLOADED_RIPPLES = Math.max(8, Math.min(128, Math.floor((maxFragUniforms - 32) / 2)));
+    MAX_UPLOADED_RIPPLES = 128;
 
     function makeShader(type, src) {
       const s = gl.createShader(type);
@@ -141,11 +147,15 @@ layout = "raw"
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(type === gl.VERTEX_SHADER ? "VS" : "FS", gl.getShaderInfoLog(s));
       return s;
     }
-    function makeProgram(vs, fs) {
+    function makeProgram(vs, fs, attribs) {
       const p = gl.createProgram();
       gl.attachShader(p, vs);
       gl.attachShader(p, fs);
-      gl.bindAttribLocation(p, 0, "a");
+      if (attribs) {
+        for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+      } else {
+        gl.bindAttribLocation(p, 0, "a");
+      }
       gl.linkProgram(p);
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error("LINK:", gl.getProgramInfoLog(p));
       return p;
@@ -153,26 +163,81 @@ layout = "raw"
     const vsSrc = "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}";
     const sharedVs = makeShader(gl.VERTEX_SHADER, vsSrc);
 
-    const waterFsSrc = [
+    // Pass 0: batched additive ripple quads (rasterizes only ripple bounding boxes)
+    const rippleVsSrc = [
+      "attribute vec2 aPos;",
+      "attribute vec4 aW0;",
+      "attribute vec4 aW1;",
+      "uniform vec2 uR;",
+      "varying vec4 vW0,vW1;",
+      "void main(){",
+      "vW0=aW0;vW1=aW1;",
+      "gl_Position=vec4((aPos.x/uR.x)*2.0-1.0,(1.0-aPos.y/uR.y)*2.0-1.0,0.0,1.0);}"
+    ].join("\n");
+    const rippleFsSrc = [
+      "precision highp float;",
+      "uniform vec2 uR;",
+      "varying vec4 vW0,vW1;",
+      "void main(){",
+      "float x=gl_FragCoord.x,y=uR.y-gl_FragCoord.y;",
+      "float dx=x-vW0.x,dy=(y-vW0.y)*1.55,d2=dx*dx+dy*dy;",
+      "if(d2<vW1.x||d2>vW1.y)discard;",
+      "float d=sqrt(d2);",
+      "float dr=d-vW0.z;",
+      "float f=exp(-d*.017-abs(dr)*vW1.z);",
+      "float v=sin(dr*.82+vW1.w)*f*vW0.w;",
+      "gl_FragColor=vec4(max(v,0.0)*.25,max(-v,0.0)*.25,0.0,0.0);}"
+    ].join("\n");
+    rippleProg = makeProgram(
+      makeShader(gl.VERTEX_SHADER, rippleVsSrc),
+      makeShader(gl.FRAGMENT_SHADER, rippleFsSrc),
+      ["aPos", "aW0", "aW1"]
+    );
+    rippleU = { r: gl.getUniformLocation(rippleProg, "uR") };
+    rippleBuf = gl.createBuffer();
+    rippleVerts = new Float32Array(MAX_UPLOADED_RIPPLES * 6 * 10);
+    gl.bindBuffer(gl.ARRAY_BUFFER, rippleBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, rippleVerts.byteLength, gl.DYNAMIC_DRAW);
+
+    const commonGlsl = [
+      "float hash(float n){return fract(sin(n)*43758.5453);}",
+      "float n2d(float x,float y){float ix=floor(x),iy=floor(y);float fx=fract(x),fy=fract(y);",
+      "fx=fx*fx*(3.0-2.0*fx);fy=fy*fy*(3.0-2.0*fy);",
+      "float a=hash(ix+iy*57.0),b=hash(ix+1.0+iy*57.0),c=hash(ix+(iy+1.0)*57.0),d=hash(ix+1.0+(iy+1.0)*57.0);",
+      "return mix(mix(a,b,fx),mix(c,d,fx),fy);}",
+      "vec2 warp(vec2 p){",
+      "float a=n2d(p.x*.004+uT[0]*.02,p.y*.004-uT[1]*.02)*2.-1.;",
+      "float b=n2d(p.x*.006-uT[2]*.018,p.y*.006+uT[3]*.018)*2.-1.;",
+      "float c=n2d(p.x*.0018+uT[4]*.03,p.y*.0018-uT[5]*.03)*2.-1.;",
+      "float d=n2d(p.x*.009-uT[5]*.015,p.y*.009+uT[0]*.015)*2.-1.;",
+      "p+=vec2(a*1.25+d*.55,b*1.25-d*.35);",
+      "float r=c*.085;",
+      "float cr=cos(r),sr=sin(r);",
+      "return mat2(cr,-sr,sr,cr)*p;}"
+    ];
+
+    // Pass 1: compute bm (16-bit RG), ca (8-bit B), cycle-shade*.42 (8-bit A) ONCE per pixel
+    const heightFsSrc = [
       "precision highp float;",
       "uniform vec2 uR;",
       "uniform float uT[6];",
-      `uniform vec4 uD[${MAX_UPLOADED_RIPPLES * 2}];`,
-      "uniform int uN;",
-      "uniform vec3 uP0,uP1,uP2,uP3,uP4,uP5,uP6,uP7;",
-      "uniform vec3 uF;",
-      "float hash(float n);",
-      "float n2d(float x,float y);",
+      ...commonGlsl,
+      "float micro(float x,float y){",
+      "float v=n2d(x*.11+uT[0]*.72,y*.11+uT[1]*.54)*.055;",
+      "v+=n2d(x*.23-uT[2]*1.05,y*.23+uT[3]*.86)*.044;",
+      "v+=n2d(x*.43+uT[4]*1.65,y*.43-uT[5]*1.28)*.036;",
+      "v+=n2d(x*.74-uT[1]*2.15,y*.74+uT[2]*1.72)*.030;",
+      "v+=sin(x*.37+y*.19+uT[3]*2.4)*.014;",
+      "v+=sin(x*.52-y*.31-uT[4]*2.0)*.010;return v;}",
       "float bgv(float x,float y){",
       "float n1=n2d(x*.012+uT[0]*.03,y*.012-uT[1]*.03)*2.-1.;",
       "float n2=n2d(x*.021-uT[2]*.02,y*.021+uT[3]*.02)*2.-1.;",
       "float n3=n2d(x*.034+uT[4]*.015,y*.034-uT[5]*.015)*2.-1.;",
       "float n4=n2d(x*.071+uT[0]*.012,y*.071-uT[1]*.012)*2.-1.;",
       "float n5=n2d(x*.113-uT[2]*.010,y*.113+uT[3]*.010)*2.-1.;",
-      "float v=0.0;",
       "float current=sin(x*.011+y*.007+uT[0]*.24+n1*.95);",
       "current+=sin(x*.006-y*.010-uT[1]*.20+n2*.85)*.85;",
-      "v+=current*.19;",
+      "float v=current*.19;",
       "v+=sin(x*.027+y*.018+uT[2]*.62+n1*.65)*.095;",
       "v+=sin(x*.041-y*.026-uT[3]*.54+n2*.58)*.075;",
       "v+=sin(x*.073+y*.034+uT[4]*.46+n3*.48)*.052;",
@@ -183,148 +248,161 @@ layout = "raw"
       "v+=smoothstep(.48,.92,lane)*.13;",
       "v-=smoothstep(.56,.96,-lane)*.11;",
       "return v;}",
-      "float ripv(float x,float y){",
-      "float v=0.0;",
-      `for(int i=0;i<${MAX_UPLOADED_RIPPLES};i++){if(i>=uN)break;`,
-      "vec4 w0=uD[i*2],w1=uD[i*2+1];",
-      "float wx=w0.x,wy=w0.y,wa=w0.z,wb=w0.w,ws=w1.x,wd=w1.y,wp=w1.z;",
-      "float dx=x-wx,dy=(y-wy)*1.55,d2=dx*dx+dy*dy;",
-      "float r=wa*(10.5+ws*2.0),b=ws*3.9,n=max(0.,r-b),o=r+b;",
-      "if(d2<n*n||d2>o*o)continue;",
-      "float d=sqrt(d2);",
-      "float birth=smoothstep(0.0,.32,wa);",
-      "float ageFade=1.0-smoothstep(1.0+wd*.4,3.8+wd*.9,wa);",
-      "float life=birth*ageFade*ageFade;",
-      "float spread=exp(-d*.017);",
-      "float f=exp(-abs(d-r)/(ws*1.22))*life*spread;",
-      "v+=sin((d-r)*.82+wp)*f*wb;}",
-      "return v;}",
-      "float hash(float n){return fract(sin(n)*43758.5453);}",
-      "float n2d(float x,float y){float ix=floor(x),iy=floor(y);float fx=fract(x),fy=fract(y);",
-      "fx=fx*fx*(3.0-2.0*fx);fy=fy*fy*(3.0-2.0*fy);",
-      "float a=hash(ix+iy*57.0),b=hash(ix+1.0+iy*57.0),c=hash(ix+(iy+1.0)*57.0),d=hash(ix+1.0+(iy+1.0)*57.0);",
-      "return mix(mix(a,b,fx),mix(c,d,fx),fy);}",
-      "float micro(float x,float y){",
-      "float v=0.0;v+=n2d(x*.11+uT[0]*.72,y*.11+uT[1]*.54)*.055;",
-      "v+=n2d(x*.23-uT[2]*1.05,y*.23+uT[3]*.86)*.044;",
-      "v+=n2d(x*.43+uT[4]*1.65,y*.43-uT[5]*1.28)*.036;",
-      "v+=n2d(x*.74-uT[1]*2.15,y*.74+uT[2]*1.72)*.030;",
-      "v+=sin(x*.37+y*.19+uT[3]*2.4)*.014;",
-      "v+=sin(x*.52-y*.31-uT[4]*2.0)*.010;return v;}",
-      "vec2 warp(vec2 p){",
-      "float a=n2d(p.x*.004+uT[0]*.02,p.y*.004-uT[1]*.02)*2.-1.;",
-      "float b=n2d(p.x*.006-uT[2]*.018,p.y*.006+uT[3]*.018)*2.-1.;",
-      "float c=n2d(p.x*.0018+uT[4]*.03,p.y*.0018-uT[5]*.03)*2.-1.;",
-      "float d=n2d(p.x*.009-uT[5]*.015,p.y*.009+uT[0]*.015)*2.-1.;",
-      "p+=vec2(a*1.25+d*.55,b*1.25-d*.35);",
-      "float r=c*.085;",
-      "mat2 m=mat2(cos(r),-sin(r),sin(r),cos(r));",
-      "return m*p;}",
-      "vec3 getP(float i){",
-      "if(i<.5)return uP0;if(i<1.5)return uP1;if(i<2.5)return uP2;",
-      "if(i<3.5)return uP3;if(i<4.5)return uP4;if(i<5.5)return uP5;if(i<6.5)return uP6;return uP7;}",
-      "float di(float gx,float gy){",
-      "float m=mod(gx,4.),n=mod(gy,4.);",
-      "if(m<.5&&n<.5)return 0.;if(m<1.5&&n<.5)return .5;if(m<2.5&&n<.5)return .13;if(m<3.5&&n<.5)return .63;",
-      "if(m<.5&&n<1.5)return .75;if(m<1.5&&n<1.5)return .25;if(m<2.5&&n<1.5)return .88;if(m<3.5&&n<1.5)return .38;",
-      "if(m<.5&&n<2.5)return .19;if(m<1.5&&n<2.5)return .69;if(m<2.5&&n<2.5)return .06;if(m<3.5&&n<2.5)return .56;",
-      "return m<.5?.94:m<1.5?.44:m<2.5?.81:.31;}",
+      "vec2 pack16(float v){",
+      "float c=floor(clamp(v,0.0,1.0)*65535.0+0.5);",
+      "float hi=floor(c/256.0);",
+      "return vec2(hi,c-hi*256.0)/255.0;}",
       "void main(){",
-      "vec2 c=gl_FragCoord.xy;float x=c.x,y=float(uR.y)-c.y;",
+      "vec2 c=gl_FragCoord.xy;float x=c.x,y=uR.y-c.y;",
       "vec2 p=warp(vec2(x,y));",
-      "vec2 px=warp(vec2(x+2.,y));",
-      "vec2 py=warp(vec2(x,y+2.));",
-      "float gx=floor(x),gy=floor(y),cx=gx,cy=gy;",
-      "float bg=bgv(p.x,p.y);",
       "float md=micro(p.x,p.y);",
-      "float rp=ripv(x,y);",
-      "float h=bg+md*.82+rp*.48;",
-      "float hR=bgv(px.x,px.y)+micro(px.x,px.y)*.82+ripv(x+1.,y)*.48,hU=bgv(py.x,py.y)+micro(py.x,py.y)*.82+ripv(x,y+1.)*.48;",
-      "float sx=hR-h,sy=hU-h;",
-      "float d=di(gx,gy)-.5;",
+      "float bm=bgv(p.x,p.y)+md*.82;",
       "float cycle=sin(uT[0]*.20+p.x*.018+p.y*.012)*.18+sin(uT[1]*.14-p.x*.009+p.y*.021)*.13;",
       "float ca=sin((p.x+p.y*1.65)*.19+uT[3]*1.35+n2d(p.x*.020,p.y*.020)*2.7);",
       "ca+=sin((p.x*1.80-p.y*.72)*.135-uT[4]*1.05+n2d(p.x*.033+7.0,p.y*.033)*1.9)*.72;",
-      "float slope=abs(sx)+abs(sy);",
-      "float sparse=smoothstep(.26,.96,n2d(p.x*.10-uT[5]*.30,p.y*.10+uT[2]*.30));",
-      "float sparkle=smoothstep(.82,1.78,ca+rp*.20)*sparse*smoothstep(.012,.095,slope);",
-      "float ed=min(min(x,uR.x-x),min(y,uR.y-y));",
-      "float edge=1.0-smoothstep(0.0,34.0,ed);",
-      "float deep=smoothstep(0.0,uR.y,y)*.12+edge*.34;",
       "float shade=smoothstep(.38,.92,-ca+md*2.6)*.18;",
-      "float bright=smoothstep(.50,.96,sparkle);",
-      "float idx=floor((h+1.20+d*.22+cycle+sparkle*.62+bright*.46-deep*.70-shade*.42)*1.76);",
-      "if(sx-sy>.44)idx+=2.;if(sx+sy<-.56)idx-=1.;",
-      "idx+=bright*smoothstep(.03,.40,d)*.62;",
-      "idx=clamp(idx,0.,7.);vec3 col=getP(idx);",
-      "float mx=mod(x,4.),my=mod(y,4.);",
-      "if(my<1.){",
-      "float gs=sx*1.55-sy*.85+h*.18+sparkle*.35;",
-      "if(gs>.72&&mx<(gs>1.08?5.:3.))col=gs>1.26?uP7:(gs>1.05?uF:uP6);",
-      "else if(gs<-.92&&mx<4.)col=uP0;}",
-      "gl_FragColor=vec4(col,h);}"
+      "gl_FragColor=vec4(pack16(bm*.25+.5),clamp(ca/3.6+.5,0.0,1.0),clamp(cycle-shade*.42+.5,0.0,1.0));}"
     ].join("\n");
-    glProg = makeProgram(sharedVs, makeShader(gl.FRAGMENT_SHADER, waterFsSrc));
-    gl.useProgram(glProg);
-    const aLoc = gl.getAttribLocation(glProg, "a");
+
+    heightProg = makeProgram(sharedVs, makeShader(gl.FRAGMENT_SHADER, heightFsSrc));
+    gl.useProgram(heightProg);
     quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(aLoc);
-    gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
-    glU = {
-      r: gl.getUniformLocation(glProg, "uR"),
-      t: gl.getUniformLocation(glProg, "uT"),
-      d: gl.getUniformLocation(glProg, "uD"),
-      n: gl.getUniformLocation(glProg, "uN"),
-      p: ["uP0","uP1","uP2","uP3","uP4","uP5","uP6","uP7"].map(n => gl.getUniformLocation(glProg, n)),
-      f: gl.getUniformLocation(glProg, "uF")
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    heightU = {
+      r: gl.getUniformLocation(heightProg, "uR"),
+      t: gl.getUniformLocation(heightProg, "uT")
     };
-    glWd = new Float32Array(MAX_UPLOADED_RIPPLES * 8);
     glTimes = new Float32Array(6);
 
+    // Pass 2: shade water + distort fish + composite overlay directly to screen
     const compFsSrc = [
       "precision highp float;",
-      "uniform sampler2D uWater;",
+      "uniform sampler2D uHeight;",
       "uniform sampler2D uScene;",
+      "uniform sampler2D uOverlay;",
+      "uniform sampler2D uBayer;",
+      "uniform sampler2D uPal;",
+      "uniform sampler2D uRipple;",
       "uniform vec2 uR;",
+      "uniform float uT[6];",
+      "uniform vec3 uP0,uP6,uP7,uF;",
+      ...commonGlsl,
+      "float unpack16(vec2 p){return (p.x*65280.0+p.y*255.0)/65535.0;}",
+      "float decBm(vec2 p){return (unpack16(p)-.5)*4.0;}",
+      "float decRp(vec2 r){return (r.x-r.y)*4.0;}",
       "void main(){",
       "vec2 c=gl_FragCoord.xy;",
       "vec2 uv=c/uR;",
-      "float tx=2.0/uR.x,ty=2.0/uR.y;",
-      "float hL=texture2D(uWater,vec2(uv.x-tx,uv.y)).a;",
-      "float hR=texture2D(uWater,vec2(uv.x+tx,uv.y)).a;",
-      "float hU=texture2D(uWater,vec2(uv.x,uv.y+ty)).a;",
-      "float hD=texture2D(uWater,vec2(uv.x,uv.y-ty)).a;",
-      "vec2 distort=vec2((hL-hR)*5.0,(hU-hD)*5.0);",
+      "vec4 ov=texture2D(uOverlay,vec2(uv.x,1.0-uv.y));",
+      "if(ov.a>=0.999){gl_FragColor=vec4(ov.rgb,1.0);return;}",
+      "float x=c.x,y=uR.y-c.y;",
+      "vec2 px1=1.0/uR;",
+      "vec4 h0=texture2D(uHeight,uv);",
+      "vec2 uvR2=vec2(uv.x+2.0*px1.x,uv.y);",
+      "vec2 uvD2=vec2(uv.x,uv.y-2.0*px1.y);",
+      "vec4 hR2=texture2D(uHeight,uvR2);",
+      "vec4 hD2=texture2D(uHeight,uvD2);",
+      "float bm=decBm(h0.rg);",
+      "float rp=decRp(texture2D(uRipple,uv).rg);",
+      "float rpR1=decRp(texture2D(uRipple,vec2(uv.x+px1.x,uv.y)).rg);",
+      "float rpD1=decRp(texture2D(uRipple,vec2(uv.x,uv.y-px1.y)).rg);",
+      "float h=bm+rp*.48;",
+      "float hR=decBm(hR2.rg)+rpR1*.48;",
+      "float hU=decBm(hD2.rg)+rpD1*.48;",
+      "float sx=hR-h,sy=hU-h;",
+      "float gx=floor(x),gy=floor(y);",
+      "float d=texture2D(uBayer,(vec2(gx,gy)+.5)*.25).r-.5;",
+      "float ca=(h0.b-.5)*3.6;",
+      "float cycShade=h0.a-.5;",
+      "float slope=abs(sx)+abs(sy);",
+      "float sparkle=0.0;",
+      "float caRp=ca+rp*.20;",
+      "if(caRp>.82&&slope>.012){",
+      "vec2 p=warp(vec2(x,y));",
+      "float sparse=smoothstep(.26,.96,n2d(p.x*.10-uT[5]*.30,p.y*.10+uT[2]*.30));",
+      "sparkle=smoothstep(.82,1.78,caRp)*sparse*smoothstep(.012,.095,slope);}",
+      "float ed=min(min(x,uR.x-x),min(y,uR.y-y));",
+      "float edge=1.0-smoothstep(0.0,34.0,ed);",
+      "float deep=smoothstep(0.0,uR.y,y)*.12+edge*.34;",
+      "float bright=smoothstep(.50,.96,sparkle);",
+      "float idx=floor((h+1.20+d*.22+cycShade+sparkle*.62+bright*.46-deep*.70)*1.76);",
+      "if(sx-sy>.44)idx+=2.;if(sx+sy<-.56)idx-=1.;",
+      "idx+=bright*smoothstep(.03,.40,d)*.62;",
+      "idx=clamp(idx,0.,7.);",
+      "vec3 w=texture2D(uPal,vec2((floor(idx)+.5)/8.0,.5)).rgb;",
+      "float mx=mod(x,4.),my=mod(y,4.);",
+      "if(my<1.){",
+      "float gs=sx*1.55-sy*.85+h*.18+sparkle*.35;",
+      "if(gs>.72&&mx<(gs>1.08?5.:3.))w=gs>1.26?uP7:(gs>1.05?uF:uP6);",
+      "else if(gs<-.92&&mx<4.)w=uP0;}",
+      "vec2 uvL2=vec2(uv.x-2.0*px1.x,uv.y);",
+      "vec2 uvU2=vec2(uv.x,uv.y+2.0*px1.y);",
+      "float hdL=clamp(decBm(texture2D(uHeight,uvL2).rg)+decRp(texture2D(uRipple,uvL2).rg)*.48,0.0,1.0);",
+      "float hdR=clamp(decBm(hR2.rg)+decRp(texture2D(uRipple,uvR2).rg)*.48,0.0,1.0);",
+      "float hdU=clamp(decBm(texture2D(uHeight,uvU2).rg)+decRp(texture2D(uRipple,uvU2).rg)*.48,0.0,1.0);",
+      "float hdD=clamp(decBm(hD2.rg)+decRp(texture2D(uRipple,uvD2).rg)*.48,0.0,1.0);",
+      "vec2 distort=vec2((hdL-hdR)*5.0,(hdU-hdD)*5.0);",
       "vec2 suv=clamp(uv+distort/uR,0.0,1.0);",
       "suv.y=1.0-suv.y;",
-      "vec3 w=texture2D(uWater,uv).rgb;",
       "vec4 s=texture2D(uScene,suv);",
       "vec3 col=mix(w,s.rgb,s.a);",
+      "col=mix(col,ov.rgb,ov.a);",
       "gl_FragColor=vec4(col,1.0);}"
     ].join("\n");
+
     compProg = makeProgram(sharedVs, makeShader(gl.FRAGMENT_SHADER, compFsSrc));
-    const caLoc = gl.getAttribLocation(compProg, "a");
-    compALoc = caLoc;
     gl.useProgram(compProg);
-    gl.enableVertexAttribArray(caLoc);
-    gl.vertexAttribPointer(caLoc, 2, gl.FLOAT, false, 0, 0);
     compU = {
-      water: gl.getUniformLocation(compProg, "uWater"),
+      height: gl.getUniformLocation(compProg, "uHeight"),
       scene: gl.getUniformLocation(compProg, "uScene"),
-      r: gl.getUniformLocation(compProg, "uR")
+      overlay: gl.getUniformLocation(compProg, "uOverlay"),
+      bayer: gl.getUniformLocation(compProg, "uBayer"),
+      pal: gl.getUniformLocation(compProg, "uPal"),
+      ripple: gl.getUniformLocation(compProg, "uRipple"),
+      r: gl.getUniformLocation(compProg, "uR"),
+      t: gl.getUniformLocation(compProg, "uT"),
+      p0: gl.getUniformLocation(compProg, "uP0"),
+      p6: gl.getUniformLocation(compProg, "uP6"),
+      p7: gl.getUniformLocation(compProg, "uP7"),
+      f: gl.getUniformLocation(compProg, "uF")
     };
-    gl.uniform1i(compU.water, 0);
+    gl.uniform1i(compU.height, 0);
     gl.uniform1i(compU.scene, 1);
-    waterTex = gl.createTexture();
-    sceneTex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, sceneTex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    waterFBO = null;
+    gl.uniform1i(compU.overlay, 2);
+    gl.uniform1i(compU.bayer, 3);
+    gl.uniform1i(compU.pal, 4);
+    gl.uniform1i(compU.ripple, 5);
+
+    function makeNearestTex(wrap) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+      return tex;
+    }
+
+    heightTex = makeNearestTex(gl.CLAMP_TO_EDGE);
+    rippleTex = makeNearestTex(gl.CLAMP_TO_EDGE);
+    sceneTex = makeNearestTex(gl.CLAMP_TO_EDGE);
+    overlayTex = makeNearestTex(gl.CLAMP_TO_EDGE);
+    bayerTex = makeNearestTex(gl.REPEAT);
+    const bayerVals = [0,.5,.13,.63,.75,.25,.88,.38,.19,.69,.06,.56,.94,.44,.81,.31];
+    const bayerData = new Uint8Array(16 * 4);
+    for (let i = 0; i < 16; i++) {
+      const v = Math.round(bayerVals[i] * 255);
+      bayerData[i * 4] = v; bayerData[i * 4 + 1] = v; bayerData[i * 4 + 2] = v; bayerData[i * 4 + 3] = 255;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, bayerTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 4, 4, 0, gl.RGBA, gl.UNSIGNED_BYTE, bayerData);
+
+    palTex = makeNearestTex(gl.CLAMP_TO_EDGE);
+    heightFBO = null;
+    rippleFBO = null;
   }
 
   function hexRGB(hex) {
@@ -440,6 +518,10 @@ layout = "raw"
     return m ? [+m[0], +m[1], +m[2]] : [0, 0, 0];
   }
 
+  const BAYER_4X4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  const BEZIER_T2 = [1/64, 4/64, 9/64, 16/64, 25/64, 36/64, 49/64, 1];
+  const BEZIER_2T1T = [14/64, 24/64, 30/64, 32/64, 30/64, 24/64, 14/64, 0];
+
   function generatePadTexture(r, veins) {
     const tw = Math.max(8, Math.round(r * 2)), th = tw;
     const c = document.createElement("canvas");
@@ -453,84 +535,96 @@ layout = "raw"
     const seed2 = seed + 137;
     const s1 = rand(1.8, 3.2), s2 = rand(1.4, 2.8);
     const t1 = rand(0.32, 0.46), t2 = rand(0.38, 0.52);
-    const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+    const invTw2 = 2 / tw;
+    const vCount = veins.length;
+    const vEx = new Float64Array(vCount);
+    const vEy = new Float64Array(vCount);
+    const vCxBase = new Float64Array(vCount);
+    const vCyBase = new Float64Array(vCount);
+    for (let vi = 0; vi < vCount; vi++) {
+      const vein = veins[vi];
+      vEx[vi] = Math.cos(vein.angle) * vein.len;
+      vEy[vi] = Math.sin(vein.angle) * vein.len;
+      const ca = vein.angle + vein.curve + Math.PI * 0.5;
+      vCxBase[vi] = Math.cos(ca) * 0.15;
+      vCyBase[vi] = Math.sin(ca) * 0.15;
+    }
     for (let py = 0; py < th; py++) {
+      const v = py * invTw2 - 1;
+      const v2 = v * v;
+      const bRow = (py & 3) * 4;
+      const rowOff = py * tw * 4;
       for (let px = 0; px < tw; px++) {
-        const u = (px / tw - 0.5) * 2, v = (py / th - 0.5) * 2;
-        const dist = Math.sqrt(u * u + v * v);
-        if (dist > 1.05) { const i = (py * tw + px) * 4; d[i] = 0; d[i+1] = 0; d[i+2] = 0; d[i+3] = 0; continue; }
+        const u = px * invTw2 - 1;
+        const dist2 = u * u + v2;
+        if (dist2 > 1.1025) continue;
+        const dist = Math.sqrt(dist2);
         const n1 = fbm(u * s1 + seed, v * s1 + seed, 4);
         const n2 = fbm(u * s2 + seed2, v * s2 * 1.15 + seed2, 3);
         let cr = pal[1][0], cg = pal[1][1], cb = pal[1][2];
         if (n1 > t1) {
           const t = clamp((n1 - t1) * 1.8, 0, 1);
           const sc = n2 > 0.45 ? pal[3] : pal[2];
-          cr = cr + (sc[0] - cr) * t;
-          cg = cg + (sc[1] - cg) * t;
-          cb = cb + (sc[2] - cb) * t;
+          cr += (sc[0] - cr) * t;
+          cg += (sc[1] - cg) * t;
+          cb += (sc[2] - cb) * t;
         }
         if (n2 > t2) {
           const t = clamp((n2 - t2) * 1.5, 0, 1);
-          cr = cr + (pal[0][0] - cr) * t;
-          cg = cg + (pal[0][1] - cg) * t;
-          cb = cb + (pal[0][2] - cb) * t;
+          cr += (pal[0][0] - cr) * t;
+          cg += (pal[0][1] - cg) * t;
+          cb += (pal[0][2] - cb) * t;
         }
-        for (const vein of veins) {
-          const px2 = Math.cos(vein.angle) * dist;
-          const py2 = Math.sin(vein.angle) * dist;
-          const cx2 = Math.cos(vein.angle + vein.curve + Math.PI * 0.5) * dist * 0.15;
-          const cy2 = Math.sin(vein.angle + vein.curve + Math.PI * 0.5) * dist * 0.15;
-          const ex = Math.cos(vein.angle) * vein.len;
-          const ey = Math.sin(vein.angle) * vein.len;
+        const veinW = 0.055 + 0.035 * (1 - dist);
+        const veinW2 = veinW * veinW;
+        for (let vi = 0; vi < vCount; vi++) {
+          const ex = vEx[vi], ey = vEy[vi];
+          const cx2 = vCxBase[vi] * dist, cy2 = vCyBase[vi] * dist;
           let minD = Infinity;
           let lastBx = 0, lastBy = 0;
-          for (let s = 1; s <= 8; s++) {
-            const st = s / 8;
-            const bx = st * st * ex + 2 * st * (1 - st) * cx2;
-            const by = st * st * ey + 2 * st * (1 - st) * cy2;
+          for (let s = 0; s < 8; s++) {
+            const t2s = BEZIER_T2[s], t21 = BEZIER_2T1T[s];
+            const bx = t2s * ex + t21 * cx2;
+            const by = t2s * ey + t21 * cy2;
             const vx = bx - lastBx, vy = by - lastBy;
             const wx = u - lastBx, wy = v - lastBy;
             const segLen2 = vx * vx + vy * vy;
             const h = segLen2 > 0 ? clamp((wx * vx + wy * vy) / segLen2, 0, 1) : 0;
             const ddx = u - (lastBx + vx * h), ddy = v - (lastBy + vy * h);
-            minD = Math.min(minD, ddx * ddx + ddy * ddy);
+            const dd = ddx * ddx + ddy * ddy;
+            if (dd < minD) minD = dd;
             lastBx = bx; lastBy = by;
           }
-          const veinW = 0.055 + 0.035 * (1 - dist);
-          if (minD < veinW * veinW) {
+          if (minD < veinW2) {
             const blend = Math.pow(clamp(1 - Math.sqrt(minD) / veinW, 0, 1), 1.45) * 0.86;
-            cr = cr + (rim[0] - cr) * blend;
-            cg = cg + (rim[1] - cg) * blend;
-            cb = cb + (rim[2] - cb) * blend;
+            cr += (rim[0] - cr) * blend;
+            cg += (rim[1] - cg) * blend;
+            cb += (rim[2] - cb) * blend;
           }
         }
-        const dith = BAYER[(py & 3) * 4 + (px & 3)] / 16 - 0.5;
+        const dith40 = (BAYER_4X4[bRow + (px & 3)] / 16 - 0.5) * 40;
         let best = 0, bestD = Infinity;
-        for (let i = 0; i < pal.length; i++) {
-          const dr = cr - pal[i][0] + dith * 40;
-          const dg = cg - pal[i][1] + dith * 40;
-          const db = cb - pal[i][2] + dith * 40;
+        for (let i = 0; i < 4; i++) {
+          const dr = cr - pal[i][0] + dith40;
+          const dg = cg - pal[i][1] + dith40;
+          const db = cb - pal[i][2] + dith40;
           const dd = dr * dr + dg * dg + db * db;
           if (dd < bestD) { bestD = dd; best = i; }
         }
         const pc = pal[best];
         const edgeFade = clamp(1 - (dist - 0.9) * 5, 0, 1);
-        const idx = (py * tw + px) * 4;
+        const idx = rowOff + px * 4;
         d[idx] = pc[0]; d[idx + 1] = pc[1]; d[idx + 2] = pc[2]; d[idx + 3] = Math.round(edgeFade * 255);
       }
     }
     tc.putImageData(img, 0, 0);
-    c._pixels = new Uint8Array(d);
     return c;
   }
 
+  const KOI_COLS_U = Float32Array.from({ length: 32 }, (_, c) => (c * 2) / 64 * 1.02 - 0.50);
+
   function generateKoiTexture(scheme) {
-    const tw = 64, th = 32;
-    const c = document.createElement("canvas");
-    c.width = tw; c.height = th;
-    const ctx = c.getContext("2d");
-    const img = ctx.createImageData(tw, th);
-    const d = img.data;
+    const tw = 64, th = 32, res = 2;
     const base = parseColor(scheme.base);
     const mid = parseColor(scheme.mid);
     const spot = parseColor(scheme.spot);
@@ -539,68 +633,70 @@ layout = "raw"
       [(base[0]+mid[0])>>1,(base[1]+mid[1])>>1,(base[2]+mid[2])>>1],
       [(spot[0]+spot2[0])>>1,(spot[1]+spot2[1])>>1,(spot[2]+spot2[2])>>1]
     ];
+    const palCss = pal.map(p => `rgb(${p[0]},${p[1]},${p[2]})`);
     const seed = Math.random() * 999;
     const seed2 = seed + 137;
     const seed3 = seed + 293;
     const s1 = rand(2.4, 4.2), s2 = rand(1.8, 3.5), s3 = rand(3.0, 5.5);
     const t1 = rand(0.28, 0.42), t2 = rand(0.32, 0.48);
-    const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-    for (let py = 0; py < th; py++) {
-      for (let px = 0; px < tw; px++) {
-        const u = px / tw, v = (py / th - 0.5) * 2;
+    // Group vertical runs per column for each palette color (100% pixel-identical to 2x2 fillRects)
+    const runBuckets = Array.from({ length: 6 }, () => []);
+    for (let col = 0; col < 32; col++) {
+      const tx = col * res;
+      const bodyU = KOI_COLS_U[col];
+      const maxV = fishBodyWidth(bodyU);
+      if (maxV <= 0) continue;
+      const u = tx / tw;
+      let curColor = -1, runV0 = 0, runV1 = 0;
+      for (let ty = 0; ty < th; ty += res) {
+        const v = (ty / th - 0.5) * 2;
+        if (Math.abs(v) > maxV) {
+          if (curColor >= 0) { runBuckets[curColor].push(col, runV0, runV1); curColor = -1; }
+          continue;
+        }
         const n1 = fbm(u * s1 + seed, v * s1 * 0.85 + seed, 4);
         const n2 = fbm(u * s2 + seed2, v * s2 * 1.1 + seed2, 3);
         const n3 = fbm(u * s3 + seed3, v * s3 * 0.9 + seed3, 3);
-        const edge = Math.abs(v);
-        const edgeFade = clamp(1 - edge * 0.5, 0, 1);
+        const edgeFade = clamp(1 - Math.abs(v) * 0.5, 0, 1);
         let r = base[0], g = base[1], b = base[2];
         if (n1 > t1) {
           const t = clamp((n1 - t1) * 2.2, 0, 1) * edgeFade;
           const sc = n3 > 0.45 ? spot2 : spot;
-          r = r + (sc[0] - r) * t;
-          g = g + (sc[1] - g) * t;
-          b = b + (sc[2] - b) * t;
+          r += (sc[0] - r) * t;
+          g += (sc[1] - g) * t;
+          b += (sc[2] - b) * t;
         }
         if (n2 > t2) {
           const t = clamp((n2 - t2) * 2.0, 0, 1) * edgeFade;
-          r = r + (mid[0] - r) * t;
-          g = g + (mid[1] - g) * t;
-          b = b + (mid[2] - b) * t;
+          r += (mid[0] - r) * t;
+          g += (mid[1] - g) * t;
+          b += (mid[2] - b) * t;
         }
-        const dith = BAYER[(py & 3) * 4 + (px & 3)] / 16 - 0.5;
+        const dith60 = (BAYER_4X4[(ty & 3) * 4 + (tx & 3)] / 16 - 0.5) * 60;
         let best = 0, bestD = Infinity;
-        for (let i = 0; i < pal.length; i++) {
-          const dr = r - pal[i][0] + dith * 60;
-          const dg = g - pal[i][1] + dith * 60;
-          const db = b - pal[i][2] + dith * 60;
+        for (let i = 0; i < 6; i++) {
+          const dr = r - pal[i][0] + dith60;
+          const dg = g - pal[i][1] + dith60;
+          const db = b - pal[i][2] + dith60;
           const dd = dr * dr + dg * dg + db * db;
           if (dd < bestD) { bestD = dd; best = i; }
         }
-        const pc = pal[best];
-        const i = (py * tw + px) * 4;
-        d[i] = pc[0]; d[i + 1] = pc[1]; d[i + 2] = pc[2]; d[i + 3] = 255;
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-    const res = 2;
-    const sampleMap = new Map();
-    for (let ty = 0; ty < th; ty += res) {
-      for (let tx = 0; tx < tw; tx += res) {
-        const u = tx / tw * 1.02 - 0.50;
-        const v = (ty / th - 0.5) * 2;
-        if (Math.abs(v) > fishBodyWidth(u)) continue;
-        const pi = (ty * tw + tx) * 4;
-        const color = `rgb(${d[pi]},${d[pi + 1]},${d[pi + 2]})`;
-        let samples = sampleMap.get(color);
-        if (!samples) {
-          samples = [];
-          sampleMap.set(color, samples);
+        if (best === curColor) {
+          runV1 = v;
+        } else {
+          if (curColor >= 0) runBuckets[curColor].push(col, runV0, runV1);
+          curColor = best;
+          runV0 = v;
+          runV1 = v;
         }
-        samples.push(u, v);
       }
+      if (curColor >= 0) runBuckets[curColor].push(col, runV0, runV1);
     }
-    c._sampleGroups = Array.from(sampleMap, ([color, samples]) => ({ color, samples }));
-    return c;
+    const groups = [];
+    for (let i = 0; i < 6; i++) {
+      if (runBuckets[i].length > 0) groups.push({ color: palCss[i], runs: runBuckets[i] });
+    }
+    return { _runGroups: groups };
   }
 
   function pointerToPond(event) {
@@ -686,36 +782,53 @@ layout = "raw"
     return `rgb(${r},${g},${bl})`;
   }
 
+  function smoothstep(e0, e1, x) {
+    const u = clamp((x - e0) / (e1 - e0), 0, 1);
+    return u * u * (3 - 2 * u);
+  }
+
   function resize() {
     scale = settings.scaleOverride > 0 ? settings.scaleOverride : Math.max(3, Math.floor(Math.min(innerWidth / BASE_W, innerHeight / BASE_H)));
     W = Math.ceil(innerWidth / scale);
     H = Math.ceil(innerHeight / scale);
-    canvas.width = Math.ceil(innerWidth);
-    canvas.height = Math.ceil(innerHeight);
     pond.width = W;
     pond.height = H;
     fishCvs.width = W;
     fishCvs.height = H;
     if (gl) {
-      glCanvas.width = W;
-      glCanvas.height = H;
-      if (waterFBO) gl.deleteFramebuffer(waterFBO);
-      gl.bindTexture(gl.TEXTURE_2D, waterTex);
+      gl.activeTexture(gl.TEXTURE0);
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.width = `${W * scale}px`;
+      canvas.style.height = `${H * scale}px`;
+      if (heightFBO) gl.deleteFramebuffer(heightFBO);
+      gl.bindTexture(gl.TEXTURE_2D, heightTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      waterFBO = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, waterFBO);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, waterTex, 0);
+      heightFBO = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, heightFBO);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, heightTex, 0);
+      if (rippleFBO) gl.deleteFramebuffer(rippleFBO);
+      gl.bindTexture(gl.TEXTURE_2D, rippleTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      rippleFBO = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, rippleFBO);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, rippleTex, 0);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.bindTexture(gl.TEXTURE_2D, sceneTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.useProgram(glProg);
-      gl.uniform2f(glU.r, W, H);
+      gl.bindTexture(gl.TEXTURE_2D, overlayTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.useProgram(rippleProg);
+      gl.uniform2f(rippleU.r, W, H);
+      gl.useProgram(heightProg);
+      gl.uniform2f(heightU.r, W, H);
       gl.useProgram(compProg);
       gl.uniform2f(compU.r, W, H);
+    } else {
+      canvas.width = Math.ceil(innerWidth);
+      canvas.height = Math.ceil(innerHeight);
+      canvas.style.width = "";
+      canvas.style.height = "";
     }
     clockSpot = null;
   }
@@ -728,28 +841,89 @@ layout = "raw"
 
   function drawWater() {
     if (!gl) return;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, waterFBO);
     gl.viewport(0, 0, W, H);
-    gl.useProgram(glProg);
+
+    // Pass 0: render active ripples as batched additive quads
+    gl.bindFramebuffer(gl.FRAMEBUFFER, rippleFBO);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const maxStart = Math.max(0, waves.length - MAX_UPLOADED_RIPPLES);
+    let wc = 0;
+    let off = 0;
+    for (let i = maxStart; i < waves.length; i++) {
+      const w = waves[i];
+      const wa = w.age;
+      const birth = smoothstep(0.0, 0.32, wa);
+      const ageFade = 1.0 - smoothstep(1.0 + w.decay * 0.4, 3.8 + w.decay * 0.9, wa);
+      const ampEff = w.amp * w.fade * birth * ageFade * ageFade;
+      if (ampEff < 0.0005) continue;
+      const r = wa * (10.5 + w.span * 2.0);
+      const b = w.span * 3.9;
+      const n = r > b ? r - b : 0;
+      const o = r + b;
+      const rx = o + 1.5;
+      const ry = o / 1.55 + 1.5;
+      const x0 = w.x - rx, x1 = w.x + rx;
+      const y0 = w.y - ry, y1 = w.y + ry;
+      if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+      const n2 = n * n, o2 = o * o, invD = 1.0 / (w.span * 1.22), wp = w.phase;
+      const wx = w.x, wy = w.y;
+      // 2 triangles (6 vertices), 10 floats per vertex
+      rippleVerts[off++] = x0; rippleVerts[off++] = y0;
+      rippleVerts[off++] = wx; rippleVerts[off++] = wy; rippleVerts[off++] = r; rippleVerts[off++] = ampEff;
+      rippleVerts[off++] = n2; rippleVerts[off++] = o2; rippleVerts[off++] = invD; rippleVerts[off++] = wp;
+
+      rippleVerts[off++] = x1; rippleVerts[off++] = y0;
+      rippleVerts[off++] = wx; rippleVerts[off++] = wy; rippleVerts[off++] = r; rippleVerts[off++] = ampEff;
+      rippleVerts[off++] = n2; rippleVerts[off++] = o2; rippleVerts[off++] = invD; rippleVerts[off++] = wp;
+
+      rippleVerts[off++] = x0; rippleVerts[off++] = y1;
+      rippleVerts[off++] = wx; rippleVerts[off++] = wy; rippleVerts[off++] = r; rippleVerts[off++] = ampEff;
+      rippleVerts[off++] = n2; rippleVerts[off++] = o2; rippleVerts[off++] = invD; rippleVerts[off++] = wp;
+
+      rippleVerts[off++] = x1; rippleVerts[off++] = y0;
+      rippleVerts[off++] = wx; rippleVerts[off++] = wy; rippleVerts[off++] = r; rippleVerts[off++] = ampEff;
+      rippleVerts[off++] = n2; rippleVerts[off++] = o2; rippleVerts[off++] = invD; rippleVerts[off++] = wp;
+
+      rippleVerts[off++] = x1; rippleVerts[off++] = y1;
+      rippleVerts[off++] = wx; rippleVerts[off++] = wy; rippleVerts[off++] = r; rippleVerts[off++] = ampEff;
+      rippleVerts[off++] = n2; rippleVerts[off++] = o2; rippleVerts[off++] = invD; rippleVerts[off++] = wp;
+
+      rippleVerts[off++] = x0; rippleVerts[off++] = y1;
+      rippleVerts[off++] = wx; rippleVerts[off++] = wy; rippleVerts[off++] = r; rippleVerts[off++] = ampEff;
+      rippleVerts[off++] = n2; rippleVerts[off++] = o2; rippleVerts[off++] = invD; rippleVerts[off++] = wp;
+      wc++;
+    }
+    if (wc > 0) {
+      gl.useProgram(rippleProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, rippleBuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, rippleVerts.subarray(0, off));
+      gl.enableVertexAttribArray(0);
+      gl.enableVertexAttribArray(1);
+      gl.enableVertexAttribArray(2);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 40, 0);
+      gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 40, 8);
+      gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 40, 24);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.drawArrays(gl.TRIANGLES, 0, wc * 6);
+      gl.disable(gl.BLEND);
+      gl.disableVertexAttribArray(1);
+      gl.disableVertexAttribArray(2);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    }
+
+    // Pass 1: base water heightfield + caustics + cycle/shade
+    gl.bindFramebuffer(gl.FRAMEBUFFER, heightFBO);
+    gl.useProgram(heightProg);
     glTimes[0] = t * .46;
     glTimes[1] = t * .39;
     glTimes[2] = t * .24;
     glTimes[3] = t * 2.9;
     glTimes[4] = t * 2.35;
     glTimes[5] = t * 3.3;
-    gl.uniform1fv(glU.t, glTimes);
-    const wc = Math.min(waves.length, MAX_UPLOADED_RIPPLES);
-    const start = Math.max(0, waves.length - wc);
-    for (let i = 0; i < wc; i++) {
-      const w = waves[start + i];
-      const j = i * 8;
-      glWd[j] = w.x; glWd[j + 1] = w.y;
-      glWd[j + 2] = w.age; glWd[j + 3] = w.amp * w.fade;
-      glWd[j + 4] = w.span; glWd[j + 5] = w.decay;
-      glWd[j + 6] = w.phase; glWd[j + 7] = 0;
-    }
-    if (wc > 0) gl.uniform4fv(glU.d, wc === MAX_UPLOADED_RIPPLES ? glWd : glWd.subarray(0, wc * 8));
-    gl.uniform1i(glU.n, wc);
+    gl.uniform1fv(heightU.t, glTimes);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
@@ -902,12 +1076,108 @@ layout = "raw"
     return Math.abs(x - clockSpot.x) <= bounds.x && Math.abs(y - clockSpot.y) <= bounds.y;
   }
 
+  function bakePadSprite(p) {
+    const half = Math.ceil(p.r * 1.12 + 8);
+    const ss = 2;
+    const size = half * 2 * ss;
+    const sc = document.createElement("canvas");
+    sc.width = size;
+    sc.height = size;
+    const sctx = sc.getContext("2d");
+    sctx.scale(ss, ss);
+    sctx.translate(half, half);
+
+    const n = p.edge.length;
+    const cutStart = Math.floor(p.cutAngle / (Math.PI * 2) * n);
+    const cutEnd = n - cutStart;
+
+    function edgePath() {
+      sctx.beginPath();
+      let started = false;
+      for (let i = cutStart; i < cutEnd; i++) {
+        const angle = (i / n) * Math.PI * 2;
+        const rr = p.r * p.edge[i];
+        const x = Math.cos(angle) * rr;
+        const y = Math.sin(angle) * rr;
+        if (!started) { sctx.moveTo(x, y); started = true; }
+        else sctx.lineTo(x, y);
+      }
+      sctx.lineTo(0, 0);
+      sctx.closePath();
+    }
+
+    sctx.fillStyle = "rgba(4, 19, 29, .18)";
+    sctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const angle = (i / n) * Math.PI * 2;
+      const rr = p.r * p.edge[i];
+      const x = Math.cos(angle) * rr + 4;
+      const y = Math.sin(angle) * rr + 5;
+      if (i === 0) sctx.moveTo(x, y);
+      else sctx.lineTo(x, y);
+    }
+    sctx.closePath();
+    sctx.fill();
+
+    const diam = p.r * 2;
+    sctx.save();
+    edgePath();
+    sctx.clip();
+    sctx.drawImage(p.texture, -p.r, -p.r, diam, diam);
+    sctx.restore();
+
+    sctx.strokeStyle = PAL.rim;
+    sctx.lineWidth = 1.2;
+    edgePath();
+    sctx.stroke();
+
+    if (p.flower) {
+      const fx = p.r * 0.05, fy = -p.r * 0.05;
+      const colors = {
+        white: ["#f0ebe0", "#e8e2d4", "#fff8f0"],
+        pink: ["#e6a7b1", "#d4899a", "#f0c0cc"],
+        violet: ["#b48cc4", "#9a6eae", "#c8a4d4"]
+      };
+      const c = colors[p.flowerColor];
+      const petalCount = p.flowerPetals;
+      const petalR = p.r * 0.38;
+      for (let i = 0; i < petalCount; i++) {
+        const a = (i / petalCount) * Math.PI * 2;
+        sctx.fillStyle = c[i % 3];
+        sctx.beginPath();
+        sctx.ellipse(fx + Math.cos(a) * petalR * 0.5, fy + Math.sin(a) * petalR * 0.5, petalR * 0.42, petalR * 0.24, a, 0, Math.PI * 2);
+        sctx.fill();
+      }
+      sctx.fillStyle = "#ffe0c0";
+      sctx.beginPath();
+      sctx.arc(fx, fy, petalR * 0.18, 0, Math.PI * 2);
+      sctx.fill();
+    }
+    p.sprite = sc;
+    p.spriteHalf = half;
+    p.texture = null;
+  }
+
   function buildPads() {
     pads.length = 0;
     const target = Math.max(0, Math.floor(Math.max(7, W * H / 9200) * settings.padScale));
     let attempts = 0;
     while (pads.length < target && attempts++ < target * 80) {
       const r = rand(18, 38);
+      const x = rand(r, W - r);
+      const y = rand(r, H - r);
+      let ok = true;
+      for (const q of pads) {
+        const dx = x - q.x;
+        const dy = y - q.y;
+        const minD = (r + 14) + padRadius(q) - rand(6, 18);
+        if (dx * dx + dy * dy < minD * minD) {
+          ok = false;
+          break;
+        }
+      }
+      if (!ok) continue;
+
       const seed = rand(0, 999);
       const cutAngle = rand(0.15, 0.45);
       const n = 24;
@@ -920,8 +1190,6 @@ layout = "raw"
       const flowerColor = ["white", "pink", "violet"][Math.floor(Math.random() * 3)];
       const flowerPetals = Math.floor(rand(6, 9));
       const veinCount = Math.floor(rand(6, 10));
-      const cutStart = Math.floor(cutAngle / (Math.PI * 2) * 24);
-      const cutEnd = 24 - cutStart;
       const veins = Array.from({ length: veinCount }, (_, i) => {
         const a = (i / veinCount) * Math.PI * 2 + rand(-0.08, 0.08);
         const normA = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
@@ -930,8 +1198,8 @@ layout = "raw"
         return { angle: a, len: nearCut ? rand(0.25, 0.45) : rand(0.78, 0.95), curve: rand(-0.03, 0.03) };
       });
       const p = {
-        x: rand(r, W - r),
-        y: rand(r, H - r),
+        x,
+        y,
         r,
         edge,
         cutAngle,
@@ -943,19 +1211,12 @@ layout = "raw"
         veins,
         flower: Math.random() < 0.35,
         flowerColor,
-        flowerPetals
+        flowerPetals,
+        sprite: null,
+        spriteHalf: 0
       };
-      let ok = true;
-      for (const q of pads) {
-        const dx = p.x - q.x;
-        const dy = p.y - q.y;
-        const minD = padRadius(p) + padRadius(q) - rand(6, 18);
-        if (dx * dx + dy * dy < minD * minD) {
-          ok = false;
-          break;
-        }
-      }
-      if (ok) pads.push(p);
+      bakePadSprite(p);
+      pads.push(p);
     }
     clockSpot = null;
   }
@@ -1280,121 +1541,89 @@ layout = "raw"
     pctx.save();
     pctx.translate(Math.round(p.x), Math.round(p.y + Math.sin(t * 0.9 + p.bob) * 0.7));
     pctx.rotate(p.a + Math.sin(t * 0.16 + p.x) * 0.035);
-
-    const n = p.edge.length;
-    const cutStart = Math.floor(p.cutAngle / (Math.PI * 2) * n);
-    const cutEnd = n - cutStart;
-
-    function edgePath(inset) {
-      pctx.beginPath();
-      let started = false;
-      for (let i = cutStart; i < cutEnd; i++) {
-        const angle = (i / n) * Math.PI * 2;
-        const rr = p.r * p.edge[i] - inset;
-        const x = Math.cos(angle) * rr;
-        const y = Math.sin(angle) * rr;
-        if (!started) { pctx.moveTo(x, y); started = true; }
-        else pctx.lineTo(x, y);
-      }
-      pctx.lineTo(0, 0);
-      pctx.closePath();
-    }
-
-    pctx.fillStyle = "rgba(4, 19, 29, .18)";
-    pctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const angle = (i / n) * Math.PI * 2;
-      const rr = p.r * p.edge[i];
-      const x = Math.cos(angle) * rr + 4;
-      const y = Math.sin(angle) * rr + 5;
-      if (i === 0) pctx.moveTo(x, y);
-      else pctx.lineTo(x, y);
-    }
-    pctx.closePath();
-    pctx.fill();
-
-    const tex = p.texture;
-    const diam = p.r * 2;
-
-    pctx.save();
-    edgePath(0);
-    pctx.clip();
-    pctx.drawImage(tex, -p.r, -p.r, diam, diam);
+    pctx.drawImage(p.sprite, -p.spriteHalf, -p.spriteHalf, p.spriteHalf * 2, p.spriteHalf * 2);
     pctx.restore();
+  }
 
-    pctx.strokeStyle = PAL.rim;
-    pctx.lineWidth = 1.2;
-    edgePath(0);
-    pctx.stroke();
-
-    if (p.flower) {
-      const fx = p.r * 0.05, fy = -p.r * 0.05;
-      const colors = {
-        white: ["#f0ebe0", "#e8e2d4", "#fff8f0"],
-        pink: ["#e6a7b1", "#d4899a", "#f0c0cc"],
-        violet: ["#b48cc4", "#9a6eae", "#c8a4d4"]
-      };
-      const c = colors[p.flowerColor];
-      const petalCount = p.flowerPetals;
-      const petalR = p.r * 0.38;
-      for (let i = 0; i < petalCount; i++) {
-        const a = (i / petalCount) * Math.PI * 2;
-        pctx.fillStyle = c[i % 3];
-        pctx.beginPath();
-        pctx.ellipse(fx + Math.cos(a) * petalR * 0.5, fy + Math.sin(a) * petalR * 0.5, petalR * 0.42, petalR * 0.24, a, 0, Math.PI * 2);
-        pctx.fill();
-      }
-      pctx.fillStyle = "#ffe0c0";
-      pctx.beginPath();
-      pctx.arc(fx, fy, petalR * 0.18, 0, Math.PI * 2);
-      pctx.fill();
-    }
-    pctx.restore();
+  const clockCvs = document.createElement("canvas");
+  const cctx = clockCvs.getContext("2d");
+  let clockCacheKey = "";
+  let clockOriginX = 0;
+  let clockOriginY = 0;
+  let clockFontVersion = 0;
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { clockFontVersion++; });
   }
 
   function drawClock() {
     if (!settings.clock) return;
     if (!clockSpot) clockSpot = findClockSpot();
     const date = new Date();
-    const time = date.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: settings.clockFormat === "secs" ? "2-digit" : undefined,
-      hour12: settings.clockFormat === "12"
-    });
-    const yyyy = date.getFullYear();
-    const mm = String(date.getMonth() + 1).padStart(2, "0");
-    const dd = String(date.getDate()).padStart(2, "0");
-    const dateText = `${yyyy}-${mm}-${dd}`;
-    const size = Math.round(20 * settings.clockScale);
-    const dateSize = Math.max(9, Math.round(size * 0.52));
-    const gap = Math.max(11, Math.round(size * 0.68));
-    pctx.save();
-    pctx.textAlign = "center";
-    pctx.textBaseline = "middle";
-    pctx.lineWidth = 2;
-    pctx.strokeStyle = PAL.water[0];
-    pctx.fillStyle = "rgba(173, 218, 209, .84)";
+    const sec = Math.floor(date.getTime() / 1000);
+    const key = `${sec}|${settings.clockFormat}|${settings.clockDate}|${settings.clockScale}|${clockFontVersion}`;
+    if (key !== clockCacheKey) {
+      clockCacheKey = key;
+      const time = date.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: settings.clockFormat === "secs" ? "2-digit" : undefined,
+        hour12: settings.clockFormat === "12"
+      });
+      const size = Math.round(20 * settings.clockScale);
+      const dateSize = Math.max(9, Math.round(size * 0.52));
+      const gap = Math.max(11, Math.round(size * 0.68));
+      cctx.font = `${size}px "Instrument Serif", Georgia, serif`;
+      const timeWidth = cctx.measureText(time).width;
+      let dateText = "";
+      let maxW = timeWidth;
+      if (settings.clockDate) {
+        const yyyy = date.getFullYear();
+        const mm = String(date.getMonth() + 1).padStart(2, "0");
+        const dd = String(date.getDate()).padStart(2, "0");
+        dateText = `${yyyy}-${mm}-${dd}`;
+        cctx.font = `${dateSize}px "Instrument Serif", Georgia, serif`;
+        const dw = cctx.measureText(dateText).width;
+        if (dw > maxW) maxW = dw;
+      }
+      const padX = Math.ceil(size * 0.35) + 6;
+      const cw = Math.ceil(maxW) + padX * 2;
+      const cy = Math.ceil(size * 0.75) + 6;
+      const ch = settings.clockDate ? cy + gap + Math.ceil(dateSize * 0.75) + 6 : cy * 2;
+      const cx = Math.floor(cw * 0.5);
+      clockCvs.width = cw;
+      clockCvs.height = ch;
+      clockOriginX = cx;
+      clockOriginY = cy;
+      cctx.textAlign = "center";
+      cctx.textBaseline = "middle";
+      cctx.lineWidth = 2;
+      cctx.strokeStyle = PAL.water[0];
+      cctx.fillStyle = "rgba(173, 218, 209, .84)";
+      cctx.font = `${size}px "Instrument Serif", Georgia, serif`;
+      cctx.strokeText(time, cx, cy);
+      cctx.fillText(time, cx, cy);
+      if (settings.clockDate) {
+        const dateX = Math.round(cx - timeWidth * 0.5);
+        cctx.textAlign = "left";
+        cctx.font = `${dateSize}px "Instrument Serif", Georgia, serif`;
+        cctx.strokeText(dateText, dateX, cy + gap);
+        cctx.fillText(dateText, dateX, cy + gap);
+      }
+    }
     const x = Math.round(clockSpot.x);
     const y = Math.round(clockSpot.y + (settings.clockMovement ? Math.sin(t * 0.9 + clockSpot.bob) * 0.7 : 0));
-    pctx.font = `${size}px "Instrument Serif", Georgia, serif`;
-    pctx.strokeText(time, x, y);
-    pctx.fillText(time, x, y);
-    if (settings.clockDate) {
-      const timeWidth = pctx.measureText(time).width;
-      const dateX = Math.round(x - timeWidth * 0.5);
-      pctx.textAlign = "left";
-      pctx.font = `${dateSize}px "Instrument Serif", Georgia, serif`;
-      pctx.strokeText(dateText, dateX, y + gap);
-      pctx.fillText(dateText, dateX, y + gap);
-    }
-    pctx.restore();
+    pctx.drawImage(clockCvs, x - clockOriginX, y - clockOriginY);
   }
+
+  const fishColX = new Int32Array(32);
+  const fishColBend = new Float32Array(32);
 
   function drawFish(k) {
     const L = k.len;
     const Wd = k.width;
-    const wig = Math.sin(k.phase);
+    const phase = k.phase;
+    const curve = k.curve;
+    const wig = Math.sin(phase);
     const accelBend = clamp(Math.max(0, k.acc) / 115, 0, 0.24);
     const bendAmp = 0.18 + k.effort * 0.24 + k.visualThrust * 0.24 + accelBend;
     const s = k.drawScheme;
@@ -1402,12 +1631,12 @@ layout = "raw"
     const bot = k.bot;
     const insetTop = k.insetTop;
     const insetBot = k.insetBot;
+    const swimScale = Wd * bendAmp;
+    const turnScale = -curve * Wd * 0.70;
 
     function bendAt(u) {
       const tailWeight = clamp((0.55 - u) * 1.55, 0, 1);
-      const swim = Math.sin((u + 0.5) * Math.PI * 1.5 + k.phase) * Wd * bendAmp * tailWeight;
-      const turn = -k.curve * Wd * 0.70 * tailWeight * tailWeight;
-      return swim + turn;
+      return Math.sin((u + 0.5) * Math.PI * 1.5 + phase) * swimScale * tailWeight + turnScale * tailWeight * tailWeight;
     }
 
     function pt(u, v) {
@@ -1415,7 +1644,7 @@ layout = "raw"
     }
 
     for (let i = 0; i < FISH_PROFILE.length; i++) {
-      const u = FISH_PROFILE[i][0], w = FISH_PROFILE[i][1];
+      const u = FISH_PROFILE_U[i], w = FISH_PROFILE_W[i];
       const bend = bendAt(u);
       top[i][0] = u * L;
       top[i][1] = -w * Wd + bend;
@@ -1466,19 +1695,28 @@ layout = "raw"
       poly([pt(-0.46, -0.20), pt(-0.28, -0.30), pt(-0.20, 0.24), pt(-0.42, 0.34)], s.spot2, fctx);
       poly([pt(0.22, -0.44), pt(0.45, -0.20), pt(0.35, 0.08), pt(0.16, 0.02)], s.spot, fctx);
     } else if (k.texture) {
-      const res = 2;
+      for (let col = 0; col < 32; col++) {
+        const u = KOI_COLS_U[col];
+        fishColX[col] = Math.round(u * L);
+        fishColBend[col] = bendAt(u);
+      }
       fctx.save();
       fctx.beginPath();
-      for (const [x, y] of insetTop) fctx.lineTo(x, y);
-      for (const [x, y] of insetBot) fctx.lineTo(x, y);
+      for (let i = 0; i < insetTop.length; i++) fctx.lineTo(insetTop[i][0], insetTop[i][1]);
+      for (let i = 0; i < insetBot.length; i++) fctx.lineTo(insetBot[i][0], insetBot[i][1]);
       fctx.closePath();
       fctx.clip();
-      for (const group of k.texture._sampleGroups) {
+      const groups = k.texture._runGroups;
+      for (let g = 0; g < groups.length; g++) {
+        const group = groups[g];
         fctx.fillStyle = group.color;
-        const samples = group.samples;
-        for (let i = 0; i < samples.length; i += 2) {
-          const u = samples[i], v = samples[i + 1];
-          fctx.fillRect(Math.round(u * L), Math.round(v * Wd + bendAt(u)), res, res);
+        const runs = group.runs;
+        for (let i = 0; i < runs.length; i += 3) {
+          const col = runs[i];
+          const bend = fishColBend[col];
+          const y0 = Math.round(runs[i + 1] * Wd + bend);
+          const y1 = Math.round(runs[i + 2] * Wd + bend);
+          fctx.fillRect(fishColX[col], y0, 2, y1 - y0 + 2);
         }
       }
       fctx.restore();
@@ -1515,33 +1753,35 @@ layout = "raw"
     fishDraw.sort((a, b) => b.depth - a.depth);
     for (const k of fishDraw) drawFish(k);
 
-    if (gl) {
-      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, fishCvs);
-      gl.viewport(0, 0, W, H);
-      gl.useProgram(compProg);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, waterTex);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(glCanvas, 0, 0, W * scale, H * scale);
-    } else {
-      ctx.imageSmoothingEnabled = false;
-      ctx.fillStyle = PAL.water[0];
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(fishCvs, 0, 0, W * scale, H * scale);
-    }
-
     pctx.clearRect(0, 0, W, H);
     drawWaterVeil();
     for (const p of pads) drawPad(p);
     drawClock();
     for (const p of pellets) drawPellet(p);
     for (const p of pops) drawPop(p);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(pond, 0, 0, W * scale, H * scale);
+
+    if (gl) {
+      gl.viewport(0, 0, W, H);
+      gl.useProgram(compProg);
+      gl.uniform1fv(compU.t, glTimes);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, heightTex);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, fishCvs);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, overlayTex);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, pond);
+      gl.activeTexture(gl.TEXTURE5);
+      gl.bindTexture(gl.TEXTURE_2D, rippleTex);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    } else {
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = PAL.water[0];
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(fishCvs, 0, 0, W * scale, H * scale);
+      ctx.drawImage(pond, 0, 0, W * scale, H * scale);
+    }
   }
 
   function frame(now) {
@@ -1554,9 +1794,22 @@ layout = "raw"
 
   loadSettingsFromUrl();
   if (gl) {
-    gl.useProgram(glProg);
-    for (let i = 0; i < PAL.water.length; i++) gl.uniform3fv(glU.p[i], hexRGB(PAL.water[i]));
-    gl.uniform3fv(glU.f, hexRGB(PAL.foam));
+    const palData = new Uint8Array(8 * 4);
+    for (let i = 0; i < 8; i++) {
+      const rgb = hexToRGB(PAL.water[i]);
+      palData[i * 4] = rgb[0]; palData[i * 4 + 1] = rgb[1]; palData[i * 4 + 2] = rgb[2]; palData[i * 4 + 3] = 255;
+    }
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, bayerTex);
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, palTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 8, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, palData);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.useProgram(compProg);
+    gl.uniform3fv(compU.p0, hexRGB(PAL.water[0]));
+    gl.uniform3fv(compU.p6, hexRGB(PAL.water[6]));
+    gl.uniform3fv(compU.p7, hexRGB(PAL.water[7]));
+    gl.uniform3fv(compU.f, hexRGB(PAL.foam));
   }
   resize();
   buildPads();
