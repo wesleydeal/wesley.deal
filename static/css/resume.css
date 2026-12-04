@@ -664,9 +664,9 @@ li::marker {
 
 .skill {
   display: grid;
-  grid-template-columns: 5.5em minmax(0, 1fr);
+  grid-template-columns: 9.5em minmax(0, 1fr);
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
   padding: 4px 7px;
   break-inside: avoid;
 }
