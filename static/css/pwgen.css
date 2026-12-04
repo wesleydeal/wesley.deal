@@ -1,3 +1,7 @@
+.page > article.prose:has(> #pwgen) {
+  max-width: none;
+}
+
 .pwgen {
   --pw-gap: .75rem;
 }

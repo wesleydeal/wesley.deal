@@ -38,4 +38,4 @@ Once upon a time, this was a style guide for my personal webpage. But I've come 
 6. Contrast matters.
 7. Neither light mode nor dark mode receives preferential treatment.
 
-[^1] Discretion is required here, because change is often good.
+[^1]: Discretion is required here, because change is often good.

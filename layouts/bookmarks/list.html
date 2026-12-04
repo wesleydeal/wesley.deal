@@ -1,52 +1,27 @@
 {{ define "main" }}
 {{- $groups := hugo.Data.bookmarks.groups -}}
+{{- $intro := .Content -}}
 <div class="page-panes">
   <main class="page">
-    <article class="prose">
-      <header class="page-head">
+    <article class="prose bm-directory">
+      <header class="page-head{{ if not (strings.TrimSpace (plainify $intro)) }} bm-head-no-intro{{ end }}">
         <h1>{{ .Title }}</h1>
         {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
       </header>
-      {{ .Content }}
+      {{ $intro }}
       {{- range $groups }}
-      <h2 id="{{ .id }}">{{ .name }}</h2>
+      <h2 class="bm-category" id="{{ .id }}">{{ .name }}</h2>
       {{- with .intro }}
       <p class="bm-intro">{{ . | markdownify }}</p>
       {{- end }}
       {{- with .items }}
-      <ul class="bm-list">
-        {{- range . }}
-        <li{{ if not .note }} class="bm-single"{{ end }}>
-          <span class="bm-title">
-            {{- if .links -}}
-              {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
-              {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
-            {{- else -}}
-              <a href="{{ .url }}">{{ .title }}</a>
-            {{- end -}}
-          </span>
-          {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
-        </li>
-        {{- end }}
-      </ul>
+      {{ partial "bookmark-list.html" . }}
       {{- end }}
       {{- range .subgroups }}
-      <h3 id="{{ .id }}" class="bm-subhead">{{ .name }}</h3>
-      <ul class="bm-list">
-        {{- range .items }}
-        <li{{ if not .note }} class="bm-single"{{ end }}>
-          <span class="bm-title">
-            {{- if .links -}}
-              {{- with .label }}<span class="bm-label">{{ . }}:</span> {{ end -}}
-              {{- range $i, $l := .links }}{{ if $i }}<span class="bm-sep">, </span>{{ end }}<a href="{{ $l.url }}">{{ $l.title }}</a>{{ end -}}
-            {{- else -}}
-              <a href="{{ .url }}">{{ .title }}</a>
-            {{- end -}}
-          </span>
-          {{- with .note }}<span class="bm-note">{{ . | markdownify }}</span>{{ end }}
-        </li>
-        {{- end }}
-      </ul>
+      <section class="bm-subgroup" aria-labelledby="{{ .id }}">
+        <h3 id="{{ .id }}" class="bm-subhead">{{ .name }}</h3>
+        {{ partial "bookmark-list.html" .items }}
+      </section>
       {{- end }}
       {{- end }}
     </article>
