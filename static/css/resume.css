@@ -15,8 +15,9 @@
 
   --res-size: 9pt;
   --res-lh: 1.46;
-  --res-bullet-gap: 2px;
+  --res-bullet-gap: 4px;
   --res-sec-gap: 15px;
+  --res-margin: 0.5in;
   --zoom: 1;
 }
 
@@ -206,7 +207,7 @@ body {
   position: relative;
   width: 8.5in;
   min-height: 11in;
-  padding: 0.47in 0.62in 0.39in;
+  padding: var(--res-margin);
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 3px;
@@ -762,7 +763,7 @@ footer {
 @media print {
   @page {
     size: letter;
-    margin: 0.47in 0.62in 0.39in;
+    margin: 0.5in;
   }
   :root {
     --surface: #f1f0ec !important;
@@ -794,7 +795,7 @@ footer {
   }
   .sheet {
     width: auto;
-    min-height: calc(11in - 0.86in);
+    min-height: calc(11in - 1in);
     margin: 0;
     padding: 0;
     border: none;

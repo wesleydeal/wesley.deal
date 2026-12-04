@@ -6,17 +6,17 @@ revised: December 2026
 default_variant: general
 variants:
   - id: general
-    label: Systems / IT
+    label: Generalist
     listed: true
   - id: devops
-    label: DevOps / SRE
-    listed: true
+    label: DevOps
+    listed: false
   - id: security
     label: Security
-    listed: true
+    listed: false
   - id: neteng
     label: Networking
-    listed: true
+    listed: false
 experience:
   - title: IT Systems Engineer
     org: Fellowship Christian School
@@ -30,8 +30,8 @@ experience:
         text:
           Own server infrastructure lifecycle (40 VMs across 6
           Hyper-V/Proxmox hosts), managing patching, DNS/DHCP, and root cause
-          analysis; cut anticipated hardware and MS licensing costs by >60%
-          with right-sized procurement.
+          analysis; cut anticipated hardware and Microsoft licensing costs by
+          >60% with right-sized procurement
         variants:
           devops: Own bare-metal through container lifecycle across 39 VMs on 6
             Hyper-V/Proxmox hosts and 3 Debian container hosts; cut physical
@@ -54,7 +54,7 @@ experience:
           devops: 6
           security: 1
         text:
-          Automated user provisioning and offboarding, syncing 1300+ users across
+          Automated user provisioning and offboarding, syncing 1,300+ users across
           Active Directory, Entra ID, and Google Workspace using custom
           PowerShell tooling with validation and recovery
         variants:
@@ -69,9 +69,9 @@ experience:
       - order:
           general: 3
           security: 2
-        text: Administer and harden 1400+ endpoints (Windows, macOS, iPads,
+        text: Administer and harden 1,400+ endpoints (Windows, macOS, iPads,
           Chromebooks) via Group Policy, Intune, and Mosyle, standardizing OS
-          deployments, patching, and software distribution.
+          deployments, patching, and software distribution
         variants:
           security:
             Hardened and administer ~1,400 endpoints (Windows, macOS, iPads,
@@ -85,9 +85,9 @@ experience:
           general: 6
           devops: 1
         text:
-          Built a pyinfra-based configuration management system for managing
-          Debian-based Docker Compose container hosts, guarding services
-          behind an SSO-authenticated reverse proxy
+          Built Infrastructure-as-Code Docker hosts guarding services behind an
+          SSO-authenticated reverse proxy, using pyinfra and a custom frontend
+          to manage Debian systems and Compose stacks
         variants:
           devops:
             Engineered an internal Python/pyinfra Infrastructure as Code (IaC) and
@@ -101,9 +101,10 @@ experience:
           general: 7
           devops: 2
         text:
-          Design and operate production Go services, notably an IT service desk with
-          AI-assisted intake (halving ticket resolution time YoY), a building
-          door-control service, and an OAuth 2.0 MCP server.
+          "Design and deploy production Go services: an IT service desk with
+          AI-assisted intake (halving ticket resolution time YoY), a
+          donor-tracking system, a campus access report system, and an MCP
+          integration for a legacy messaging platform"
         variants:
           devops:
             Migrated the internal helpdesk from Spiceworks/PHP/MySQL to a production
@@ -157,7 +158,7 @@ experience:
         text:
           Modernized campus networking across 18 HPE/Aruba switches and 46 Ruckus
           wireless access points with redundancy, VLAN segmentation, Wi-Fi 6,
-          and 802.1X RADIUS; deployed NetBird as a zero-trust WireGuard VPN.
+          and 802.1X RADIUS; deployed NetBird as a zero-trust WireGuard VPN
         variants:
           security:
             Segmented campus networks across 18 switches and 46 wireless access
@@ -199,7 +200,7 @@ experience:
           Strengthened backup resilience and security posture via immutable Veeam
           backups on Proxmox, Duo MFA/SSO, Defender, Graylog, centralized
           patching, and pre-deployment AppSec reviews for internal and
-          colleague-built apps.
+          colleague-built apps
         variants:
           devops: Hardened operational reliability with immutable Veeam Hardened
             Repository backups on Proxmox, LibreNMS/Graylog/Uptime Kuma
@@ -227,10 +228,10 @@ experience:
           general: 8
           neteng: 6
         text:
-          Built a version-controlled IT operations vault documenting architecture,
-          disaster recovery procedures, incident response playbooks, change
-          logs, and multi-year hardware lifecycle plans for IT staff and
-          leadership.
+          Established a version-controlled IT operations vault documenting
+          architecture, disaster recovery procedures, incident response
+          playbooks, change logs, and multi-year hardware lifecycle plans for IT
+          staff and leadership
         exclude:
           - devops
           - security
@@ -240,10 +241,10 @@ experience:
     bullets:
       - text:
           Planned, priced, pitched, and implemented hardware, software, and workflow
-          overhauls for small-business clients.
+          overhauls for small-business clients
       - text:
           Installed and tuned Ubiquiti wireless networks at up to warehouse scale
-          for high reliability coverage.
+          for high-reliability coverage
         variants:
           neteng:
             Designed, installed, and RF-tuned warehouse-scale Ubiquiti wireless
@@ -251,13 +252,13 @@ experience:
             throughput.
       - text:
           Automated monthly PC maintenance with PowerShell, reducing
-          technician hands-on time by roughly 80%.
+          technician hands-on time by roughly 80%
       - text:
           Developed a client ROI tracking portal for a legal firm, among other
-          web and software projects.
+          web and software projects
         only: [general]
 education:
-  - title: B.Sc. in Information Technology
+  - title: Bachelor of Science in Information Technology
     org: Kennesaw State University
     dates: May 2023
     note: Concentration in Cyber Operations Security; Minor in Computer Science;

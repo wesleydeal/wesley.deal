@@ -8,7 +8,7 @@
   function computeFitZoom() {
     if (window.innerWidth <= 8.8 * 96) return 1.0;
     const target = (window.innerWidth - 64) / SHEET_PX;
-    const clamped = Math.max(0.95, Math.min(1.45, target));
+    const clamped = Math.max(0.95, Math.min(1.3, target));
     return Math.round(clamped * 20) / 20;
   }
 
@@ -98,9 +98,23 @@
   const controls = [
     { id: "tune-size", out: "tune-size-out", prop: "--res-size", unit: "pt", def: "9" },
     { id: "tune-lh", out: "tune-lh-out", prop: "--res-lh", unit: "", def: "1.46" },
-    { id: "tune-gap", out: "tune-gap-out", prop: "--res-bullet-gap", unit: "px", def: "2" },
-    { id: "tune-sec", out: "tune-sec-out", prop: "--res-sec-gap", unit: "px", def: "15" }
+    { id: "tune-gap", out: "tune-gap-out", prop: "--res-bullet-gap", unit: "px", def: "4" },
+    { id: "tune-sec", out: "tune-sec-out", prop: "--res-sec-gap", unit: "px", def: "15" },
+    { id: "tune-margin", out: "tune-margin-out", prop: "--res-margin", unit: "in", def: "0.5", printMargin: true }
   ];
+
+  let printMarginStyle = null;
+  function updatePrintMargin(val) {
+    const num = parseFloat(val);
+    if (!Number.isFinite(num)) return;
+    if (!printMarginStyle) {
+      printMarginStyle = document.createElement("style");
+      printMarginStyle.id = "tune-print-margin";
+      document.head.appendChild(printMarginStyle);
+    }
+    const vert = (num * 2).toFixed(2);
+    printMarginStyle.textContent = `@media print { @page { margin: ${num}in; } .sheet { min-height: calc(11in - ${vert}in); } }`;
+  }
 
   function applyControl(c, val) {
     const input = document.getElementById(c.id);
@@ -109,6 +123,7 @@
     input.value = val;
     root.style.setProperty(c.prop, val + c.unit);
     if (out) out.textContent = val + c.unit;
+    if (c.printMargin) updatePrintMargin(val);
     updatePageGuides();
   }
 
