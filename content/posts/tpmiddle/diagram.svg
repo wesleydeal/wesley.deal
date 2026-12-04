@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 0 625 300" width="625" height="300" aria-hidden="true">
+  <style>
+    svg { --ink:#282420; --paper:#f6f2e9; --shade:#ddd5c8; --fine:#71665a; --red:#b52630; --red-side:#851d26; --mark:#fff5e8 }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink:#e8e0d3; --paper:#292724; --shade:#393430; --fine:#a99e91; --red:#df535c; --red-side:#a5333c; --mark:#211315 }
+    }
+    .line,.paper,.shade,.red,.red-side,.fine,.mark,.concept,.concept-head { stroke-linecap:round; stroke-linejoin:round }
+    .line,.paper,.shade,.red,.red-side { stroke:#282420 }
+    .line,.fine,.mark,.concept,.concept-head { fill:none }
+    .paper { fill:#f6f2e9 }
+    .shade { fill:#ddd5c8 }
+    .red { fill:#b52630 }
+    .red-side { fill:#851d26 }
+    .fine { stroke:#71665a }
+    .mark { stroke:#fff5e8 }
+    .dots { fill:#b52630 }
+    .concept,.concept-head { stroke:#b52630; stroke-width:1.6 }
+    .concept { stroke-dasharray:5 4 }
+    .line,.paper,.shade,.red,.red-side { stroke-width:1.75 }
+    .fine { stroke-width:.85 }
+    .mark { stroke-width:1.15 }
+    @supports (color: var(--ink)) {
+      .line,.paper,.shade,.red,.red-side { stroke:var(--ink) }
+      .paper { fill:var(--paper) }
+      .shade { fill:var(--shade) }
+      .red { fill:var(--red) }
+      .red-side { fill:var(--red-side) }
+      .fine { stroke:var(--fine) }
+      .mark { stroke:var(--mark) }
+      .dots { fill:var(--red) }
+      .concept,.concept-head { stroke:var(--red) }
+    }
+  </style>
+  <defs>
+    <pattern id="grip-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(43)">
+      <path class="fine" d="M0 0v5" opacity=".45"/>
+    </pattern>
+  </defs>
+
+  <!-- ThinkPad G, H, B smile keycaps with scalloped TrackPoint cutouts -->
+  <g id="thinkpad-cluster">
+    <path class="shade" d="M47.8 72.8 L47.8 83.3 L66.9 113.8 C79.8 121.9 98.3 121.4 115.2 118.7 C112.8 113.8 115.2 109.5 121.2 107.9 L121.2 97.4 L104.2 70.4 Z"/>
+    <path class="paper" d="M51 69.7 L97 67.2 Q102 66.9 104.2 70.4 L121.2 97.4 C115.2 99 112.8 103.3 115.2 108.2 C98.3 110.9 79.8 111.4 66.9 103.2 L48.2 73.5 Q46 70 51 69.7 Z"/>
+    <path class="fine" d="M57.1 73.4 L95.7 71.2 Q98.9 71.1 100.3 73.3 L114.8 96.3 C111.3 98.2 109.6 101.1 110 104.5 C95.8 106.1 82.4 106.5 70 99.1 L55.3 75.8 Q53.9 73.5 57.1 73.4 Z"/>
+
+    <path class="shade" d="M111.8 69.3 L111.8 79.8 L129.2 107.5 L147.9 116.9 C166.8 117.6 184.8 116.1 186.9 107.2 L186.9 96.7 L168.2 66.9 Z"/>
+    <path class="paper" d="M115 66.2 L161 63.7 Q166 63.4 168.2 66.9 L186.9 96.7 C184.8 105.6 166.8 107.1 147.9 106.4 C144.2 101.6 136.7 97.8 129.2 97 L112.2 70 Q110 66.5 115 66.2 Z"/>
+    <path class="fine" d="M121.1 69.9 L159.7 67.7 Q162.9 67.6 164.3 69.8 L179 93.1 C176.4 101.4 163.4 102.4 148.2 102.4 C144.4 99.2 139.2 96.6 133.8 95.2 L119.3 72.3 Q117.9 70 121.1 69.9 Z"/>
+
+    <path class="shade" d="M107.9 115.8 L107.9 126.3 L127.1 156.8 C134.4 165.1 148.6 165.2 160.9 164.6 C173.2 163.9 186.4 162.3 183.1 153.7 L183.1 143.2 Z"/>
+    <path class="paper" d="M111.2 112.8 L118.4 112.4 C129.9 123.2 152.4 122 149.9 110.6 L157.2 110.2 Q162.2 110 164.4 113.5 L183.1 143.2 C186.4 151.8 173.2 153.4 160.9 154.1 C148.6 154.7 134.4 154.6 127.1 146.3 L108.4 116.5 Q106.2 113 111.2 112.8 Z"/>
+    <path class="fine" d="M117.3 116.4 L119.3 116.3 C132.8 125.2 152 124.1 153.9 114.4 L155.9 114.3 Q159.1 114.1 160.5 116.4 L175.1 139.7 C178 147.5 167.8 148.7 157.9 149.2 C148 149.8 137 149.8 130.1 142.1 L115.5 118.8 Q114.1 116.6 117.3 116.4 Z"/>
+
+    <!-- TrackPoint red nub (3D oblique puck) -->
+    <path class="red-side" d="M119.4 103.5v6.0c0 4.7 5.7 8.4 12.8 8.4s12.8-3.7 12.8-8.4v-6.0z"/>
+    <ellipse class="red" cx="132.2" cy="103.1" rx="12.8" ry="8.4" transform="rotate(8 132.2 103.1)"/>
+    <path class="mark" d="M125.3 100.8h.1 M130.3 100.1h.1 M135.7 100.2h.1 M125.2 103.9h.1 M130 103.6h.1 M134.8 103.4h.1 M139.6 103.1h.1 M129.5 106.8h.1 M134.4 106.6h.1 M139.1 106.2h.1"/>
+
+    <!-- 3-button TrackPoint bar (beefier scale with raised tactile dots) -->
+    <path class="shade" d="M79.8 179.7 L79.8 191.7 L99.6 223.2 Q100.9 225.3 103.9 225.1 L285.9 215.1 Q288.9 214.9 287.6 212.8 L287.6 200.8 Z"/>
+    <path class="paper" d="M81.9 178.1 L263.9 168.1 Q266.9 167.9 268.2 170 L287.6 200.8 Q288.9 202.9 285.9 203.1 L103.9 213.1 Q100.9 213.3 99.6 211.2 L80.2 180.4 Q78.9 178.3 81.9 178.1 Z"/>
+    <path fill="url(#grip-hatch)" d="M147.1 174.9 L199.1 172.1 L220.6 206.2 L168.6 209.1 L147.1 174.9 Z"/>
+    <path class="line" d="M146.9 174.5 L168.9 209.5 L168.9 221.5 M198.9 171.7 L220.9 206.7 L220.9 218.7"/>
+    <path class="fine" d="M103.7 209.5 L161.7 206.3 M171.7 205.8 L213.7 203.4 M223.7 202.9 L281.7 199.7"/>
+    <circle class="dots" cx="157.5" cy="178.7" r="1.75"/><circle class="dots" cx="164.9" cy="178.3" r="1.75"/><circle class="dots" cx="172.3" cy="177.8" r="1.75"/><circle class="dots" cx="179.7" cy="177.4" r="1.75"/><circle class="dots" cx="187.1" cy="177" r="1.75"/><circle class="dots" cx="194.5" cy="176.6" r="1.75"/>
+  </g>
+
+  <!-- Microsoft Wheel Mouse Optical in 3/4 oblique perspective -->
+  <g id="wheel-mouse">
+    <path class="line" d="M486 90 C475 82 463 73 451 64"/>
+    <path class="shade" d="M451 126 C450 140 464 150 485 168 C511 191 528 219 543 237 C555 250 577 253 594 247 C613 241 635 227 641 207 L617 190 L474 119 Z"/>
+    <path class="paper" d="M451 126 C451 111 472 97 494 85 C508 77 520 74 533 80 C551 88 570 101 589 118 C613 140 635 164 641 185 C647 206 641 217 624 222 C604 227 612 248 581 249 C564 250 551 245 543 237 C521 211 510 178 486 157 C469 144 451 141 451 126 Z"/>
+    <path class="line" d="M486 157 C485 142 498 126 514 114 C521 116 527 116 531 112 C534 109 534 105 531 103 C540 98 547 95 555 92"/>
+    <path class="shade" d="M489 95 C493 89 501 90 508 93 C515 96 521 102 527 106 Q531 110 530 113 C524 110 518 109 511 108 C501 107 491 102 489 95 Z"/>
+    <path class="red" d="M491 95 C494 91 501 91 506 94 C512 97 515 101 512 104 C509 108 503 105 498 103 C493 101 489 98 491 95 Z"/>
+    <path class="mark" d="M495 99 Q496 95 499 93 M499 102 Q500 97 503 94 M503 104 Q505 99 507 96 M507 105 Q509 101 510 99"/>
+    <path class="line" d="M503 62 C515 57 531 65 535 77 M510 64 L503 62 L507 56 M528 73 L535 77 L536 69"/>
+  </g>
+
+  <!-- Conceptual dashed connector: TrackPoint + middle button → scroll wheel -->
+  <path class="concept" d="M150 105 C235 110 295 128 355 128"/>
+  <path class="concept" d="M202 184 C255 162 302 135 355 128 C406 121 446 112 484 101"/>
+  <path class="concept-head" d="M475 99 L485 101 L478 108"/>
+</svg>
