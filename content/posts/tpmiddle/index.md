@@ -6,17 +6,27 @@ updated = 2026-12-04
 
 ![Diagram showing the ThinkPad TrackPoint middle mouse button mapped to a normal mouse scroll wheel](diagram.svg)
 
-On ThinkPads running Windows (and a steadily decreasing number of competitors), the middle mouse button below the TrackPoint can be used as a scroll modifier for the TrackPoint or a middle-click/MOUSE3 button, but not both at the same time. Here are some ways to make it work with both.
+On ThinkPads running Windows, the middle mouse button below the TrackPoint can be used as a scroll modifier for the TrackPoint or a middle-click/MOUSE3 button, but not both at the same time. Here are some ways to make it work with both.
 
-> **Note for KDE Plasma users:** On KDE Plasma, this feature is built in under **System Settings → Mouse & Touchpad → "Scroll when moving pointer" → "while pressing the middle button"**.
+## In KDE Plasma on Linux
+This is native functionality: **System Settings → Mouse & Touchpad → "Scroll when moving pointer" → "while pressing the middle button"**
 
 ## Recommended Solution: LibreScroll
 
 [LibreScroll](https://github.com/EsportToys/LibreScroll) is a general solution to this problem written by EsportToys. It converts motion into scroll momentum with any mouse while the middle button is held.
 
-As with TPMiddle, it's recommended to drop it into your startup folder `%appdata%\Microsoft\Windows\Start Menu\Programs\Startup`.
+As with TPMiddle, you can drop it into your startup folder `%appdata%\Microsoft\Windows\Start Menu\Programs\Startup` to launch automatically
 
-## TPMiddle
+The developer recommends these parameters for ThinkPad users:
+* Friction: 30
+* Y-Sensitivity: 90
+* X-Sensitivity: 90
+* Minimum X-Step: 10
+* Minimum Y-Step: 10
+* Flick Mode: No
+* ThinkPad Mode: Yes
+
+## Legacy: TPMiddle
 
 TPMiddle.exe was a brilliant program by Gerhard Wiesinger that allows both functions at once by detecting whether or not the mouse is moved between press and release.
 
