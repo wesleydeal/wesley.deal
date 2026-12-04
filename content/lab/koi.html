@@ -1,0 +1,1700 @@
++++
+title = "Koi Pond Screensaver"
+date = 2026-05-29
+layout = "raw"
++++
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #061923;
+  }
+
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .controls {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    display: grid;
+    gap: 8px;
+    min-width: 150px;
+    padding: 10px 12px;
+    color: #b8d7cf;
+    background: rgba(4, 19, 29, .62);
+    border: 1px solid rgba(111, 178, 169, .22);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+    font: 13px/1.1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .18s linear, transform .18s linear;
+    pointer-events: none;
+  }
+
+  .controls.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .controls label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+  }
+
+  .controls input[type="range"] {
+    width: 78px;
+    accent-color: #6fb2a9;
+  }
+
+  .controls input[type="checkbox"] {
+    accent-color: #6fb2a9;
+  }
+
+  .controls select {
+    color: #b8d7cf;
+    background: rgba(6, 25, 35, .82);
+    border: 1px solid rgba(111, 178, 169, .24);
+    font: inherit;
+  }
+
+  .subcontrols {
+    display: grid;
+    gap: 7px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(111, 178, 169, .20);
+  }
+</style>
+</head>
+<body>
+<canvas id="pond"></canvas>
+<div id="controls" class="controls" aria-label="screensaver controls">
+  <label>auto-feed <input id="autoFeed" type="checkbox" checked></label>
+  <label>clock <input id="clockToggle" type="checkbox"></label>
+  <div class="subcontrols" aria-label="clock options">
+    <label>scale <input id="clockScale" type="range" min="0.9" max="2.7" step="0.1" value="1.6"></label>
+    <label>time <select id="clockFormat"><option value="12">12h</option><option value="24">24h</option><option value="secs">secs</option></select></label>
+    <label>date <input id="clockDate" type="checkbox"></label>
+    <label>movement <input id="clockMovement" type="checkbox" checked></label>
+  </div>
+  <label>lily pads <input id="padSlider" type="range" min="0" max="2" step="0.1" value="1"></label>
+  <label>scale <input id="scaleSlider" type="range" min="1" max="10" step="1" value="1"></label>
+  <label>fish <input id="fishSlider" type="range" min="1" max="15" step="1" value="6"></label>
+</div>
+<script>
+(() => {
+  "use strict";
+
+  const canvas = document.getElementById("pond");
+  const controls = document.getElementById("controls");
+  const autoFeedInput = document.getElementById("autoFeed");
+  const clockInput = document.getElementById("clockToggle");
+  const clockScaleInput = document.getElementById("clockScale");
+  const clockFormatInput = document.getElementById("clockFormat");
+  const clockDateInput = document.getElementById("clockDate");
+  const clockMovementInput = document.getElementById("clockMovement");
+  const padSlider = document.getElementById("padSlider");
+  const scaleSlider = document.getElementById("scaleSlider");
+  const fishSlider = document.getElementById("fishSlider");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const pond = document.createElement("canvas");
+  const pctx = pond.getContext("2d", { alpha: true });
+  const fishCvs = document.createElement("canvas");
+  const fctx = fishCvs.getContext("2d", { alpha: true });
+
+  let MAX_UPLOADED_RIPPLES = 64;
+  const SOFT_RIPPLE_CAP = 384;
+  const RIPPLE_RETIRE_AGE = 6.0;
+  const RIPPLE_FADE_SPEED = 1.8;
+
+  const glCanvas = document.createElement("canvas");
+  const gl = glCanvas.getContext("webgl", { alpha: false, antialias: false, preserveDrawingBuffer: true, premultipliedAlpha: false });
+  let glProg, glU, glWd, glTimes, compProg, compU, compALoc, waterFBO, waterTex, sceneTex, quadBuf;
+  if (gl) {
+    const maxFragUniforms = gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS) || 128;
+    MAX_UPLOADED_RIPPLES = Math.max(8, Math.min(128, Math.floor((maxFragUniforms - 32) / 2)));
+
+    function makeShader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(type === gl.VERTEX_SHADER ? "VS" : "FS", gl.getShaderInfoLog(s));
+      return s;
+    }
+    function makeProgram(vs, fs) {
+      const p = gl.createProgram();
+      gl.attachShader(p, vs);
+      gl.attachShader(p, fs);
+      gl.bindAttribLocation(p, 0, "a");
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error("LINK:", gl.getProgramInfoLog(p));
+      return p;
+    }
+    const vsSrc = "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}";
+    const sharedVs = makeShader(gl.VERTEX_SHADER, vsSrc);
+
+    const waterFsSrc = [
+      "precision highp float;",
+      "uniform vec2 uR;",
+      "uniform float uT[6];",
+      `uniform vec4 uD[${MAX_UPLOADED_RIPPLES * 2}];`,
+      "uniform int uN;",
+      "uniform vec3 uP0,uP1,uP2,uP3,uP4,uP5,uP6,uP7;",
+      "uniform vec3 uF;",
+      "float hash(float n);",
+      "float n2d(float x,float y);",
+      "float bgv(float x,float y){",
+      "float n1=n2d(x*.012+uT[0]*.03,y*.012-uT[1]*.03)*2.-1.;",
+      "float n2=n2d(x*.021-uT[2]*.02,y*.021+uT[3]*.02)*2.-1.;",
+      "float n3=n2d(x*.034+uT[4]*.015,y*.034-uT[5]*.015)*2.-1.;",
+      "float n4=n2d(x*.071+uT[0]*.012,y*.071-uT[1]*.012)*2.-1.;",
+      "float n5=n2d(x*.113-uT[2]*.010,y*.113+uT[3]*.010)*2.-1.;",
+      "float v=0.0;",
+      "float current=sin(x*.011+y*.007+uT[0]*.24+n1*.95);",
+      "current+=sin(x*.006-y*.010-uT[1]*.20+n2*.85)*.85;",
+      "v+=current*.19;",
+      "v+=sin(x*.027+y*.018+uT[2]*.62+n1*.65)*.095;",
+      "v+=sin(x*.041-y*.026-uT[3]*.54+n2*.58)*.075;",
+      "v+=sin(x*.073+y*.034+uT[4]*.46+n3*.48)*.052;",
+      "v+=sin(x*.128-y*.061-uT[5]*.38+n4*.70)*.044;",
+      "v+=sin(x*.205+y*.103+uT[0]*.88+n5*.55)*.032;",
+      "float lane=sin((x+y*1.65)*.030+uT[1]*.34+n3*1.15);",
+      "lane+=sin((x*1.55-y*.80)*.023-uT[2]*.30+n1*.85)*.72;",
+      "v+=smoothstep(.48,.92,lane)*.13;",
+      "v-=smoothstep(.56,.96,-lane)*.11;",
+      "return v;}",
+      "float ripv(float x,float y){",
+      "float v=0.0;",
+      `for(int i=0;i<${MAX_UPLOADED_RIPPLES};i++){if(i>=uN)break;`,
+      "vec4 w0=uD[i*2],w1=uD[i*2+1];",
+      "float wx=w0.x,wy=w0.y,wa=w0.z,wb=w0.w,ws=w1.x,wd=w1.y,wp=w1.z;",
+      "float dx=x-wx,dy=(y-wy)*1.55,d2=dx*dx+dy*dy;",
+      "float r=wa*(10.5+ws*2.0),b=ws*3.9,n=max(0.,r-b),o=r+b;",
+      "if(d2<n*n||d2>o*o)continue;",
+      "float d=sqrt(d2);",
+      "float birth=smoothstep(0.0,.32,wa);",
+      "float ageFade=1.0-smoothstep(1.0+wd*.4,3.8+wd*.9,wa);",
+      "float life=birth*ageFade*ageFade;",
+      "float spread=exp(-d*.017);",
+      "float f=exp(-abs(d-r)/(ws*1.22))*life*spread;",
+      "v+=sin((d-r)*.82+wp)*f*wb;}",
+      "return v;}",
+      "float hash(float n){return fract(sin(n)*43758.5453);}",
+      "float n2d(float x,float y){float ix=floor(x),iy=floor(y);float fx=fract(x),fy=fract(y);",
+      "fx=fx*fx*(3.0-2.0*fx);fy=fy*fy*(3.0-2.0*fy);",
+      "float a=hash(ix+iy*57.0),b=hash(ix+1.0+iy*57.0),c=hash(ix+(iy+1.0)*57.0),d=hash(ix+1.0+(iy+1.0)*57.0);",
+      "return mix(mix(a,b,fx),mix(c,d,fx),fy);}",
+      "float micro(float x,float y){",
+      "float v=0.0;v+=n2d(x*.11+uT[0]*.72,y*.11+uT[1]*.54)*.055;",
+      "v+=n2d(x*.23-uT[2]*1.05,y*.23+uT[3]*.86)*.044;",
+      "v+=n2d(x*.43+uT[4]*1.65,y*.43-uT[5]*1.28)*.036;",
+      "v+=n2d(x*.74-uT[1]*2.15,y*.74+uT[2]*1.72)*.030;",
+      "v+=sin(x*.37+y*.19+uT[3]*2.4)*.014;",
+      "v+=sin(x*.52-y*.31-uT[4]*2.0)*.010;return v;}",
+      "vec2 warp(vec2 p){",
+      "float a=n2d(p.x*.004+uT[0]*.02,p.y*.004-uT[1]*.02)*2.-1.;",
+      "float b=n2d(p.x*.006-uT[2]*.018,p.y*.006+uT[3]*.018)*2.-1.;",
+      "float c=n2d(p.x*.0018+uT[4]*.03,p.y*.0018-uT[5]*.03)*2.-1.;",
+      "float d=n2d(p.x*.009-uT[5]*.015,p.y*.009+uT[0]*.015)*2.-1.;",
+      "p+=vec2(a*1.25+d*.55,b*1.25-d*.35);",
+      "float r=c*.085;",
+      "mat2 m=mat2(cos(r),-sin(r),sin(r),cos(r));",
+      "return m*p;}",
+      "vec3 getP(float i){",
+      "if(i<.5)return uP0;if(i<1.5)return uP1;if(i<2.5)return uP2;",
+      "if(i<3.5)return uP3;if(i<4.5)return uP4;if(i<5.5)return uP5;if(i<6.5)return uP6;return uP7;}",
+      "float di(float gx,float gy){",
+      "float m=mod(gx,4.),n=mod(gy,4.);",
+      "if(m<.5&&n<.5)return 0.;if(m<1.5&&n<.5)return .5;if(m<2.5&&n<.5)return .13;if(m<3.5&&n<.5)return .63;",
+      "if(m<.5&&n<1.5)return .75;if(m<1.5&&n<1.5)return .25;if(m<2.5&&n<1.5)return .88;if(m<3.5&&n<1.5)return .38;",
+      "if(m<.5&&n<2.5)return .19;if(m<1.5&&n<2.5)return .69;if(m<2.5&&n<2.5)return .06;if(m<3.5&&n<2.5)return .56;",
+      "return m<.5?.94:m<1.5?.44:m<2.5?.81:.31;}",
+      "void main(){",
+      "vec2 c=gl_FragCoord.xy;float x=c.x,y=float(uR.y)-c.y;",
+      "vec2 p=warp(vec2(x,y));",
+      "vec2 px=warp(vec2(x+2.,y));",
+      "vec2 py=warp(vec2(x,y+2.));",
+      "float gx=floor(x),gy=floor(y),cx=gx,cy=gy;",
+      "float bg=bgv(p.x,p.y);",
+      "float md=micro(p.x,p.y);",
+      "float rp=ripv(x,y);",
+      "float h=bg+md*.82+rp*.48;",
+      "float hR=bgv(px.x,px.y)+micro(px.x,px.y)*.82+ripv(x+1.,y)*.48,hU=bgv(py.x,py.y)+micro(py.x,py.y)*.82+ripv(x,y+1.)*.48;",
+      "float sx=hR-h,sy=hU-h;",
+      "float d=di(gx,gy)-.5;",
+      "float cycle=sin(uT[0]*.20+p.x*.018+p.y*.012)*.18+sin(uT[1]*.14-p.x*.009+p.y*.021)*.13;",
+      "float ca=sin((p.x+p.y*1.65)*.19+uT[3]*1.35+n2d(p.x*.020,p.y*.020)*2.7);",
+      "ca+=sin((p.x*1.80-p.y*.72)*.135-uT[4]*1.05+n2d(p.x*.033+7.0,p.y*.033)*1.9)*.72;",
+      "float slope=abs(sx)+abs(sy);",
+      "float sparse=smoothstep(.26,.96,n2d(p.x*.10-uT[5]*.30,p.y*.10+uT[2]*.30));",
+      "float sparkle=smoothstep(.82,1.78,ca+rp*.20)*sparse*smoothstep(.012,.095,slope);",
+      "float ed=min(min(x,uR.x-x),min(y,uR.y-y));",
+      "float edge=1.0-smoothstep(0.0,34.0,ed);",
+      "float deep=smoothstep(0.0,uR.y,y)*.12+edge*.34;",
+      "float shade=smoothstep(.38,.92,-ca+md*2.6)*.18;",
+      "float bright=smoothstep(.50,.96,sparkle);",
+      "float idx=floor((h+1.20+d*.22+cycle+sparkle*.62+bright*.46-deep*.70-shade*.42)*1.76);",
+      "if(sx-sy>.44)idx+=2.;if(sx+sy<-.56)idx-=1.;",
+      "idx+=bright*smoothstep(.03,.40,d)*.62;",
+      "idx=clamp(idx,0.,7.);vec3 col=getP(idx);",
+      "float mx=mod(x,4.),my=mod(y,4.);",
+      "if(my<1.){",
+      "float gs=sx*1.55-sy*.85+h*.18+sparkle*.35;",
+      "if(gs>.72&&mx<(gs>1.08?5.:3.))col=gs>1.26?uP7:(gs>1.05?uF:uP6);",
+      "else if(gs<-.92&&mx<4.)col=uP0;}",
+      "gl_FragColor=vec4(col,h);}"
+    ].join("\n");
+    glProg = makeProgram(sharedVs, makeShader(gl.FRAGMENT_SHADER, waterFsSrc));
+    gl.useProgram(glProg);
+    const aLoc = gl.getAttribLocation(glProg, "a");
+    quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(aLoc);
+    gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+    glU = {
+      r: gl.getUniformLocation(glProg, "uR"),
+      t: gl.getUniformLocation(glProg, "uT"),
+      d: gl.getUniformLocation(glProg, "uD"),
+      n: gl.getUniformLocation(glProg, "uN"),
+      p: ["uP0","uP1","uP2","uP3","uP4","uP5","uP6","uP7"].map(n => gl.getUniformLocation(glProg, n)),
+      f: gl.getUniformLocation(glProg, "uF")
+    };
+    glWd = new Float32Array(MAX_UPLOADED_RIPPLES * 8);
+    glTimes = new Float32Array(6);
+
+    const compFsSrc = [
+      "precision highp float;",
+      "uniform sampler2D uWater;",
+      "uniform sampler2D uScene;",
+      "uniform vec2 uR;",
+      "void main(){",
+      "vec2 c=gl_FragCoord.xy;",
+      "vec2 uv=c/uR;",
+      "float tx=2.0/uR.x,ty=2.0/uR.y;",
+      "float hL=texture2D(uWater,vec2(uv.x-tx,uv.y)).a;",
+      "float hR=texture2D(uWater,vec2(uv.x+tx,uv.y)).a;",
+      "float hU=texture2D(uWater,vec2(uv.x,uv.y+ty)).a;",
+      "float hD=texture2D(uWater,vec2(uv.x,uv.y-ty)).a;",
+      "vec2 distort=vec2((hL-hR)*5.0,(hU-hD)*5.0);",
+      "vec2 suv=clamp(uv+distort/uR,0.0,1.0);",
+      "suv.y=1.0-suv.y;",
+      "vec3 w=texture2D(uWater,uv).rgb;",
+      "vec4 s=texture2D(uScene,suv);",
+      "vec3 col=mix(w,s.rgb,s.a);",
+      "gl_FragColor=vec4(col,1.0);}"
+    ].join("\n");
+    compProg = makeProgram(sharedVs, makeShader(gl.FRAGMENT_SHADER, compFsSrc));
+    const caLoc = gl.getAttribLocation(compProg, "a");
+    compALoc = caLoc;
+    gl.useProgram(compProg);
+    gl.enableVertexAttribArray(caLoc);
+    gl.vertexAttribPointer(caLoc, 2, gl.FLOAT, false, 0, 0);
+    compU = {
+      water: gl.getUniformLocation(compProg, "uWater"),
+      scene: gl.getUniformLocation(compProg, "uScene"),
+      r: gl.getUniformLocation(compProg, "uR")
+    };
+    gl.uniform1i(compU.water, 0);
+    gl.uniform1i(compU.scene, 1);
+    waterTex = gl.createTexture();
+    sceneTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    waterFBO = null;
+  }
+
+  function hexRGB(hex) {
+    const v = parseInt(hex.slice(1), 16);
+    return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+  }
+
+  const PAL = {
+    water: ["#061923", "#08212e", "#0a2b3a", "#0f3c4c", "#165467", "#247076", "#5fa09b", "#9fd0c6"],
+    foam: "#d4efe6",
+    dark: "#04131d",
+    rim: "#173a2e",
+    leaf0: "#1b4730",
+    leaf1: "#276239",
+    leaf2: "#4d7f39",
+    leaf3: "#8aa45b",
+    leafBlue: "#344e82",
+    flower: "#e6a7b1",
+    flower2: "#ffe0c0",
+    white: "#f6ead8",
+    pearl: "#ddd7e5",
+    cream: "#e5c483",
+    orange: "#dd6b2b",
+    orange2: "#b74320",
+    red: "#8f2823",
+    black: "#191822",
+    gold: "#c9a84c",
+    silver: "#b0b8c0",
+    charcoal: "#3a3540",
+    pellet: "#b98237",
+    pelletHi: "#e0b15d"
+  };
+
+  const BASE_W = 320;
+  const BASE_H = 180;
+  let W = BASE_W;
+  let H = BASE_H;
+  let scale = 4;
+  let t = 0;
+  let last = performance.now();
+  let nextFeed = 0;
+  let targetFish = 5;
+  let nextSchool = 0;
+  let schoolUntil = 0;
+  let schoolTarget = null;
+  let schoolTargetClock = 0;
+  let feedBatch = 0;
+  let controlsTimer = 0;
+  let clockSpot = null;
+  let clockDragging = false;
+
+  const fish = [];
+  const fishDraw = [];
+  const pads = [];
+  const waves = [];
+  const pellets = [];
+  const pops = [];
+  const settings = {
+    autoFeed: true,
+    clock: false,
+    clockScale: 1.6,
+    clockFormat: "12",
+    clockDate: false,
+    clockMovement: true,
+    padScale: 1,
+    scaleOverride: 0,
+    fishCap: 6,
+    clockX: null,
+    clockY: null
+  };
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+
+  function valueNoise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const fx = x - ix, fy = y - iy;
+    const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    const hash = (a, b) => { const n = (a | 0) * 1597 + (b | 0) * 51749; return ((n << 13) ^ n) & 0x7fffffff; };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const n00 = (hash(ix, iy) & 0xffff) / 0xffff;
+    const n10 = (hash(ix + 1, iy) & 0xffff) / 0xffff;
+    const n01 = (hash(ix, iy + 1) & 0xffff) / 0xffff;
+    const n11 = (hash(ix + 1, iy + 1) & 0xffff) / 0xffff;
+    return lerp(lerp(n00, n10, sx), lerp(n01, n11, sx), sy);
+  }
+
+  function fbm(x, y, octaves) {
+    let v = 0, a = 0.5, f = 1;
+    for (let i = 0; i < octaves; i++) { v += a * valueNoise(x * f, y * f); a *= 0.5; f *= 2.1; }
+    return v;
+  }
+
+  function fishBodyWidth(u) {
+    if (u < FISH_PROFILE_U[0] || u > FISH_PROFILE_U[FISH_PROFILE_U.length - 1]) return 0;
+    for (let i = 0; i < FISH_PROFILE_U.length - 1; i++) {
+      if (u <= FISH_PROFILE_U[i + 1]) {
+        const t = (u - FISH_PROFILE_U[i]) / (FISH_PROFILE_U[i + 1] - FISH_PROFILE_U[i]);
+        return FISH_PROFILE_W[i] + (FISH_PROFILE_W[i + 1] - FISH_PROFILE_W[i]) * t;
+      }
+    }
+    return 0;
+  }
+
+  function hexToRGB(hex) {
+    const v = parseInt(hex.slice(1), 16);
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+
+  function parseColor(c) {
+    if (c.startsWith("#")) return hexToRGB(c);
+    const m = c.match(/(\d+)/g);
+    return m ? [+m[0], +m[1], +m[2]] : [0, 0, 0];
+  }
+
+  function generatePadTexture(r, veins) {
+    const tw = Math.max(8, Math.round(r * 2)), th = tw;
+    const c = document.createElement("canvas");
+    c.width = tw; c.height = th;
+    const tc = c.getContext("2d");
+    const img = tc.createImageData(tw, th);
+    const d = img.data;
+    const pal = [parseColor(PAL.leaf0), parseColor(PAL.leaf1), parseColor(PAL.leaf2), parseColor(PAL.leaf3)];
+    const rim = parseColor(PAL.rim);
+    const seed = Math.random() * 999;
+    const seed2 = seed + 137;
+    const s1 = rand(1.8, 3.2), s2 = rand(1.4, 2.8);
+    const t1 = rand(0.32, 0.46), t2 = rand(0.38, 0.52);
+    const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+    for (let py = 0; py < th; py++) {
+      for (let px = 0; px < tw; px++) {
+        const u = (px / tw - 0.5) * 2, v = (py / th - 0.5) * 2;
+        const dist = Math.sqrt(u * u + v * v);
+        if (dist > 1.05) { const i = (py * tw + px) * 4; d[i] = 0; d[i+1] = 0; d[i+2] = 0; d[i+3] = 0; continue; }
+        const n1 = fbm(u * s1 + seed, v * s1 + seed, 4);
+        const n2 = fbm(u * s2 + seed2, v * s2 * 1.15 + seed2, 3);
+        let cr = pal[1][0], cg = pal[1][1], cb = pal[1][2];
+        if (n1 > t1) {
+          const t = clamp((n1 - t1) * 1.8, 0, 1);
+          const sc = n2 > 0.45 ? pal[3] : pal[2];
+          cr = cr + (sc[0] - cr) * t;
+          cg = cg + (sc[1] - cg) * t;
+          cb = cb + (sc[2] - cb) * t;
+        }
+        if (n2 > t2) {
+          const t = clamp((n2 - t2) * 1.5, 0, 1);
+          cr = cr + (pal[0][0] - cr) * t;
+          cg = cg + (pal[0][1] - cg) * t;
+          cb = cb + (pal[0][2] - cb) * t;
+        }
+        for (const vein of veins) {
+          const px2 = Math.cos(vein.angle) * dist;
+          const py2 = Math.sin(vein.angle) * dist;
+          const cx2 = Math.cos(vein.angle + vein.curve + Math.PI * 0.5) * dist * 0.15;
+          const cy2 = Math.sin(vein.angle + vein.curve + Math.PI * 0.5) * dist * 0.15;
+          const ex = Math.cos(vein.angle) * vein.len;
+          const ey = Math.sin(vein.angle) * vein.len;
+          let minD = Infinity;
+          let lastBx = 0, lastBy = 0;
+          for (let s = 1; s <= 8; s++) {
+            const st = s / 8;
+            const bx = st * st * ex + 2 * st * (1 - st) * cx2;
+            const by = st * st * ey + 2 * st * (1 - st) * cy2;
+            const vx = bx - lastBx, vy = by - lastBy;
+            const wx = u - lastBx, wy = v - lastBy;
+            const segLen2 = vx * vx + vy * vy;
+            const h = segLen2 > 0 ? clamp((wx * vx + wy * vy) / segLen2, 0, 1) : 0;
+            const ddx = u - (lastBx + vx * h), ddy = v - (lastBy + vy * h);
+            minD = Math.min(minD, ddx * ddx + ddy * ddy);
+            lastBx = bx; lastBy = by;
+          }
+          const veinW = 0.055 + 0.035 * (1 - dist);
+          if (minD < veinW * veinW) {
+            const blend = Math.pow(clamp(1 - Math.sqrt(minD) / veinW, 0, 1), 1.45) * 0.86;
+            cr = cr + (rim[0] - cr) * blend;
+            cg = cg + (rim[1] - cg) * blend;
+            cb = cb + (rim[2] - cb) * blend;
+          }
+        }
+        const dith = BAYER[(py & 3) * 4 + (px & 3)] / 16 - 0.5;
+        let best = 0, bestD = Infinity;
+        for (let i = 0; i < pal.length; i++) {
+          const dr = cr - pal[i][0] + dith * 40;
+          const dg = cg - pal[i][1] + dith * 40;
+          const db = cb - pal[i][2] + dith * 40;
+          const dd = dr * dr + dg * dg + db * db;
+          if (dd < bestD) { bestD = dd; best = i; }
+        }
+        const pc = pal[best];
+        const edgeFade = clamp(1 - (dist - 0.9) * 5, 0, 1);
+        const idx = (py * tw + px) * 4;
+        d[idx] = pc[0]; d[idx + 1] = pc[1]; d[idx + 2] = pc[2]; d[idx + 3] = Math.round(edgeFade * 255);
+      }
+    }
+    tc.putImageData(img, 0, 0);
+    c._pixels = new Uint8Array(d);
+    return c;
+  }
+
+  function generateKoiTexture(scheme) {
+    const tw = 64, th = 32;
+    const c = document.createElement("canvas");
+    c.width = tw; c.height = th;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(tw, th);
+    const d = img.data;
+    const base = parseColor(scheme.base);
+    const mid = parseColor(scheme.mid);
+    const spot = parseColor(scheme.spot);
+    const spot2 = parseColor(scheme.spot2);
+    const pal = [base, mid, spot, spot2,
+      [(base[0]+mid[0])>>1,(base[1]+mid[1])>>1,(base[2]+mid[2])>>1],
+      [(spot[0]+spot2[0])>>1,(spot[1]+spot2[1])>>1,(spot[2]+spot2[2])>>1]
+    ];
+    const seed = Math.random() * 999;
+    const seed2 = seed + 137;
+    const seed3 = seed + 293;
+    const s1 = rand(2.4, 4.2), s2 = rand(1.8, 3.5), s3 = rand(3.0, 5.5);
+    const t1 = rand(0.28, 0.42), t2 = rand(0.32, 0.48);
+    const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+    for (let py = 0; py < th; py++) {
+      for (let px = 0; px < tw; px++) {
+        const u = px / tw, v = (py / th - 0.5) * 2;
+        const n1 = fbm(u * s1 + seed, v * s1 * 0.85 + seed, 4);
+        const n2 = fbm(u * s2 + seed2, v * s2 * 1.1 + seed2, 3);
+        const n3 = fbm(u * s3 + seed3, v * s3 * 0.9 + seed3, 3);
+        const edge = Math.abs(v);
+        const edgeFade = clamp(1 - edge * 0.5, 0, 1);
+        let r = base[0], g = base[1], b = base[2];
+        if (n1 > t1) {
+          const t = clamp((n1 - t1) * 2.2, 0, 1) * edgeFade;
+          const sc = n3 > 0.45 ? spot2 : spot;
+          r = r + (sc[0] - r) * t;
+          g = g + (sc[1] - g) * t;
+          b = b + (sc[2] - b) * t;
+        }
+        if (n2 > t2) {
+          const t = clamp((n2 - t2) * 2.0, 0, 1) * edgeFade;
+          r = r + (mid[0] - r) * t;
+          g = g + (mid[1] - g) * t;
+          b = b + (mid[2] - b) * t;
+        }
+        const dith = BAYER[(py & 3) * 4 + (px & 3)] / 16 - 0.5;
+        let best = 0, bestD = Infinity;
+        for (let i = 0; i < pal.length; i++) {
+          const dr = r - pal[i][0] + dith * 60;
+          const dg = g - pal[i][1] + dith * 60;
+          const db = b - pal[i][2] + dith * 60;
+          const dd = dr * dr + dg * dg + db * db;
+          if (dd < bestD) { bestD = dd; best = i; }
+        }
+        const pc = pal[best];
+        const i = (py * tw + px) * 4;
+        d[i] = pc[0]; d[i + 1] = pc[1]; d[i + 2] = pc[2]; d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    const res = 2;
+    const sampleMap = new Map();
+    for (let ty = 0; ty < th; ty += res) {
+      for (let tx = 0; tx < tw; tx += res) {
+        const u = tx / tw * 1.02 - 0.50;
+        const v = (ty / th - 0.5) * 2;
+        if (Math.abs(v) > fishBodyWidth(u)) continue;
+        const pi = (ty * tw + tx) * 4;
+        const color = `rgb(${d[pi]},${d[pi + 1]},${d[pi + 2]})`;
+        let samples = sampleMap.get(color);
+        if (!samples) {
+          samples = [];
+          sampleMap.set(color, samples);
+        }
+        samples.push(u, v);
+      }
+    }
+    c._sampleGroups = Array.from(sampleMap, ([color, samples]) => ({ color, samples }));
+    return c;
+  }
+
+  function pointerToPond(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left) / scale,
+      y: (event.clientY - rect.top) / scale
+    };
+  }
+
+  function readBoolParam(params, key, fallback) {
+    if (!params.has(key)) return fallback;
+    return params.get(key) === "1";
+  }
+
+  function readNumberParam(params, key, fallback, min, max) {
+    if (!params.has(key)) return fallback;
+    const value = Number(params.get(key));
+    return Number.isFinite(value) ? clamp(value, min, max) : fallback;
+  }
+
+  function loadSettingsFromUrl() {
+    const params = new URLSearchParams(location.search);
+    settings.autoFeed = readBoolParam(params, "autoFeed", settings.autoFeed);
+    settings.clock = readBoolParam(params, "clock", settings.clock);
+    settings.clockScale = readNumberParam(params, "clockScale", settings.clockScale, 0.9, 2.7);
+    if (params.has("format")) {
+      const format = params.get("format");
+      if (format === "12" || format === "24" || format === "secs") settings.clockFormat = format;
+    } else if (readBoolParam(params, "seconds", false)) {
+      settings.clockFormat = "secs";
+    } else if (readBoolParam(params, "h24", false)) {
+      settings.clockFormat = "24";
+    }
+    settings.clockDate = readBoolParam(params, "date", settings.clockDate);
+    settings.clockMovement = readBoolParam(params, "movement", settings.clockMovement);
+    settings.padScale = readNumberParam(params, "pads", settings.padScale, 0, 2);
+    settings.scaleOverride = readNumberParam(params, "scale", settings.scaleOverride, 0, 10);
+    settings.fishCap = readNumberParam(params, "fish", settings.fishCap, 1, 15);
+    settings.clockX = readNumberParam(params, "clockX", settings.clockX, 0, 9999);
+    settings.clockY = readNumberParam(params, "clockY", settings.clockY, 0, 9999);
+
+    autoFeedInput.checked = settings.autoFeed;
+    clockInput.checked = settings.clock;
+    clockScaleInput.value = String(settings.clockScale);
+    clockFormatInput.value = settings.clockFormat;
+    clockDateInput.checked = settings.clockDate;
+    clockMovementInput.checked = settings.clockMovement;
+    padSlider.value = String(settings.padScale);
+    scaleSlider.value = String(settings.scaleOverride === 0 ? 1 : settings.scaleOverride);
+    fishSlider.value = String(settings.fishCap);
+  }
+
+  function writeSettingsToUrl() {
+    const params = new URLSearchParams();
+    if (!settings.autoFeed) params.set("autoFeed", "0");
+    if (settings.clock) params.set("clock", "1");
+    if (settings.clockScale !== 1.6) params.set("clockScale", settings.clockScale.toFixed(1));
+    if (settings.clockFormat !== "12") params.set("format", settings.clockFormat);
+    if (settings.clockDate) params.set("date", "1");
+    if (!settings.clockMovement) params.set("movement", "0");
+    if (settings.padScale !== 1) params.set("pads", settings.padScale.toFixed(1));
+    if (settings.scaleOverride) params.set("scale", String(settings.scaleOverride));
+    if (settings.fishCap !== 6) params.set("fish", String(settings.fishCap));
+    if (settings.clockX !== null) params.set("clockX", Math.round(settings.clockX));
+    if (settings.clockY !== null) params.set("clockY", Math.round(settings.clockY));
+    const query = params.toString();
+    history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
+  }
+
+  function mixHex(a, b, t) {
+    const av = parseInt(a.slice(1), 16);
+    const bv = parseInt(b.slice(1), 16);
+    const ar = av >> 16;
+    const ag = av >> 8 & 255;
+    const ab = av & 255;
+    const br = bv >> 16;
+    const bg = bv >> 8 & 255;
+    const bb = bv & 255;
+    const r = Math.round(ar + (br - ar) * t);
+    const g = Math.round(ag + (bg - ag) * t);
+    const bl = Math.round(ab + (bb - ab) * t);
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  function resize() {
+    scale = settings.scaleOverride > 0 ? settings.scaleOverride : Math.max(3, Math.floor(Math.min(innerWidth / BASE_W, innerHeight / BASE_H)));
+    W = Math.ceil(innerWidth / scale);
+    H = Math.ceil(innerHeight / scale);
+    canvas.width = Math.ceil(innerWidth);
+    canvas.height = Math.ceil(innerHeight);
+    pond.width = W;
+    pond.height = H;
+    fishCvs.width = W;
+    fishCvs.height = H;
+    if (gl) {
+      glCanvas.width = W;
+      glCanvas.height = H;
+      if (waterFBO) gl.deleteFramebuffer(waterFBO);
+      gl.bindTexture(gl.TEXTURE_2D, waterTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      waterFBO = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, waterFBO);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, waterTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.useProgram(glProg);
+      gl.uniform2f(glU.r, W, H);
+      gl.useProgram(compProg);
+      gl.uniform2f(compU.r, W, H);
+    }
+    clockSpot = null;
+  }
+
+  function addWave(x, y, amp, span, decay) {
+    waves.push({ x, y, age: 0, amp, span, decay, phase: rand(0, Math.PI * 2), fade: 1, retiring: false });
+    const overflow = waves.length - SOFT_RIPPLE_CAP;
+    for (let i = 0; i < overflow; i++) waves[i].retiring = true;
+  }
+
+  function drawWater() {
+    if (!gl) return;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, waterFBO);
+    gl.viewport(0, 0, W, H);
+    gl.useProgram(glProg);
+    glTimes[0] = t * .46;
+    glTimes[1] = t * .39;
+    glTimes[2] = t * .24;
+    glTimes[3] = t * 2.9;
+    glTimes[4] = t * 2.35;
+    glTimes[5] = t * 3.3;
+    gl.uniform1fv(glU.t, glTimes);
+    const wc = Math.min(waves.length, MAX_UPLOADED_RIPPLES);
+    const start = Math.max(0, waves.length - wc);
+    for (let i = 0; i < wc; i++) {
+      const w = waves[start + i];
+      const j = i * 8;
+      glWd[j] = w.x; glWd[j + 1] = w.y;
+      glWd[j + 2] = w.age; glWd[j + 3] = w.amp * w.fade;
+      glWd[j + 4] = w.span; glWd[j + 5] = w.decay;
+      glWd[j + 6] = w.phase; glWd[j + 7] = 0;
+    }
+    if (wc > 0) gl.uniform4fv(glU.d, wc === MAX_UPLOADED_RIPPLES ? glWd : glWd.subarray(0, wc * 8));
+    gl.uniform1i(glU.n, wc);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+
+  function drawWaterVeil() {}
+
+  const FISH_PROFILE = [
+    [-0.50, 0.10], [-0.36, 0.46], [-0.18, 0.88], [0.04, 1.00],
+    [0.25, 0.83], [0.42, 0.56], [0.52, 0.18]
+  ];
+  const FISH_PROFILE_U = [-0.50, -0.36, -0.18, 0.04, 0.25, 0.42, 0.52];
+  const FISH_PROFILE_W = [0.10, 0.46, 0.88, 1.00, 0.83, 0.56, 0.18];
+
+  function resetFish(k, i, fromEdge) {
+    const schemes = [
+      { base: PAL.white, mid: PAL.pearl, spot: PAL.orange, spot2: PAL.orange2, fin: PAL.white },
+      { base: PAL.orange, mid: PAL.orange2, spot: PAL.red, spot2: PAL.cream, fin: PAL.orange },
+      { base: PAL.cream, mid: PAL.white, spot: PAL.black, spot2: PAL.orange, fin: PAL.cream },
+      { base: PAL.white, mid: PAL.pearl, spot: PAL.black, spot2: PAL.red, fin: PAL.white },
+      { base: PAL.gold, mid: PAL.cream, spot: PAL.charcoal, spot2: PAL.orange, fin: PAL.gold },
+      { base: PAL.silver, mid: PAL.pearl, spot: PAL.charcoal, spot2: PAL.black, fin: PAL.silver }
+    ];
+    const len = rand(48, 66);
+    const side = Math.floor(rand(0, 4));
+    let x = rand(40, W - 40);
+    let y = rand(35, H - 35);
+    let a = rand(0, Math.PI * 2);
+    let goalX = rand(30, W - 30);
+    let goalY = rand(25, H - 25);
+    let roamMode = Math.random() < 0.24 ? "mill" : "cross";
+    let millX = x;
+    let millY = y;
+    let millA = rand(0, Math.PI * 2);
+    if (fromEdge) {
+      const m = len * 1.2;
+      if (side === 0) { x = -m; y = rand(20, H - 20); goalX = W + m; goalY = rand(20, H - 20); }
+      if (side === 1) { x = W + m; y = rand(20, H - 20); goalX = -m; goalY = rand(20, H - 20); }
+      if (side === 2) { x = rand(20, W - 20); y = -m; goalX = rand(20, W - 20); goalY = H + m; }
+      if (side === 3) { x = rand(20, W - 20); y = H + m; goalX = rand(20, W - 20); goalY = -m; }
+      a = Math.atan2(goalY - y, goalX - x) + rand(-0.22, 0.22);
+      roamMode = "cross";
+      millX = clamp(x, 30, W - 30);
+      millY = clamp(y, 25, H - 25);
+    }
+
+    const depth = clamp((66 - len) / 18 + rand(-0.12, 0.18), 0, 1);
+    Object.assign(k, {
+      x,
+      y,
+      a,
+      speed: rand(48, 68),
+      vel: rand(48, 68),
+      acc: 0,
+      turnVel: 0,
+      curve: 0,
+      cruise: rand(92, 126),
+      goalX,
+      goalY,
+      goalClock: rand(5, 16),
+      roamMode,
+      millX,
+      millY,
+      millA,
+      turnBias: rand(-0.18, 0.18),
+      len,
+      depth,
+      width: len * rand(0.16, 0.20),
+      phase: rand(0, Math.PI * 2),
+      lastPulse: 0,
+      effort: rand(0.35, 0.8),
+      thrust: 0,
+      visualThrust: 0,
+      hunger: rand(0.35, 1),
+      feedCaps: Object.create(null),
+      rest: rand(10, 24),
+      restLimit: rand(0.45, 1.1),
+      wake: 0,
+      scheme: schemes[i % schemes.length],
+      pattern: Math.random() < 0.60 ? "noise" : "classic",
+      texture: null,
+      top: Array.from({ length: FISH_PROFILE.length }, () => [0, 0]),
+      bot: Array.from({ length: FISH_PROFILE.length }, () => [0, 0]),
+      insetTop: Array.from({ length: FISH_PROFILE.length }, () => [0, 0]),
+      insetBot: Array.from({ length: FISH_PROFILE.length }, () => [0, 0])
+    });
+    const tint = k.depth * 0.52;
+    k.drawScheme = {
+      base: mixHex(k.scheme.base, PAL.water[5], tint),
+      mid: mixHex(k.scheme.mid, PAL.water[4], tint),
+      spot: mixHex(k.scheme.spot, PAL.water[3], tint * 0.85),
+      spot2: mixHex(k.scheme.spot2, PAL.water[3], tint * 0.85),
+      fin: mixHex(k.scheme.fin, PAL.water[5], tint)
+    };
+    if (k.pattern === "noise") {
+      k.texture = generateKoiTexture(k.drawScheme);
+    }
+  }
+
+  function spawnFish(i, fromEdge = false) {
+    const k = {};
+    resetFish(k, i, fromEdge);
+    fish.push(k);
+  }
+
+  function canEatPellet(k, batch) {
+    let cap = k.feedCaps[batch];
+    if (!cap) cap = k.feedCaps[batch] = { limit: Math.floor(rand(1, 5)), eaten: 0 };
+    return cap.eaten < cap.limit;
+  }
+
+  function markPelletEaten(k, batch) {
+    const cap = k.feedCaps[batch] || (k.feedCaps[batch] = { limit: Math.floor(rand(1, 5)), eaten: 0 });
+    cap.eaten++;
+  }
+
+  function padRadius(p) {
+    return p.r + 14;
+  }
+
+  function findClockSpot() {
+    const x = settings.clockX === null ? W * 0.5 : settings.clockX;
+    const y = settings.clockY === null ? H * 0.5 : settings.clockY;
+    const spot = { x, y, vx: 0, vy: 0, bob: rand(0, Math.PI * 2) };
+    clockSpot = spot;
+    clampClockSpot();
+    return spot;
+  }
+
+  function clockBounds() {
+    const size = Math.round(20 * settings.clockScale);
+    const width = (settings.clockFormat === "secs" ? 74 : 54) * settings.clockScale;
+    const height = settings.clockDate ? size * 1.75 : size * 0.8;
+    return {
+      x: Math.ceil(width * 0.5 + 4),
+      y: Math.ceil(height * 0.5 + 4)
+    };
+  }
+
+  function clampClockSpot() {
+    if (!clockSpot) return;
+    const bounds = clockBounds();
+    clockSpot.x = clamp(clockSpot.x, bounds.x, W - bounds.x);
+    clockSpot.y = clamp(clockSpot.y, bounds.y, H - bounds.y);
+  }
+
+  function isClockHit(x, y) {
+    if (!settings.clock) return false;
+    if (!clockSpot) clockSpot = findClockSpot();
+    const bounds = clockBounds();
+    return Math.abs(x - clockSpot.x) <= bounds.x && Math.abs(y - clockSpot.y) <= bounds.y;
+  }
+
+  function buildPads() {
+    pads.length = 0;
+    const target = Math.max(0, Math.floor(Math.max(7, W * H / 9200) * settings.padScale));
+    let attempts = 0;
+    while (pads.length < target && attempts++ < target * 80) {
+      const r = rand(18, 38);
+      const seed = rand(0, 999);
+      const cutAngle = rand(0.15, 0.45);
+      const n = 24;
+      const edge = [];
+      for (let i = 0; i < n; i++) {
+        const angle = (i / n) * Math.PI * 2;
+        const jitter = fbm(seed + Math.cos(angle) * 2.5, seed + Math.sin(angle) * 2.5, 3) * 0.18 - 0.09;
+        edge.push(1 + jitter);
+      }
+      const flowerColor = ["white", "pink", "violet"][Math.floor(Math.random() * 3)];
+      const flowerPetals = Math.floor(rand(6, 9));
+      const veinCount = Math.floor(rand(6, 10));
+      const cutStart = Math.floor(cutAngle / (Math.PI * 2) * 24);
+      const cutEnd = 24 - cutStart;
+      const veins = Array.from({ length: veinCount }, (_, i) => {
+        const a = (i / veinCount) * Math.PI * 2 + rand(-0.08, 0.08);
+        const normA = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const normCut = cutAngle;
+        const nearCut = Math.abs(normA - normCut) < 0.4 || Math.abs(normA - (Math.PI * 2 - normCut)) < 0.4;
+        return { angle: a, len: nearCut ? rand(0.25, 0.45) : rand(0.78, 0.95), curve: rand(-0.03, 0.03) };
+      });
+      const p = {
+        x: rand(r, W - r),
+        y: rand(r, H - r),
+        r,
+        edge,
+        cutAngle,
+        a: rand(0, Math.PI * 2),
+        vx: 0,
+        vy: 0,
+        bob: rand(0, Math.PI * 2),
+        texture: generatePadTexture(r, veins),
+        veins,
+        flower: Math.random() < 0.35,
+        flowerColor,
+        flowerPetals
+      };
+      let ok = true;
+      for (const q of pads) {
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+        const minD = padRadius(p) + padRadius(q) - rand(6, 18);
+        if (dx * dx + dy * dy < minD * minD) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) pads.push(p);
+    }
+    clockSpot = null;
+  }
+
+  function scheduleFeed(now) {
+    nextFeed = now + rand(10000, 60000);
+  }
+
+  function updatePopulation(now, dt) {
+    targetFish = settings.fishCap;
+
+    if (fish.length < targetFish && Math.random() < 0.018) spawnFish(fish.length, true);
+
+    if (now >= nextSchool) {
+      if (fish.length >= 5 && Math.random() < 0.40) {
+        schoolUntil = now + rand(8000, 16000);
+        schoolTarget = { x: rand(W * 0.15, W * 0.85), y: rand(H * 0.15, H * 0.85) };
+        schoolTargetClock = 0;
+      } else {
+        schoolUntil = 0;
+        schoolTarget = null;
+      }
+      nextSchool = now + rand(17000, 42000);
+    }
+
+    if (schoolTarget) {
+      schoolTargetClock -= dt;
+      if (schoolTargetClock < 0) {
+        const prev = schoolTarget;
+        schoolTarget = { x: clamp(prev.x + rand(-100, 100), 30, W - 30), y: clamp(prev.y + rand(-80, 80), 20, H - 20) };
+        schoolTargetClock = rand(1.5, 3.5);
+      }
+    }
+  }
+
+  function dropFeedAt(cx, cy, now) {
+    feedBatch++;
+    const count = Math.floor(rand(5, 10));
+    for (let i = 0; i < count; i++) {
+      const a = rand(0, Math.PI * 2);
+      const d = rand(0, 18);
+      pellets.push({
+        x: cx + Math.cos(a) * d,
+        y: cy + Math.sin(a) * d,
+        bob: rand(0, Math.PI * 2),
+        age: 0,
+        batch: feedBatch
+      });
+    }
+    for (let i = 0; i < 5; i++) addWave(cx + rand(-12, 12), cy + rand(-10, 10), rand(0.8, 1.6), rand(3.2, 6), rand(0.32, 0.48));
+  }
+
+  function dropFeed(now) {
+    dropFeedAt(rand(65, W - 65), rand(45, H - 45), now);
+    scheduleFeed(now);
+  }
+
+  function update(dt, now) {
+    t += dt;
+    updatePopulation(now, dt);
+    if (settings.autoFeed && now >= nextFeed) dropFeed(now);
+    if (!settings.autoFeed) nextFeed = now + 10000;
+
+    for (const w of waves) {
+      w.age += dt;
+      if (!w.retiring && w.age * w.decay > RIPPLE_RETIRE_AGE) w.retiring = true;
+      if (w.retiring) w.fade += (0 - w.fade) * dt * RIPPLE_FADE_SPEED;
+    }
+    for (let i = waves.length - 1; i >= 0; i--) {
+      if (waves[i].fade < 0.02) waves.splice(i, 1);
+    }
+
+    for (const pellet of pellets) {
+      pellet.age += dt;
+      pellet.x += Math.sin(t * 0.8 + pellet.bob) * dt * 1.2;
+      pellet.y += Math.cos(t * 0.65 + pellet.bob) * dt * 0.9;
+      if (Math.random() < dt * 0.7) addWave(pellet.x, pellet.y, 0.26, 3.5, 0.62);
+    }
+
+    for (const k of fish) {
+      let ca = Math.cos(k.a);
+      let sa = Math.sin(k.a);
+      k.goalClock -= dt;
+      const gdx = k.goalX - k.x;
+      const gdy = k.goalY - k.y;
+      if ((k.goalClock < 0 || gdx * gdx + gdy * gdy < k.len * k.len) && !schoolTarget) {
+        const margin = k.len * 1.2;
+        k.roamMode = Math.random() < 0.28 ? "mill" : "cross";
+        if (k.roamMode === "mill") {
+          k.millX = clamp(k.x + rand(-65, 65), 35, W - 35);
+          k.millY = clamp(k.y + rand(-45, 45), 30, H - 30);
+          k.millA = Math.atan2(k.y - k.millY, k.x - k.millX) + rand(-0.6, 0.6);
+          k.goalClock = rand(5, 12);
+        } else {
+          k.goalX = rand(-margin, W + margin);
+          k.goalY = rand(-margin, H + margin);
+          k.goalClock = rand(8, 22);
+        }
+      }
+
+      if (k.roamMode === "mill") {
+        const radius = k.len * 1.1;
+        k.millA += dt * (0.55 + k.vel * 0.006);
+        k.goalX = k.millX + Math.cos(k.millA) * radius;
+        k.goalY = k.millY + Math.sin(k.millA) * radius * 0.75;
+      }
+
+      let target = Math.atan2(k.goalY - k.y, k.goalX - k.x) + Math.sin(t * 0.35 + k.phase) * 0.18 + k.turnBias * 0.35;
+      let close = null;
+      let closeD = Infinity;
+
+      for (const p of pellets) {
+        if (!canEatPellet(k, p.batch)) continue;
+        const dx = p.x - k.x;
+        const dy = p.y - k.y;
+        const d = dx * dx + dy * dy;
+        if (d < closeD) {
+          closeD = d;
+          close = p;
+        }
+      }
+
+      k.rest -= dt;
+      const resting = k.rest < 0 && !(schoolTarget && !close);
+      if (k.rest < -k.restLimit) {
+        k.rest = rand(4, 13);
+        k.restLimit = rand(0.8, 2.2);
+      }
+
+      if (close && k.hunger > 0.14 && !resting) {
+        target = Math.atan2(close.y - k.y, close.x - k.x);
+        k.cruise = Math.min(148, k.cruise + dt * 38);
+      } else if (!resting) {
+        k.cruise += (rand(92, 126) - k.cruise) * dt * 0.18;
+      }
+
+      if (schoolTarget && !close && !resting) {
+        const dx = schoolTarget.x - k.x;
+        const dy = schoolTarget.y - k.y;
+        const d = Math.sqrt(dx * dx + dy * dy) || 1;
+        const toTarget = Math.atan2(dy, dx);
+        const tangent = toTarget + Math.PI * 0.5;
+        const spread = clamp(d / 80, 0, 0.8);
+        const final = Math.atan2(Math.sin(toTarget) * (1 - spread) + Math.sin(tangent) * spread,
+          Math.cos(toTarget) * (1 - spread) + Math.cos(tangent) * spread);
+        target = Math.atan2(Math.sin(target) * 0.3 + Math.sin(final) * 0.7,
+          Math.cos(target) * 0.3 + Math.cos(final) * 0.7);
+        k.cruise += (140 - k.cruise) * dt * 0.3;
+      }
+
+      let repelX = 0;
+      let repelY = 0;
+      const noseX = k.x + ca * k.len * 0.28;
+      const noseY = k.y + sa * k.len * 0.28;
+      for (const p of pads) {
+        const dx = noseX - p.x;
+        const dy = noseY - p.y;
+        const d = Math.sqrt(dx * dx + dy * dy) || 1;
+        const r = padRadius(p);
+        if (d < r) {
+          const push = (r - d) / r;
+          repelX += dx / d * push;
+          repelY += dy / d * push;
+        }
+      }
+
+      for (const other of fish) {
+        if (other === k) continue;
+        const kpx = k.x + ca * k.vel * 0.75;
+        const kpy = k.y + sa * k.vel * 0.75;
+        const opx = other.x + Math.cos(other.a) * other.vel * 0.75;
+        const opy = other.y + Math.sin(other.a) * other.vel * 0.75;
+        const dx = kpx - opx;
+        const dy = kpy - opy;
+        const d2 = dx * dx + dy * dy;
+        const r = (k.len + other.len) * 0.62;
+        if (d2 > 0.01 && d2 < r * r) {
+          const d = Math.sqrt(d2);
+          const push = (r - d) / r;
+          repelX += dx / d * push * 1.15;
+          repelY += dy / d * push * 1.15;
+        }
+      }
+
+      if (repelX || repelY) {
+        const avoid = Math.atan2(repelY, repelX);
+        const mix = clamp(Math.hypot(repelX, repelY) * 0.85, 0, 0.92);
+        target = Math.atan2(
+          Math.sin(target) * (1 - mix) + Math.sin(avoid) * mix,
+          Math.cos(target) * (1 - mix) + Math.cos(avoid) * mix
+        );
+        k.cruise *= 0.994;
+      }
+
+      const da = Math.atan2(Math.sin(target - k.a), Math.cos(target - k.a));
+      const turnGoal = clamp(da * 2.25, -1.35, 1.35);
+      k.turnVel += (turnGoal - k.turnVel) * dt * 3.2;
+      k.turnVel *= Math.pow(0.90, dt * 60);
+      k.a += k.turnVel * dt;
+      k.curve += (k.turnVel - k.curve) * dt * 5.0;
+      ca = Math.cos(k.a);
+      sa = Math.sin(k.a);
+
+      const desiredEffort = resting ? 0.12 : clamp((k.cruise - k.vel) / 46 + Math.abs(da) * 0.14 + (close ? 0.35 : 0), 0.30, 1.25);
+      k.effort += (desiredEffort - k.effort) * dt * 2.0;
+      const beatRate = resting ? 1.1 : 1.45 + k.vel * 0.108 + k.effort * 1.95;
+      const oldPulse = Math.max(0, Math.sin(k.phase));
+      k.phase += dt * beatRate;
+      const pulse = Math.max(0, Math.sin(k.phase));
+      k.thrust = Math.max(0, pulse - oldPulse) * k.effort;
+      k.visualThrust += (k.thrust - k.visualThrust) * dt * 7.5;
+      const oldVel = k.vel;
+      const drive = k.thrust * (resting ? 28 : 212);
+      const glide = (resting ? 0.8 - k.vel : k.cruise - k.vel) * 0.26;
+      const drag = k.vel * k.vel * 0.0009;
+      k.acc = drive + glide - drag;
+      k.vel = clamp(k.vel + k.acc * dt, 0, 160);
+      k.vel *= Math.pow(resting ? 0.982 : 0.997, dt * 60);
+      k.acc = (k.vel - oldVel) / Math.max(dt, 0.001);
+      k.speed = k.vel;
+      k.x += ca * k.vel * dt;
+      k.y += sa * k.vel * dt;
+      k.hunger = Math.min(1, k.hunger + dt * 0.018);
+      k.wake -= dt;
+
+      for (const p of pads) {
+        const dx = p.x - k.x;
+        const dy = p.y - k.y;
+        const d2 = dx * dx + dy * dy;
+        const r = padRadius(p) + k.len * 0.45;
+        if (d2 > 1 && d2 < r * r) {
+          const d = Math.sqrt(d2);
+          const push = (1 - d / r) * k.vel * dt * 0.018;
+          p.vx += dx / d * push;
+          p.vy += dy / d * push;
+        }
+      }
+      if (settings.clock && settings.clockMovement && clockSpot) {
+        const dx = clockSpot.x - k.x;
+        const dy = clockSpot.y - k.y;
+        const d2 = dx * dx + dy * dy;
+        const r = k.len * 0.7 + 34;
+        if (d2 > 1 && d2 < r * r) {
+          const d = Math.sqrt(d2);
+          const push = (1 - d / r) * k.vel * dt * 0.010;
+          clockSpot.vx += dx / d * push;
+          clockSpot.vy += dy / d * push;
+        }
+      }
+
+      const margin = k.len * 1.7;
+      if (k.x < -margin || k.x > W + margin || k.y < -margin || k.y > H + margin) {
+        if (fish.length > targetFish) {
+          fish.splice(fish.indexOf(k), 1);
+          continue;
+        }
+        resetFish(k, fish.indexOf(k), true);
+        continue;
+      }
+
+      const rippleGain = clamp((k.vel - 5) / 45, 0, 1);
+      const ripplePower = Math.pow(rippleGain, 1.35);
+      if (!resting && ripplePower > 0.05 && k.wake <= 0) {
+        const tailX = k.x - ca * k.len * 0.46;
+        const tailY = k.y - sa * k.len * 0.46;
+        addWave(tailX, tailY, 0.88 * ripplePower, 5.4, 0.26);
+        addWave(k.x - sa * k.width * 0.8, k.y + ca * k.width * 0.8, 0.30 * ripplePower, 4.0, 0.36);
+        addWave(k.x + sa * k.width * 0.8, k.y - ca * k.width * 0.8, 0.30 * ripplePower, 4.0, 0.36);
+        k.wake = rand(0.18, 0.30) + (1 - ripplePower) * 0.24;
+      }
+
+      for (let i = pellets.length - 1; i >= 0; i--) {
+        const p = pellets[i];
+        if (!canEatPellet(k, p.batch)) continue;
+        const dx = p.x - (k.x + ca * k.len * 0.32);
+        const dy = p.y - (k.y + sa * k.len * 0.32);
+        if (dx * dx + dy * dy < k.width * k.width * 1.7) {
+          pellets.splice(i, 1);
+          markPelletEaten(k, p.batch);
+          k.hunger *= 0.42;
+          addWave(p.x, p.y, 1.05, 5.6, 0.24);
+          pops.push({ x: p.x, y: p.y, life: 1 });
+          break;
+        }
+      }
+    }
+
+    for (let i = pops.length - 1; i >= 0; i--) {
+      pops[i].life -= dt * 1.4;
+      pops[i].y -= dt * 4;
+      if (pops[i].life <= 0) pops.splice(i, 1);
+    }
+
+    for (const p of pads) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= Math.pow(0.90, dt * 60);
+      p.vy *= Math.pow(0.90, dt * 60);
+      p.x = clamp(p.x, p.r + 4, W - p.r - 4);
+      p.y = clamp(p.y, p.r + 4, H - p.r - 4);
+    }
+    if (settings.clock && clockSpot) {
+      clockSpot.x += clockSpot.vx;
+      clockSpot.y += clockSpot.vy;
+      const damping = settings.clockMovement ? 0.91 : 0.82;
+      clockSpot.vx *= Math.pow(damping, dt * 60);
+      clockSpot.vy *= Math.pow(damping, dt * 60);
+      clampClockSpot();
+    }
+  }
+
+  function poly(points, color, c) {
+    c.fillStyle = color;
+    c.beginPath();
+    c.moveTo(Math.round(points[0][0]), Math.round(points[0][1]));
+    for (let i = 1; i < points.length; i++) c.lineTo(Math.round(points[i][0]), Math.round(points[i][1]));
+    c.closePath();
+    c.fill();
+  }
+
+  function drawPad(p) {
+    pctx.save();
+    pctx.translate(Math.round(p.x), Math.round(p.y + Math.sin(t * 0.9 + p.bob) * 0.7));
+    pctx.rotate(p.a + Math.sin(t * 0.16 + p.x) * 0.035);
+
+    const n = p.edge.length;
+    const cutStart = Math.floor(p.cutAngle / (Math.PI * 2) * n);
+    const cutEnd = n - cutStart;
+
+    function edgePath(inset) {
+      pctx.beginPath();
+      let started = false;
+      for (let i = cutStart; i < cutEnd; i++) {
+        const angle = (i / n) * Math.PI * 2;
+        const rr = p.r * p.edge[i] - inset;
+        const x = Math.cos(angle) * rr;
+        const y = Math.sin(angle) * rr;
+        if (!started) { pctx.moveTo(x, y); started = true; }
+        else pctx.lineTo(x, y);
+      }
+      pctx.lineTo(0, 0);
+      pctx.closePath();
+    }
+
+    pctx.fillStyle = "rgba(4, 19, 29, .18)";
+    pctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const angle = (i / n) * Math.PI * 2;
+      const rr = p.r * p.edge[i];
+      const x = Math.cos(angle) * rr + 4;
+      const y = Math.sin(angle) * rr + 5;
+      if (i === 0) pctx.moveTo(x, y);
+      else pctx.lineTo(x, y);
+    }
+    pctx.closePath();
+    pctx.fill();
+
+    const tex = p.texture;
+    const diam = p.r * 2;
+
+    pctx.save();
+    edgePath(0);
+    pctx.clip();
+    pctx.drawImage(tex, -p.r, -p.r, diam, diam);
+    pctx.restore();
+
+    pctx.strokeStyle = PAL.rim;
+    pctx.lineWidth = 1.2;
+    edgePath(0);
+    pctx.stroke();
+
+    if (p.flower) {
+      const fx = p.r * 0.05, fy = -p.r * 0.05;
+      const colors = {
+        white: ["#f0ebe0", "#e8e2d4", "#fff8f0"],
+        pink: ["#e6a7b1", "#d4899a", "#f0c0cc"],
+        violet: ["#b48cc4", "#9a6eae", "#c8a4d4"]
+      };
+      const c = colors[p.flowerColor];
+      const petalCount = p.flowerPetals;
+      const petalR = p.r * 0.38;
+      for (let i = 0; i < petalCount; i++) {
+        const a = (i / petalCount) * Math.PI * 2;
+        pctx.fillStyle = c[i % 3];
+        pctx.beginPath();
+        pctx.ellipse(fx + Math.cos(a) * petalR * 0.5, fy + Math.sin(a) * petalR * 0.5, petalR * 0.42, petalR * 0.24, a, 0, Math.PI * 2);
+        pctx.fill();
+      }
+      pctx.fillStyle = "#ffe0c0";
+      pctx.beginPath();
+      pctx.arc(fx, fy, petalR * 0.18, 0, Math.PI * 2);
+      pctx.fill();
+    }
+    pctx.restore();
+  }
+
+  function drawClock() {
+    if (!settings.clock) return;
+    if (!clockSpot) clockSpot = findClockSpot();
+    const date = new Date();
+    const time = date.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: settings.clockFormat === "secs" ? "2-digit" : undefined,
+      hour12: settings.clockFormat === "12"
+    });
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, "0");
+    const dd = String(date.getDate()).padStart(2, "0");
+    const dateText = `${yyyy}-${mm}-${dd}`;
+    const size = Math.round(20 * settings.clockScale);
+    const dateSize = Math.max(9, Math.round(size * 0.52));
+    const gap = Math.max(11, Math.round(size * 0.68));
+    pctx.save();
+    pctx.textAlign = "center";
+    pctx.textBaseline = "middle";
+    pctx.lineWidth = 2;
+    pctx.strokeStyle = PAL.water[0];
+    pctx.fillStyle = "rgba(173, 218, 209, .84)";
+    const x = Math.round(clockSpot.x);
+    const y = Math.round(clockSpot.y + (settings.clockMovement ? Math.sin(t * 0.9 + clockSpot.bob) * 0.7 : 0));
+    pctx.font = `${size}px "Instrument Serif", Georgia, serif`;
+    pctx.strokeText(time, x, y);
+    pctx.fillText(time, x, y);
+    if (settings.clockDate) {
+      const timeWidth = pctx.measureText(time).width;
+      const dateX = Math.round(x - timeWidth * 0.5);
+      pctx.textAlign = "left";
+      pctx.font = `${dateSize}px "Instrument Serif", Georgia, serif`;
+      pctx.strokeText(dateText, dateX, y + gap);
+      pctx.fillText(dateText, dateX, y + gap);
+    }
+    pctx.restore();
+  }
+
+  function drawFish(k) {
+    const L = k.len;
+    const Wd = k.width;
+    const wig = Math.sin(k.phase);
+    const accelBend = clamp(Math.max(0, k.acc) / 115, 0, 0.24);
+    const bendAmp = 0.18 + k.effort * 0.24 + k.visualThrust * 0.24 + accelBend;
+    const s = k.drawScheme;
+    const top = k.top;
+    const bot = k.bot;
+    const insetTop = k.insetTop;
+    const insetBot = k.insetBot;
+
+    function bendAt(u) {
+      const tailWeight = clamp((0.55 - u) * 1.55, 0, 1);
+      const swim = Math.sin((u + 0.5) * Math.PI * 1.5 + k.phase) * Wd * bendAmp * tailWeight;
+      const turn = -k.curve * Wd * 0.70 * tailWeight * tailWeight;
+      return swim + turn;
+    }
+
+    function pt(u, v) {
+      return [u * L, v * Wd + bendAt(u)];
+    }
+
+    for (let i = 0; i < FISH_PROFILE.length; i++) {
+      const u = FISH_PROFILE[i][0], w = FISH_PROFILE[i][1];
+      const bend = bendAt(u);
+      top[i][0] = u * L;
+      top[i][1] = -w * Wd + bend;
+      const bi = FISH_PROFILE.length - 1 - i;
+      bot[bi][0] = u * L;
+      bot[bi][1] = w * Wd + bend;
+    }
+
+    fctx.save();
+    fctx.translate(Math.round(k.x), Math.round(k.y));
+    fctx.rotate(k.a);
+
+    fctx.fillStyle = "rgba(4, 19, 29, .32)";
+    fctx.beginPath();
+    fctx.ellipse(0, 3, L * 0.52, Wd * 0.9, 0, 0, Math.PI * 2);
+    fctx.fill();
+
+    poly([pt(-0.48, 0.02), pt(-0.72, -0.72), pt(-0.60, -0.03), pt(-0.72, 0.72)], s.fin, fctx);
+    poly([pt(-0.52, 0.00), pt(-0.78, -0.42), pt(-0.67, 0.00), pt(-0.78, 0.42)], s.spot, fctx);
+    poly([pt(-0.04, -0.68), pt(-0.28, -1.34 - wig * 0.22), pt(-0.18, -0.18)], s.fin, fctx);
+    poly([pt(-0.04, 0.68), pt(-0.28, 1.34 + wig * 0.22), pt(-0.18, 0.18)], s.fin, fctx);
+
+    fctx.fillStyle = PAL.dark;
+    fctx.beginPath();
+    fctx.moveTo(Math.round(top[0][0]), Math.round(top[0][1]));
+    for (let i = 1; i < top.length; i++) fctx.lineTo(Math.round(top[i][0]), Math.round(top[i][1]));
+    for (let i = 0; i < bot.length; i++) fctx.lineTo(Math.round(bot[i][0]), Math.round(bot[i][1]));
+    fctx.closePath();
+    fctx.fill();
+
+    for (let i = 0; i < top.length; i++) {
+      insetTop[i][0] = top[i][0] * 0.985 + L * 0.004;
+      insetTop[i][1] = top[i][1] * 0.86;
+      insetBot[i][0] = bot[i][0] * 0.985 + L * 0.004;
+      insetBot[i][1] = bot[i][1] * 0.86;
+    }
+    fctx.fillStyle = s.base;
+    fctx.beginPath();
+    fctx.moveTo(Math.round(insetTop[0][0]), Math.round(insetTop[0][1]));
+    for (let i = 1; i < insetTop.length; i++) fctx.lineTo(Math.round(insetTop[i][0]), Math.round(insetTop[i][1]));
+    for (let i = 0; i < insetBot.length; i++) fctx.lineTo(Math.round(insetBot[i][0]), Math.round(insetBot[i][1]));
+    fctx.closePath();
+    fctx.fill();
+
+    if (k.pattern === "classic") {
+      poly([pt(0.12, -0.54), pt(0.37, -0.32), pt(0.42, 0.22), pt(0.05, 0.50), pt(-0.03, 0.05)], s.mid, fctx);
+      poly([pt(-0.24, -0.48), pt(-0.02, -0.42), pt(0.04, 0.22), pt(-0.18, 0.50), pt(-0.32, 0.04)], s.spot, fctx);
+      poly([pt(-0.46, -0.20), pt(-0.28, -0.30), pt(-0.20, 0.24), pt(-0.42, 0.34)], s.spot2, fctx);
+      poly([pt(0.22, -0.44), pt(0.45, -0.20), pt(0.35, 0.08), pt(0.16, 0.02)], s.spot, fctx);
+    } else if (k.texture) {
+      const res = 2;
+      fctx.save();
+      fctx.beginPath();
+      for (const [x, y] of insetTop) fctx.lineTo(x, y);
+      for (const [x, y] of insetBot) fctx.lineTo(x, y);
+      fctx.closePath();
+      fctx.clip();
+      for (const group of k.texture._sampleGroups) {
+        fctx.fillStyle = group.color;
+        const samples = group.samples;
+        for (let i = 0; i < samples.length; i += 2) {
+          const u = samples[i], v = samples[i + 1];
+          fctx.fillRect(Math.round(u * L), Math.round(v * Wd + bendAt(u)), res, res);
+        }
+      }
+      fctx.restore();
+    }
+
+    fctx.fillStyle = PAL.black;
+    fctx.fillRect(Math.round(L * 0.43), Math.round(-Wd * 0.32), 3, 3);
+    fctx.fillRect(Math.round(L * 0.43), Math.round(Wd * 0.17), 3, 3);
+
+    fctx.restore();
+  }
+
+  function drawPellet(p) {
+    const x = Math.round(p.x);
+    const y = Math.round(p.y + Math.sin(t * 3 + p.bob));
+    pctx.fillStyle = PAL.dark;
+    pctx.fillRect(x + 1, y + 1, 4, 4);
+    pctx.fillStyle = PAL.pellet;
+    pctx.fillRect(x, y, 4, 4);
+    pctx.fillStyle = PAL.pelletHi;
+    pctx.fillRect(x, y, 2, 2);
+  }
+
+  function drawPop(p) {
+    pctx.fillStyle = `rgba(212, 239, 230, ${p.life * 0.7})`;
+    pctx.fillRect(Math.round(p.x), Math.round(p.y), 3, 3);
+  }
+
+  function draw() {
+    drawWater();
+    fctx.clearRect(0, 0, W, H);
+    fishDraw.length = fish.length;
+    for (let i = 0; i < fish.length; i++) fishDraw[i] = fish[i];
+    fishDraw.sort((a, b) => b.depth - a.depth);
+    for (const k of fishDraw) drawFish(k);
+
+    if (gl) {
+      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, fishCvs);
+      gl.viewport(0, 0, W, H);
+      gl.useProgram(compProg);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, waterTex);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(glCanvas, 0, 0, W * scale, H * scale);
+    } else {
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = PAL.water[0];
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(fishCvs, 0, 0, W * scale, H * scale);
+    }
+
+    pctx.clearRect(0, 0, W, H);
+    drawWaterVeil();
+    for (const p of pads) drawPad(p);
+    drawClock();
+    for (const p of pellets) drawPellet(p);
+    for (const p of pops) drawPop(p);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(pond, 0, 0, W * scale, H * scale);
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    update(dt, now);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  loadSettingsFromUrl();
+  if (gl) {
+    gl.useProgram(glProg);
+    for (let i = 0; i < PAL.water.length; i++) gl.uniform3fv(glU.p[i], hexRGB(PAL.water[i]));
+    gl.uniform3fv(glU.f, hexRGB(PAL.foam));
+  }
+  resize();
+  buildPads();
+  targetFish = settings.fishCap;
+  nextSchool = performance.now() + rand(9000, 22000);
+  for (let i = 0; i < targetFish; i++) spawnFish(i);
+  scheduleFeed(performance.now());
+
+  addEventListener("resize", () => {
+    resize();
+    buildPads();
+  });
+
+  function showControls() {
+    controls.classList.add("visible");
+    clearTimeout(controlsTimer);
+    controlsTimer = setTimeout(() => controls.classList.remove("visible"), 1000);
+  }
+
+  addEventListener("mousemove", showControls);
+  addEventListener("mouseleave", () => {
+    clearTimeout(controlsTimer);
+    controls.classList.remove("visible");
+  });
+
+  autoFeedInput.addEventListener("change", () => {
+    settings.autoFeed = autoFeedInput.checked;
+    if (settings.autoFeed) scheduleFeed(performance.now());
+    writeSettingsToUrl();
+  });
+
+  clockInput.addEventListener("change", () => {
+    settings.clock = clockInput.checked;
+    clockSpot = null;
+    writeSettingsToUrl();
+  });
+
+  clockScaleInput.addEventListener("input", () => {
+    settings.clockScale = Number(clockScaleInput.value);
+    clockSpot = null;
+    writeSettingsToUrl();
+  });
+
+  clockFormatInput.addEventListener("change", () => {
+    settings.clockFormat = clockFormatInput.value;
+    writeSettingsToUrl();
+  });
+
+  clockDateInput.addEventListener("change", () => {
+    settings.clockDate = clockDateInput.checked;
+    clockSpot = null;
+    writeSettingsToUrl();
+  });
+
+  clockMovementInput.addEventListener("change", () => {
+    settings.clockMovement = clockMovementInput.checked;
+    if (!settings.clockMovement && clockSpot) {
+      clockSpot.vx = 0;
+      clockSpot.vy = 0;
+    }
+    writeSettingsToUrl();
+  });
+
+  padSlider.addEventListener("input", () => {
+    settings.padScale = Number(padSlider.value);
+    buildPads();
+    writeSettingsToUrl();
+  });
+
+  scaleSlider.addEventListener("input", () => {
+    const v = Number(scaleSlider.value);
+    settings.scaleOverride = v === 1 ? 0 : v;
+    resize();
+    buildPads();
+    writeSettingsToUrl();
+  });
+
+  fishSlider.addEventListener("input", () => {
+    settings.fishCap = Number(fishSlider.value);
+    writeSettingsToUrl();
+  });
+
+  controls.addEventListener("pointerdown", (event) => event.stopPropagation());
+
+  canvas.addEventListener("pointerdown", (event) => {
+    const pos = pointerToPond(event);
+    if (isClockHit(pos.x, pos.y)) {
+      clockDragging = true;
+      clockSpot.vx = 0;
+      clockSpot.vy = 0;
+      clockSpot.x = pos.x;
+      clockSpot.y = pos.y;
+      clampClockSpot();
+      settings.clockX = clockSpot.x;
+      settings.clockY = clockSpot.y;
+      canvas.setPointerCapture(event.pointerId);
+      event.preventDefault();
+      return;
+    }
+    const x = clamp(pos.x, 20, W - 20);
+    const y = clamp(pos.y, 20, H - 20);
+    const now = performance.now();
+    dropFeedAt(x, y, now);
+    scheduleFeed(now);
+    event.preventDefault();
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!clockDragging || !clockSpot) return;
+    const pos = pointerToPond(event);
+    clockSpot.x = pos.x;
+    clockSpot.y = pos.y;
+    clockSpot.vx = 0;
+    clockSpot.vy = 0;
+    clampClockSpot();
+    settings.clockX = clockSpot.x;
+    settings.clockY = clockSpot.y;
+    event.preventDefault();
+  });
+
+  function stopClockDrag(event) {
+    if (!clockDragging) return;
+    clockDragging = false;
+    if (event.pointerId !== undefined && canvas.hasPointerCapture(event.pointerId)) {
+      canvas.releasePointerCapture(event.pointerId);
+    }
+    if (clockSpot) {
+      settings.clockX = clockSpot.x;
+      settings.clockY = clockSpot.y;
+      writeSettingsToUrl();
+    }
+  }
+
+  canvas.addEventListener("pointerup", stopClockDrag);
+  canvas.addEventListener("pointercancel", stopClockDrag);
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
