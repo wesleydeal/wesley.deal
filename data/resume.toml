@@ -7,7 +7,12 @@ default_variant = "general"
 
 [[variants]]
 id = "general"
-label = "General IT"
+label = "Systems / IT"
+listed = true
+
+[[variants]]
+id = "devops"
+label = "DevOps / SRE"
 listed = true
 
 [[variants]]
@@ -25,44 +30,70 @@ title = "IT Systems Engineer"
 org = "Fellowship Christian School"
 dates = "May 2017 – Present"
 
+  # 1. Container Platform, IaC & SAML Reverse Proxy (fstack + reverse-proxy)
   [[experience.bullets]]
-  text = "Modernized campus networking with refurbished enterprise hardware, implementing VLAN segmentation, spanning tree, link redundancy, Wi-Fi 6, and 802.1X RADIUS authentication."
-  variants = { security = "Segmented campus networks with VLANs, inter-VLAN ACLs, 802.1X RADIUS authentication, and link redundancy using refurbished enterprise hardware.", neteng = "Architected and rolled out a campus-wide network overhaul on refurbished enterprise hardware: VLAN segmentation, spanning tree, link aggregation/redundancy, high-density Wi-Fi 6, and 802.1X RADIUS." }
+  text = "Built a Python/pyinfra IaC and Docker Compose deployment platform (`fstack`) with a centralized Caddy SAML SSO reverse proxy, isolating production apps on private networks with zero published app host ports."
+  variants = { devops = "Engineered a Python/pyinfra IaC and Docker Compose deployment platform (`fstack`) for Debian container hosts, automating host baselines, SSH/sudo reconciliation, local-build image transfers, and `0600` secret delivery.", security = "Architected a centralized Caddy/AuthCrunch Google Workspace SAML gateway with per-app isolated Docker networks, app-scoped proxy proof headers, RSA-signed JWTs, and zero published application host ports.", neteng = "Architected a centralized Caddy/AuthCrunch SAML reverse proxy and isolated Docker ingress networks alongside a self-hosted NetBird (WireGuard) mesh VPN with Duo OIDC SSO and split DNS." }
 
+  # 2. Production Go Applications — Helpdesk, AI Intake, Door Control, MCP
   [[experience.bullets]]
-  text = "Led cybersecurity posture improvements across patch management, MFA, log monitoring, endpoint security, and microsegmentation."
-  variants = { security = "Led cybersecurity posture taskforce, reducing risk exposure through centralized patch management, Duo MFA/SSO, Graylog monitoring, Defender endpoint security, and network microsegmentation." }
-
-  [[experience.bullets]]
-  text = "Cut server hardware footprint by 45% through consolidation and virtualization while expanding capacity and reliability."
-  exclude = ["security"]
-
-  [[experience.bullets]]
-  text = "Overhauled legacy Windows server infrastructure through consolidation, virtualization, and standardized hardening, cutting physical server footprint by 45%."
-  only = ["security"]
-
-  [[experience.bullets]]
-  text = "Automated user provisioning and account lifecycle management with PowerShell for over 1,300 users across multiple systems."
-  variants = { security = "Automated identity lifecycle (provisioning, deprovisioning, and group policy alignment) with PowerShell for over 1,300 users across Active Directory, Entra, and Google Workspace." }
-
-  [[experience.bullets]]
-  text = "Directed hybrid migration from on-premises Exchange 2010 to Exchange Online for 160+ mailboxes from planning to cut-over."
+  text = "Designed and operate production Go services—including a PostgreSQL helpdesk with AI-assisted intake (cutting ticket resolution time ~50% YoY), TruPortal door control, and an OAuth 2.0 MCP server for ChatGPT."
+  variants = { devops = "Migrated the internal helpdesk from Spiceworks/PHP/MySQL to a production Go/PostgreSQL service on shell-free Chainguard images with durable job workers, SLA tracking, and AI intake—cutting resolution time ~50% YoY.", security = "Built defense-in-depth Go services: an OAuth 2.0 + S256 PKCE remote MCP server with rotating refresh-token family revocation and AES-256-GCM encryption, plus a Chainguard-hosted helpdesk with DB-backed RBAC and CSRF protection." }
   exclude = ["neteng"]
 
+  # 3. DevOps-only: Central SSO Gateway & Additional Production Services
   [[experience.bullets]]
-  text = "Administered roughly 1,400 end-user devices (Windows, macOS, iPads, Chromebooks); hardened workstations and standardized deployments through Group Policy and Intune."
-  variants = { security = "Hardened and administered ~1,400 endpoints (Windows, macOS, iPads, Chromebooks) via Group Policy and Intune, enforcing certificate deployment, least-privilege configurations, and Defender policies." }
+  text = "Architected a centralized Caddy/AuthCrunch SAML reverse proxy and shipped production Go/SQLite and Astro services (TruPortal access control, OAuth 2.0 MCP server, intranet KB) under internal app standards."
+  only = ["devops"]
 
+  # 4. Full-Lifecycle Hardware, Virtualization, Linux & Cost Efficiency
   [[experience.bullets]]
-  text = "Deployed and supported backups, network monitoring, asset tracking, surveillance VMS, VoIP, and an internal multi-model open-source LLM chat server."
-  variants = { neteng = "Deployed and maintained LibreNMS network monitoring, Graylog syslog aggregation, VoIP, site-to-site and remote VPNs, surveillance VMS, and server backups." }
+  text = "Own full-lifecycle server and storage infrastructure from spec and rack install to retirement; cut physical footprint 45% and saved tens of thousands via three 16-core EPYC all-flash hosts (~50% under OEM quotes), two 24×16TB surveillance servers, and strategic Linux adoption minimizing Windows licensing."
+  variants = { devops = "Own bare-metal through container lifecycle across Hyper-V, Proxmox/KVM, and Debian; cut physical footprint 45% via virtualization and Linux adoption, limiting Windows licensing to three 16-core EPYC all-flash hosts (~50% under OEM quotes).", security = "Overhauled legacy Windows servers via virtualization, standardized hardening, and strategic Linux adoption (limiting Windows Server licensing to three EPYC hosts), cutting physical server footprint 45%.", neteng = "Own full-lifecycle server, storage, and network hardware from spec and rack install to retirement; cut footprint 45% and saved tens of thousands via refurb switches, three 16-core EPYC all-flash hosts (~50% under OEM), and two 24×16TB NVR servers." }
 
+  # 5. Campus Networking & Zero-Trust Mesh VPN
   [[experience.bullets]]
-  text = "Developed a Django web application interfacing with building automation systems for door control and attendance tracking."
+  text = "Modernized campus networking on refurbished enterprise gear (VLANs, STP, link redundancy, Wi-Fi 6, 802.1X RADIUS); deployed self-hosted NetBird mesh VPN with Duo OIDC SSO and migrated FortiGate VPN to Duo SAML."
+  variants = { security = "Segmented campus networks with VLANs, inter-VLAN ACLs, and 802.1X RADIUS; deployed self-hosted NetBird mesh VPN with Duo OIDC SSO (loopback SSH bootstrap) and migrated FortiGate VPN to Duo SAML SSO.", neteng = "Architected a campus-wide network overhaul on refurbished enterprise hardware: VLAN segmentation, inter-VLAN routing/ACLs, spanning tree, link aggregation/redundancy, high-density Wi-Fi 6, and 802.1X RADIUS." }
+  exclude = ["devops"]
+
+  # 6. Security Governance, AppSec & Immutable Backups
+  [[experience.bullets]]
+  text = "Strengthened security and cyber-insurance posture via immutable Veeam Hardened Repository backups on Proxmox, Duo MFA/SSO, Defender, Graylog, centralized patching, and a pre-deployment AppSec review standard."
+  variants = { devops = "Hardened reliability and security operations with immutable Veeam Hardened Repository backups on Proxmox, LibreNMS/Graylog/Uptime Kuma observability, Oxidized config backups, and internal AppSec/container standards.", security = "Authored organizational AppSec standards and pre-deployment security reviews (blast-radius analysis, non-root/read-only containers, AI guardrails) alongside immutable Veeam Hardened Repository backups, Duo MFA, Defender, and Graylog." }
   exclude = ["neteng"]
 
+  # 7. Neteng-only: Observability, Config Backups & Infrastructure Services
   [[experience.bullets]]
-  text = "Documented institutional systems into standardized runbooks and multi-year hardware lifecycle reports."
+  text = "Deployed and maintain LibreNMS network monitoring, Oxidized automated switch/router config backups, Graylog syslog aggregation, FortiGate Duo SAML VPN, VoIP, surveillance VMS, and immutable Veeam backups."
+  only = ["neteng"]
+
+  # 8. Neteng-only: Wireless RF Tuning & Cross-Layer Troubleshooting
+  [[experience.bullets]]
+  text = "Tuned multi-building Ruckus high-density wireless deployments (BSS min-rates, 5GHz cell sizing, roaming stability) and resolved cross-layer issues spanning Hyper-V virtual switches, DHCP, and campus routing."
+  only = ["neteng"]
+
+  # 9. Identity Lifecycle Automation (StudentAccountWizard + PowerShell)
+  [[experience.bullets]]
+  text = "Automated identity lifecycle for 1,300+ users across Active Directory, Entra ID, and Google Workspace with tested PowerShell tooling featuring preflight checks, operator review plans, and checkpointing."
+  variants = { security = "Automated identity provisioning, deprovisioning, and group alignment for 1,300+ users across Active Directory, Entra ID, and Google Workspace with hardened PowerShell tooling (preflight checks, checkpointing, collision safeguards)." }
+  exclude = ["neteng"]
+
+  # 10. Endpoint Management & Reproducible Packaging
+  [[experience.bullets]]
+  text = "Administer ~1,400 endpoints (Windows, macOS, iPads, Chromebooks) via GPO, Intune, and Mosyle, including SHA256-verified Win32 Intune packaging for automated NetBird deployment."
+  variants = { security = "Hardened and administer ~1,400 endpoints (Windows, macOS, iPads, Chromebooks) via GPO, Intune, and Mosyle, enforcing certificate deployment, least privilege, Defender policies, and SHA256-verified Win32 packages." }
+  exclude = ["devops", "neteng"]
+
+  # 11. DevOps-only: NetBird, Packaging & CI/CD
+  [[experience.bullets]]
+  text = "Deployed self-hosted NetBird (WireGuard) mesh VPN with Duo OIDC SSO, reproducible SHA256-verified Win32 Intune packaging, and GitHub Actions workflows for internal tooling and static site builds."
+  only = ["devops"]
+
+  # 12. IT Operations Documentation & Runbooks
+  [[experience.bullets]]
+  text = "Built a version-controlled IT operations vault covering system architecture, disaster recovery, incident response playbooks, change logs, and multi-year hardware lifecycle plans."
+  exclude = ["devops"]
 
 [[experience]]
 title = "IT Solutions Architect"
@@ -81,7 +112,7 @@ dates = "December 2015 – July 2017"
 
   [[experience.bullets]]
   text = "Built a client ROI reporting portal with Google Apps Script and WordPress, along with responsive HTML5/CSS3 client websites."
-  exclude = ["security", "neteng"]
+  exclude = ["security", "neteng", "devops"]
 
 [[education]]
 title = "B.S. in Information Technology"
@@ -93,21 +124,17 @@ note = "Concentration in Cyber Operations Security; Minor in Computer Science; *
 title = "CompTIA Security+"
 dates = "April 2024"
 
-[[education]]
-title = "Cisco Certified Network Associate (CCNA)"
-org = "Routing & Switching"
-dates = "May 2022"
+[[skills]]
+label = "Systems & Infra"
+text = "Debian, Ubuntu, RHEL/Oracle Linux, Windows Server, Hyper-V, Proxmox/KVM, Docker, Compose, pyinfra, Caddy, Veeam (Hardened Repo), M365, Entra ID, Active Directory, GPO, Intune, Mosyle, Defender, Duo SSO/MFA, PostgreSQL, SQLite, MS SQL."
+variants = { devops = "Docker, Compose, Chainguard/distroless, pyinfra (IaC), Caddy, GitHub Actions, Debian/Ubuntu/RHEL, Proxmox/KVM, Hyper-V, PostgreSQL, SQLite, Veeam (Hardened Repo), NetBird (WireGuard), LibreNMS, Graylog, Uptime Kuma, Oxidized, Entra ID, Intune.", security = "Caddy/AuthCrunch (SAML 2.0), OAuth 2.0/OIDC/PKCE, NetBird (WireGuard), Duo SSO/MFA, Defender, Entra ID, Active Directory, GPO, Intune, Graylog, Veeam Hardened Repo, Docker hardening (Chainguard, non-root, read-only rootfs), Linux/Windows Server.", neteng = "Debian, Ubuntu, RHEL/Oracle Linux, Windows Server, Hyper-V, Proxmox/KVM, Docker, Caddy, Veeam (Hardened Repo), Active Directory, Entra ID, Duo SSO, DNS/DHCP, VoIP, PaperCut." }
 
 [[skills]]
-label = "Systems"
-text = "Microsoft 365, Azure/Entra, Active Directory, Group Policy, Intune, Defender, Hyper-V, SCCM/MDT, Proxmox/KVM, Docker, Veeam, Duo SSO, PaperCut, VoIP, DNS/DHCP; Debian, Ubuntu, RHEL/CentOS, Oracle Linux; MariaDB, PostgreSQL, MS SQL."
-variants = { security = "Microsoft Defender, Entra ID/Azure, Active Directory, Group Policy, Intune, Duo SSO/MFA, Graylog, Veeam, Hyper-V, Proxmox/KVM, Docker, DNS/DHCP; Debian, Ubuntu, RHEL/CentOS, Oracle Linux." }
+label = "Networking"
+text = "Cisco, Fortinet, HPE/Aruba, Brocade, Ruckus, Ubiquiti, Avaya, SonicWall; VLANs, inter-VLAN routing & ACLs, 802.1X RADIUS, high-density Wi-Fi, NetBird (WireGuard) mesh VPN, FortiGate SAML/IPsec VPNs, LibreNMS, Graylog, Oxidized."
+variants = { devops = "Caddy reverse proxy, SAML 2.0 / OAuth 2.0 / OIDC / JWT, NetBird (WireGuard), Fortinet, Cisco, HPE/Aruba, Ruckus; VLANs, ACLs, DNS/DHCP, TLS/ACME, split DNS, isolated container networking.", neteng = "Cisco, Fortinet, HPE/Aruba, Brocade, Ruckus, Ubiquiti, Avaya, SonicWall; 802.1X RADIUS, spanning tree, LACP, inter-VLAN routing & ACLs, high-density Wi-Fi tuning, point-to-point wireless, NetBird (WireGuard), FortiGate SAML/IPsec VPNs, LibreNMS, Graylog, Oxidized." }
 
 [[skills]]
-label = "Networks"
-text = "Cisco, Fortinet, HPE/Aruba, Brocade, Ruckus, Ubiquiti, Avaya, SonicWall; inter-VLAN routing & ACLs, high-density Wi-Fi tuning, point-to-point wireless links, site-to-site and remote VPNs, LibreNMS, Graylog."
-variants = { neteng = "Cisco, Fortinet, HPE/Aruba, Brocade, Ruckus, Ubiquiti, Avaya, SonicWall, Zyxel; 802.1X RADIUS, spanning tree, link aggregation, inter-VLAN routing & ACLs, high-density Wi-Fi tuning, point-to-point wireless links, site-to-site and remote VPNs, LibreNMS, Graylog." }
-
-[[skills]]
-label = "Scripting"
-text = "Experienced with Python and PowerShell; working experience with Bash, Go, C, C#, C++, Java, JavaScript, and Google Apps Script."
+label = "Development"
+text = "Go, Python, PowerShell, Bash, SQL, TypeScript/JavaScript, Astro, HTML/CSS; working experience with C, C#, C++, Java, and Google Apps Script."
+variants = { devops = "Go, Python, PowerShell, Bash, SQL (PostgreSQL/SQLite), TypeScript/JavaScript, Astro, Git, REST/OAuth2/MCP APIs; working experience with C, C#, C++, and Java.", security = "Go, Python, PowerShell, Bash, SQL; secure coding (RBAC, CSRF, parameterized SQL, AES-256-GCM, OAuth2/PKCE), threat modeling, pre-deployment AppSec reviews, supply-chain vetting." }
