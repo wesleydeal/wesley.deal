@@ -15,9 +15,8 @@ Once upon a time, this was a style guide for my personal webpage. But I've come 
    * less is more in terms of security and reliability
    * a dependency you've vendored can't change out from under you[^1]
    * import chains inflate build and/or load times
-3. But if it's not, load it later. Prefer hiding the asynchronous nature, silently degrading until the resource is loaded.
-4. The page should gracefully degrade for older/simpler browsers.
-5. Avoid loading images where possible.
+3. If it's not needed now, consider loading it later. Prefer hiding the asynchronous nature, silently degrading until the resource is loaded.
+4. Consider that the user may be using surprisingly old hardware[^2]
 
 ## B. Aesthetic
 1. Eschew corporate "flat design" and reflexive minimalism.
@@ -51,3 +50,4 @@ UI design, UX, and software development are often treated as separate discipline
 8. Is it easy to do the right thing? Contrarily, have we made it too difficult to do what we consider the *wrong* thing?
 
 [^1]: Discretion is required here, because change is often good.
+[^2]: This used to apply to software as well. In light of the sea change in cybersecurity, my tolerance for systems years out of date has evaporated.
