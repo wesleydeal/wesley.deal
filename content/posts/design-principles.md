@@ -1,8 +1,8 @@
 +++
-title = "UX Design Principles I Apply Frequently"
-subtitle = "OR: codifying and post-hoc rationalizing the choices I've made thus far"
+title = "My UX Design Principles"
+subtitle = "in pursuit of the joy of computing"
 date = 2025-07-14
-updated = 2026-12-03
+updated = 2026-12-04
 +++
 
 Once upon a time, this was a style guide for my personal webpage. But I've come to incorporate these rules into much of the software I build. Not all of these are universal, but they rarely steer me wrong.
@@ -37,5 +37,17 @@ Once upon a time, this was a style guide for my personal webpage. But I've come 
 5. Consider screen sizes from 350×350 to 4K at standard DPI.
 6. Contrast matters.
 7. Neither light mode nor dark mode receives preferential treatment.
+
+## Addendum: What is user experience?
+UI design, UX, and software development are often treated as separate disciplines. While there is certainly value to specialization, delivering a good user experience requires a holistic vision for the system. User experience design should be a process, and it requires answering a lot of questions, like:
+
+1. Who is the user and what are they trying to achieve?
+2. What do they expect?
+3. Are we surprising them? In a good way or a bad way?
+4. What compromises must we make between different classes of users?
+5. Is this combination of copy, layout, and style actually clear, or have we just gotten used to it?
+6. Are we respecting our user's (and operator's, if separate) limited computing resources?
+7. What happens when something goes wrong? How do we--and the user--recover?
+8. Is it easy to do the right thing? Contrarily, have we made it too difficult to do what we consider the *wrong* thing?
 
 [^1]: Discretion is required here, because change is often good.
