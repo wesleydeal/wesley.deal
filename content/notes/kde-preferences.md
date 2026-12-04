@@ -1,6 +1,7 @@
 +++
 title = "KDE Preferences"
 date = 2026-12-03
+draft = true
 +++
 
 - **Interface font:** TikTok Sans, 10.5 pt

@@ -15,7 +15,7 @@ groups:
             note: Product designer.
           - title: Aleksandr Hovhannisyan
             url: https://www.aleksandrhovhannisyan.com/
-            note: "Note his post on [font fallbacks without layout shift](https://www.aleksandrhovhannisyan.com/blog/perfect-font-fallbacks/)."
+            note: "useful: [font fallbacks without layout shift](https://www.aleksandrhovhannisyan.com/blog/perfect-font-fallbacks/)"
           - title: rsapkf
             url: https://rsapkf.org/
           - title: Amelia Wattenberger
@@ -63,7 +63,7 @@ groups:
             url: https://corru.observer/
           - title: David Thorne's 27B/6
             url: https://27bslash6.com/index.html
-            note: Classic internet humor.
+            note: this guy's funny
 
   - id: directories
     name: Directories & Lists
@@ -114,9 +114,6 @@ groups:
       - id: ui-themes
         name: UI, Color & Themes
         items:
-          - title: Barry Kehoe's UX Design Glossary
-            url: https://www.qualtrics.com/blog/ux-design-glossary/
-            note: (thanks Harper!)
           - title: OKLCH
             url: https://oklch.com/
           - title: Selenized

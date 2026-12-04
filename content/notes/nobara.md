@@ -1,6 +1,7 @@
 +++
 title = "Nobara Linux Notes"
 date = 2025-12-31
+draft = true
 +++
 
 Running Nobara on **Deepslate** (see [Homelab Hardware](/notes/homelab/)). Zero manual config edits needed so far, rock-steady daily driver.

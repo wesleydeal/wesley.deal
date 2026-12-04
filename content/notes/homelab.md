@@ -1,6 +1,7 @@
 +++
 title = "Homelab Hardware"
 date = 2025-12-31
+draft = true
 +++
 
 > [!note]

@@ -6,7 +6,7 @@
       <div>
         <h1>Wesley Deal</h1>
         <div class="sub">Information Systems Engineer</div>
-        <p>It's a pleasure to meet you! I build and maintain campus networks, Linux and Windows-backed infrastructure, leveraging automation and broad industry knowledge. In my spare time, you might find me tinkering or hiking.</p>
+        <p>It's a pleasure to meet you! I design and maintain custom software, campus networks, and server fleets. Drawing on a broad technical foundation, I aim for lean, elegant systems that respect the user. I'm a tinkerer and occasional perfectionist; above all, I care about the joy of computing.</p>
         <div class="hero-actions">
           <a class="hero-cta" href="/resume/">
             <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -20,9 +20,9 @@
       </div>
     </header>
 
-    <div class="section-bar"><h2>Recent Writing &amp; Utilities</h2></div>
+    <div class="section-bar"><h2>Recently Added</h2></div>
     <ul class="notes">
-      {{- range first 8 (where .Site.RegularPages "Section" "in" (slice "writing" "tools" "notes")) }}
+      {{- range first 8 (where .Site.RegularPages "Section" "in" (slice "posts" "tools" "notes" "lab")) }}
       <li>
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>{{ end }}
@@ -36,13 +36,13 @@
       <div class="group-head">On this site</div>
       <ul>
         <li>
-          <a href="/writing/">
+          <a href="/posts/">
             <span class="link-l">
               <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
                 <path d="M5 6h6M5 8.5h6M5 11h3.5"/>
               </svg>
-              Writing
+              Posts
             </span>
             <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
           </a>
@@ -95,7 +95,7 @@
             <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
           </a>
         </li>
-        <li>
+        <!--<li>
           <a href="/now/">
             <span class="link-l">
               <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -106,7 +106,7 @@
             </span>
             <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
           </a>
-        </li>
+        </li>-->
         <li>
           <a href="/archive/">
             <span class="link-l">

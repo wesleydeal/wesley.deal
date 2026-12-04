@@ -1,4 +1,4 @@
 +++
 title = "Notes"
-subtitle = "Evergreen, interlinked digital garden notes (automatic backlinks enabled)"
+subtitle = "(these are mainly for me)"
 +++

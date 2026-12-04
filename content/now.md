@@ -3,6 +3,7 @@ title = "What I’m doing now"
 date = 2024-04-26
 updated = "December 31, 2025"
 palette = "royal-blue"
+draft = true
 +++
 
 {{< quote author="Derek Sivers" url="https://nownownow.com/about" >}}

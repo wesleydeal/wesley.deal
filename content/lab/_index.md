@@ -1,6 +1,4 @@
 +++
 title = "Lab"
-subtitle = "Bespoke HTML/CSS experiments and retro UI playgrounds"
+subtitle = "Experimental & creative exercises"
 +++
-
-Raw standalone `.html` files can live right alongside Markdown here without any template chrome—for example, [Retro Window (standalone HTML)](/lab/retro-window/).
