@@ -1,19 +1,23 @@
 +++
 title = "KDE Preferences"
-date = 2026-12-03
-draft = true
+date = 2026-12-04
+draft = false
 +++
 
-- **Interface font:** TikTok Sans, 10.5 pt
-- **Monospace font:** JetBrains Mono
-- **Sound theme:** Harmony 2, installed in `~/.local/share/sounds`
+- **Interface font:** [Inter](https://rsms.me/inter/)
+- **Monospace font:** [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
+- **Sound theme:** [Harmony 2](https://www.opendesktop.org/p/2134858/), installed in `~/.local/share/sounds`
+- **Terminal:** [Kwi](https://blogs.kde.org/2026/11/01/introducing-kwi/), based on the Ghostty engine
+- **Launcher:** *Application Launcher*
+- **Animations:** global speed 1 step below instant; Magic Lamp for minimize
+- **Window Decorations:** [Sauve](https://store.kde.org/p/1509334)
+- **Pager:** [Minimal Desktop Indicator](https://store.kde.org/p/1878511)
 
-## Terminal shortcut
+## Keyboard Shortcuts
 
-My preferred terminal is Kwi. To launch it with **Ctrl+Alt+T**:
+**System Settings → Keyboard → Shortcuts**
 
-1. Open **System Settings → Keyboard → Shortcuts** and find **Konsole**.
-2. **Disable Konsole’s Ctrl+Alt+T shortcut** to free up the key combination.
-3. Find or add **Kwi** in the same shortcuts panel, assign **Ctrl+Alt+T** to launch it, and apply the changes.
+* **Ctrl+Alt+T** to open Kwi: disable Konsole's own Ctrl+Alt+T
+* **Meta+Tab** for Window Management -> Toggle Overview; remove from Window Management -> Walk Through Windows
 
 See also [Nobara Linux Notes](/notes/nobara/).
