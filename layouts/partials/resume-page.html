@@ -114,15 +114,21 @@
           <span class="dates">{{ .dates }}</span>
         </div>
         <ul>
-          {{- range .bullets }}
+          {{- $visibleBullets := slice -}}
+          {{- range $i, $b := .bullets }}
             {{- $show := true -}}
-            {{- with .only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
-            {{- with .exclude }}{{ if in . $v }}{{ $show = false }}{{ end }}{{ end -}}
+            {{- with $b.only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
+            {{- with $b.exclude }}{{ if in . $v }}{{ $show = false }}{{ end }}{{ end -}}
             {{- if $show }}
-              {{- $txt := .text -}}
-              {{- with .variants }}{{ with index . $v }}{{ $txt = . }}{{ end }}{{ end -}}
-              <li>{{ $txt | markdownify }}</li>
+              {{- $txt := $b.text -}}
+              {{- with $b.variants }}{{ with index . $v }}{{ $txt = . }}{{ end }}{{ end -}}
+              {{- $ord := add $i 100 -}}
+              {{- with $b.order }}{{ with index . $v }}{{ $ord = . }}{{ end }}{{ end -}}
+              {{- $visibleBullets = $visibleBullets | append (dict "text" $txt "ord" $ord) -}}
             {{- end }}
+          {{- end }}
+          {{- range sort $visibleBullets "ord" }}
+              <li>{{ .text | markdownify }}</li>
           {{- end }}
         </ul>
       </div>
@@ -152,18 +158,24 @@
     <section>
       <h2>Technical Skills</h2>
       <dl class="skills">
-        {{- range $r.skills }}
+        {{- $visibleSkills := slice -}}
+        {{- range $i, $s := $r.skills }}
           {{- $show := true -}}
-          {{- with .only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
-          {{- with .exclude }}{{ if in . $v }}{{ $show = false }}{{ end }}{{ end -}}
+          {{- with $s.only }}{{ if not (in . $v) }}{{ $show = false }}{{ end }}{{ end -}}
+          {{- with $s.exclude }}{{ if in . $v }}{{ $show = false }}{{ end }}{{ end -}}
           {{- if $show }}
-            {{- $txt := .text -}}
-            {{- with .variants }}{{ with index . $v }}{{ $txt = . }}{{ end }}{{ end -}}
+            {{- $txt := $s.text -}}
+            {{- with $s.variants }}{{ with index . $v }}{{ $txt = . }}{{ end }}{{ end -}}
+            {{- $ord := add $i 100 -}}
+            {{- with $s.order }}{{ with index . $v }}{{ $ord = . }}{{ end }}{{ end -}}
+            {{- $visibleSkills = $visibleSkills | append (dict "label" $s.label "text" $txt "ord" $ord) -}}
+          {{- end }}
+        {{- end }}
+        {{- range sort $visibleSkills "ord" }}
             <div class="skill">
               <dt>{{ .label }}</dt>
-              <dd>{{ $txt | markdownify }}</dd>
+              <dd>{{ .text | markdownify }}</dd>
             </div>
-          {{- end }}
         {{- end }}
       </dl>
     </section>
