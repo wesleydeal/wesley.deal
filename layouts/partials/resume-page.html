@@ -26,8 +26,8 @@
 })();
 </script>
 {{- end }}
-<link rel="stylesheet" href="/fonts/open-sauce-two/index.css">
-<link rel="stylesheet" href="/css/resume.css">
+{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/resume.css") | resources.Concat "css/resume.css" | minify }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}">
 </head>
 <body>
 
@@ -263,8 +263,10 @@
   </button>
 </div>
 
-<script src="/js/palettes.js"></script>
+{{ $palettes := resources.Get "js/palettes.js" | minify }}
+<script src="{{ $palettes.RelPermalink }}"></script>
 <script>WD_PALETTES.mount("infrared", "infrared");</script>
-<script src="/js/resume.js"></script>
+{{ $resume := resources.Get "js/resume.js" | minify }}
+<script src="{{ $resume.RelPermalink }}"></script>
 </body>
 </html>
