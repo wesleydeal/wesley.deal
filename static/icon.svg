@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <rect x="1" y="1" width="14" height="14" rx="3" fill="#a4425e"/>
+  <g fill="none" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="halo-tip" gradientUnits="userSpaceOnUse" x1="5.2" x2="7.35" y1="0" y2="0">
+        <stop stop-color="#e6cace" stop-opacity="0"/>
+        <stop offset="1" stop-color="#e6cace"/>
+      </linearGradient>
+    </defs>
+    <path d="M5.2 4.25H9.45C11.49 4.25 12.8 5.86 12.8 8C12.8 10.2 11.34 11.75 9.48 11.75H8.9" stroke="url(#halo-tip)" stroke-width="1.22" stroke-linecap="round"/>
+    <path d="M9.19 10.92 8.925 11.7 8.59 10.75" stroke="#a4425e" stroke-width="2.12" stroke-linecap="round"/>
+    <path d="m3.3 4.4 1.875 7.3 1.875-5.3 1.875 5.3 1.875-7.3" stroke="#f8f0ee" stroke-width="1.45"/>
+  </g>
+
+</svg>
