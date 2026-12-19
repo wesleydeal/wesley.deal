@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#c44572" d="M0 0H220V200H0Z"/>
- <path fill="#8e284e" d="M0 162Q98 152 146 84Q175 40 220 0V200H0Z"/>
+ <path fill="#c44572" d="M-460 0H680V200H-460Z"/>
+ <path fill="#8e284e" d="M-460 176Q-180 176 0 162Q98 152 146 84Q175 40 220 0H680V200H-460Z"/>
  <!-- Compact mechanical keyboard shadow -->
  <rect x="26" y="56" width="174" height="98" rx="12" fill="#52122b"/>
  <!-- Keyboard case -->

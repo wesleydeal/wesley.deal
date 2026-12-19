@@ -11,7 +11,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ .Title }}</title>
+{{- if not $isListed }}
+<meta name="robots" content="noindex">
+{{- end }}
 {{ partial "favicon.html" . }}
+<link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("has-js");</script>
 {{- if .Params.isDefault }}
 <script>
@@ -27,8 +32,8 @@
 })();
 </script>
 {{- end }}
-{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/resume.css") | resources.Concat "css/resume.css" | minify }}
-<link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/resume.css") | resources.Concat "css/resume.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
 </head>
 <body>
 
@@ -264,10 +269,10 @@
   </button>
 </div>
 
-{{ $palettes := resources.Get "js/palettes.js" | minify }}
-<script src="{{ $palettes.RelPermalink }}"></script>
-<script>WD_PALETTES.mount("infrared", "infrared");</script>
-{{ $resume := resources.Get "js/resume.js" | minify }}
-<script src="{{ $resume.RelPermalink }}"></script>
+{{ $palettes := resources.Get "js/palettes.js" | minify | fingerprint }}
+<script src="{{ $palettes.RelPermalink }}" integrity="{{ $palettes.Data.Integrity }}"></script>
+<script>WD_PALETTES.mount("{{ .Site.Params.defaultPalette }}");</script>
+{{ $resume := resources.Get "js/resume.js" | minify | fingerprint }}
+<script src="{{ $resume.RelPermalink }}" integrity="{{ $resume.Data.Integrity }}"></script>
 </body>
 </html>

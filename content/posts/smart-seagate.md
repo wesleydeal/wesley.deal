@@ -3,6 +3,7 @@ title = "Reading Seagate’s 48-bit SMART counters"
 date = 2017-09-17
 updated = 2026-12-19
 subtitle = "how I accidentally became salesman of the month"
+tags = ["hardware", "sysadmin", "web"]
 +++
 
 When I was 16, I worked at a computer shop. My standard diagnostics kit for slow computers included using a disk health utility based on `smartctl`, which very frequently identified Seagate hard drives as failing. I saw dozens of systems with seek error counts in the millions. On this basis, we sold quite a few SSD upgrades.

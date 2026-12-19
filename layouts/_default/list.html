@@ -7,9 +7,7 @@
       {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
     </div>
     {{- with $art }}
-    <figure class="page-art">
-      <img src="/{{ . }}" alt="" width="154" height="140" decoding="async">
-    </figure>
+    {{ partial "page-art.html" . }}
     {{- end }}
   </header>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}

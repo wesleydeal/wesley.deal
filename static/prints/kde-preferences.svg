@@ -16,7 +16,7 @@
   </g>
  </defs>
  <!-- Deep teal backdrop -->
- <path fill="#0b6f86" d="M0 0H220V200H0Z"/>
+ <path fill="#0b6f86" d="M-460 0H680V200H-460Z"/>
  <circle cx="110" cy="100" r="94" fill="none" stroke="#3aa8bd" stroke-width="1" opacity=".4"/>
  <!-- Gear shadow -->
  <use href="#kde-gear" fill="#074c5e" transform="translate(4 6) rotate(12 110 100)"/>

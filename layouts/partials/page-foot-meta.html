@@ -1,0 +1,33 @@
+{{- $tags := .GetTerms "tags" -}}
+{{- $target := .RelPermalink -}}
+{{- $slug := path.Base $target -}}
+{{- $backlinks := slice -}}
+{{- range where .Site.RegularPages "RelPermalink" "ne" $target -}}
+  {{- if or (strings.Contains .RawContent $target) (strings.Contains .RawContent (printf "(%s.md)" $slug)) -}}
+    {{- $backlinks = $backlinks | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if or (gt (len $tags) 0) (gt (len $backlinks) 0) }}
+<aside class="page-foot-meta" aria-label="Page metadata">
+  {{- with $tags }}
+  <div class="meta-block">
+    <span class="meta-label">Tags</span>
+    <ul class="meta-tags">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}"><span class="tag-hash" aria-hidden="true">#</span>{{ .LinkTitle | lower }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+  {{- with $backlinks }}
+  <div class="meta-block">
+    <span class="meta-label">Linked from</span>
+    <ul class="meta-links">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</aside>
+{{- end -}}

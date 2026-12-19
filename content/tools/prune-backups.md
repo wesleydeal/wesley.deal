@@ -2,7 +2,7 @@
 title = "Prune-Backups.ps1: Prune Backup Files with PowerShell"
 date = 2024-05-14
 updated = 2026-12-19
-tags = ["software", "powershell"]
+tags = ["sysadmin", "windows", "powershell"]
 +++
 
 Do you have a program that dumps daily backups into a folder which would eat up your disk? Do you want to automatically delete some of those files while keeping a rolling window of recent, monthly, and annual backups—and optionally compressing the ones you keep with 7-Zip? This is the case for which I wrote `Prune-Backups.ps1`.

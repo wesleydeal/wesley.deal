@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $recent := first 8 (where site.RegularPages "Section" "in" (slice "posts" "tools" "notes" "lab")).ByDate.Reverse -}}
+{{- $recent := (where site.RegularPages "Section" "in" (slice "posts" "tools" "notes" "lab")).ByDate.Reverse -}}
 {{- $cards := slice
   (dict "key" "posts"     "name" "Posts"     "url" "/posts/")
   (dict "key" "notes"     "name" "Notes"     "url" "/notes/")
@@ -25,7 +25,7 @@
           <div>
             <h1>Wesley Deal</h1>
             <div class="sub">Information Systems Engineer</div>
-            <p>It's a pleasure to meet you! I design and maintain custom software, campus networks, and server fleets. Drawing on a broad technical foundation, I aim for lean, elegant systems that respect the user. I'm a tinkerer and occasional perfectionist; above all, I care about the joy of computing.</p>
+            <p>I design software, manage campus networks, and keep server fleets running. In my spare time, I tinker with a home lab and web experiments. I care about lean systems, superb interfaces, and the joy of computing.</p>
             <div class="hero-actions">
               <a class="hero-cta" href="/resume/" data-no-pjax>
                 <svg class="ico" aria-hidden="true"><use href="#ico-resume"/></svg>
@@ -56,7 +56,7 @@
             <li>
               <a href="mailto:{{ .Site.Params.email }}">
                 <span class="link-l"><svg class="ico" aria-hidden="true"><use href="#ico-email"/></svg>Email</span>
-                <span class="tag">Direct</span>
+                <span class="tag">{{ .Site.Params.email }}</span>
               </a>
             </li>
           </ul>
@@ -80,15 +80,23 @@
 
   <section class="home-section">
     <div class="section-bar">
-      <h2>Recently Added</h2>
-      <a class="section-more" href="/archive/">
-        <span>Full archive</span>
-        <svg class="arr-ico" aria-hidden="true"><use href="#ico-arrow-r"/></svg>
-      </a>
+      <h2>All entries</h2>
     </div>
-    <ul class="index-list">
+    <ul class="entry-grid">
       {{- range $recent }}
-        {{- partial "index-row.html" (dict "page" . "sub" (printf "%s/%s" .Section (path.Base .RelPermalink)) "isSec" true) -}}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            {{- with partial "illustration.html" . }}
+            <img src="/{{ . }}" alt="" width="55" height="50" loading="lazy">
+            {{- end }}
+            <span>
+              {{ .Title }}
+              <span class="entry-meta">
+                {{ .Section | humanize }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+              </span>
+            </span>
+          </a>
+        </li>
       {{- end }}
     </ul>
   </section>

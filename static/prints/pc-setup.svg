@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#e08a1e" d="M0 0H220V200H0Z"/>
- <path fill="#b9630c" d="M0 148Q85 162 145 92Q182 48 220 0V200H0Z"/>
+ <path fill="#e08a1e" d="M-460 0H680V200H-460Z"/>
+ <path fill="#b9630c" d="M-460 156Q-180 142 0 148Q85 162 145 92Q182 48 220 0H680V200H-460Z"/>
  <g transform="rotate(-28 110 102)">
   <!-- Hard shadow -->
   <rect x="76" y="18" width="52" height="44" rx="4" fill="#6b3207" transform="translate(7 6)"/>

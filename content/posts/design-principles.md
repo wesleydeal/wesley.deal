@@ -3,6 +3,7 @@ title = "My UX Design Principles"
 subtitle = "in pursuit of the joy of computing"
 date = 2025-07-14
 updated = 2026-12-04
+tags = ["design", "web"]
 +++
 
 Once upon a time, this was a style guide for my personal webpage. But I've come to incorporate these rules into much of the software I build. Not all of these are universal, but they rarely steer me wrong.

@@ -2,7 +2,8 @@
 {{- $default := $resume.default_variant | default "general" -}}
 {{- range $resume.variants -}}
   {{- if ne .id $default -}}
-    {{- $.AddPage (dict
+    {{- $listed := .listed | default false -}}
+    {{- $page := dict
       "kind" "page"
       "path" .id
       "title" (printf "%s — Resume (%s)" $resume.name .label)
@@ -11,8 +12,12 @@
         "variant" .id
         "variantLabel" .label
         "isDefault" false
-        "listed" (.listed | default false)
+        "listed" $listed
       )
-    ) -}}
+    -}}
+    {{- if not $listed -}}
+      {{- $page = merge $page (dict "sitemap" (dict "disable" true)) -}}
+    {{- end -}}
+    {{- $.AddPage $page -}}
   {{- end -}}
 {{- end -}}

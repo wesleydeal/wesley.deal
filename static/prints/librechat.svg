@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#3f825b" d="M0 0H220V200H0Z"/>
- <path fill="#26593d" d="M0 165Q92 150 132 76Q162 24 220 0V200H0Z"/>
+ <path fill="#3f825b" d="M-460 0H680V200H-460Z"/>
+ <path fill="#26593d" d="M-460 178Q-180 178 0 165Q92 150 132 76Q162 24 220 0H680V200H-460Z"/>
  <!-- Back golden bubble shadow -->
  <rect x="80" y="34" width="116" height="80" rx="14" fill="#153825"/>
  <!-- Back golden bubble -->

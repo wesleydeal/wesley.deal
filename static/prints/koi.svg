@@ -13,8 +13,8 @@
    <path d="M59 90Q67 65 77 60M72 84L62 105" fill="none" stroke="#17333b" stroke-width="2"/>
   </g>
  </defs>
- <path fill="#00606e" d="M0 0H220V200H0Z"/>
- <path fill="url(#water)" opacity=".38" d="M0 0H220V200H0Z"/>
+ <path fill="#00606e" d="M-460 0H680V200H-460Z"/>
+ <path fill="url(#water)" opacity=".38" d="M-460 0H680V200H-460Z"/>
  <circle cx="110" cy="100" r="79" fill="#003846"/>
  <circle cx="110" cy="100" r="89" fill="none" stroke="#69c7bd" stroke-width=".8"/>
  <use href="#fish" color="#ff4724" transform="rotate(22 110 100)"/>

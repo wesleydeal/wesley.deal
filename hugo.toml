@@ -17,6 +17,9 @@ unsafe = true
 noClasses = false
 style = "monokailight"
 
+[taxonomies]
+tag = "tags"
+
 [outputs]
 home = ["HTML", "RSS"]
 section = ["HTML", "RSS"]

@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#210d29" d="M0 0H220V200H0Z"/>
+ <path fill="#210d29" d="M-460 0H680V200H-460Z"/>
+ <circle cx="-260" cy="48" r="1.5" fill="#fff1cf"/><circle cx="-170" cy="142" r="2" fill="#fff1cf"/><circle cx="-85" cy="64" r="1" fill="#fff1cf"/>
+ <circle cx="310" cy="42" r="2" fill="#fff1cf"/><circle cx="395" cy="138" r="1.5" fill="#fff1cf"/><circle cx="480" cy="76" r="1" fill="#fff1cf"/>
  <circle cx="24" cy="32" r="2" fill="#fff1cf"/>
  <circle cx="66" cy="18" r="1" fill="#fff1cf"/>
  <circle cx="189" cy="160" r="2" fill="#fff1cf"/>

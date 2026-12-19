@@ -2,7 +2,7 @@
 title = "Fix a locked Shoretel/Mitel Director"
 date = 2020-09-15
 updated = 2025-03-04
-tags = ["software", "IT"]
+tags = ["sysadmin", "windows"]
 +++
 
 Let's say, for the sake of argument, that you're a very busy systems administrator. A while ago, something popped up on the top of your Shoretel management page. You noticed it when you were hastily onboarding a new employee:

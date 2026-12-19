@@ -1,7 +1,7 @@
 +++
 title = "What I’m doing now"
 date = 2024-04-26
-updated = "December 31, 2025"
+updated = 2025-12-31
 palette = "royal-blue"
 draft = true
 +++

@@ -1,6 +1,12 @@
 <header class="titlebar{{ if not .IsHome }} has-crumb{{ end }}">
   {{ if .IsHome }}
     <span class="tb-left"><a href="/">wesley.deal</a></span>
+  {{ else if eq .Kind "404" }}
+    <nav class="tb-left" aria-label="Breadcrumb">
+      <a href="/">wesley.deal</a>
+      <span class="tb-sep" aria-hidden="true">/</span>
+      <span class="tb-cur" aria-current="page">404</span>
+    </nav>
   {{ else }}
     <nav class="tb-left" aria-label="Breadcrumb">
       {{- range .Ancestors.Reverse -}}

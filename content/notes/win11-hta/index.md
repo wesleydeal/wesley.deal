@@ -1,6 +1,7 @@
 +++
 title = "Windows 11-styled HTA dialogs"
 date = 2025-07-17
+tags = ["windows", "sysadmin", "web"]
 +++
 
 Recently, I had to let some users know that we would be replacing their computers as part of a Windows 11

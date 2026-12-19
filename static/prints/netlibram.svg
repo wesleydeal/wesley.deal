@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#2d1358" d="M0 0H220V200H0Z"/>
- <path fill="#190836" d="M0 160Q94 148 140 74Q168 28 220 0V200H0Z"/>
+ <path fill="#2d1358" d="M-460 0H680V200H-460Z"/>
+ <path fill="#190836" d="M-460 174Q-180 174 0 160Q94 148 140 74Q168 28 220 0H680V200H-460Z"/>
  <!-- Arcane orbit ring -->
  <circle cx="110" cy="100" r="78" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 7" opacity=".7"/>
  <!-- Sparks -->

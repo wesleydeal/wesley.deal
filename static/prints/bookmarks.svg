@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#412668" d="M0 0H220V200H0Z"/>
+ <path fill="#412668" d="M-460 0H680V200H-460Z"/>
  <g transform="rotate(13 110 100)">
   <rect x="56" y="10" width="145" height="143" rx="8" fill="#9876d4"/>
   <rect x="36" y="29" width="145" height="143" rx="8" fill="#ffcc4b"/>

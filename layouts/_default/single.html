@@ -1,13 +1,4 @@
 {{ define "main" }}
-{{- $tags := .GetTerms "tags" -}}
-{{- $target := .RelPermalink -}}
-{{- $slug := path.Base $target -}}
-{{- $backlinks := slice -}}
-{{- range where .Site.RegularPages "RelPermalink" "ne" $target -}}
-  {{- if or (strings.Contains .RawContent $target) (strings.Contains .RawContent (printf "(%s.md)" $slug)) -}}
-    {{- $backlinks = $backlinks | append . -}}
-  {{- end -}}
-{{- end -}}
 {{- $art := partial "illustration.html" . -}}
 <main class="page">
   <article class="prose">
@@ -19,43 +10,18 @@
         <div class="page-meta">
           {{ with .Params.series }}<span class="meta-series">Series: {{ . }}</span>{{ end }}
           {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
-          {{ with .Params.updated }}<span>Updated <time datetime="{{ . }}">{{ . }}</time></span>{{ end }}
+          {{ with .Params.updated }}{{- $u := time.AsTime . -}}<span>Updated <time datetime="{{ $u.Format "2006-01-02" }}">{{ $u.Format "January 2, 2006" }}</time></span>{{ end }}
         </div>
         {{ end }}
       </div>
       {{- with $art }}
-      <figure class="page-art">
-        <img src="/{{ . }}" alt="" width="154" height="140" decoding="async" fetchpriority="high">
-      </figure>
+      {{ partial "page-art.html" . }}
       {{- end }}
     </header>
 
     {{ partial "prose-content.html" . }}
 
-    {{- if or (gt (len $tags) 0) (gt (len $backlinks) 0) }}
-    <aside class="page-foot-meta" aria-label="Page metadata">
-      {{- with $tags }}
-      <div class="meta-block">
-        <span class="meta-label">Tags</span>
-        <ul class="meta-tags">
-          {{- range . }}
-          <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
-          {{- end }}
-        </ul>
-      </div>
-      {{- end }}
-      {{- with $backlinks }}
-      <div class="meta-block">
-        <span class="meta-label">Linked from</span>
-        <ul class="meta-links">
-          {{- range . }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-          {{- end }}
-        </ul>
-      </div>
-      {{- end }}
-    </aside>
-    {{- end }}
+    {{ partial "page-foot-meta.html" . }}
   </article>
 
   {{ partial "prev-next.html" . }}

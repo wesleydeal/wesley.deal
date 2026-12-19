@@ -5,8 +5,35 @@
    <circle cx="4.6" cy="4.6" r="1.25" fill="#8e1522"/>
   </pattern>
  </defs>
- <path fill="#131822" d="M0 0H220V200H0Z"/>
+ <path fill="#131822" d="M-460 0H680V200H-460Z"/>
  <g transform="rotate(-22 110 100)">
+  <!-- Extended keyboard rows for wide banner bleed -->
+  <g fill="#232833" stroke="#474f5c" stroke-width="2">
+   <rect x="-444" y="-244" width="116" height="108" rx="14"/>
+   <rect x="-320" y="-244" width="116" height="108" rx="14"/>
+   <rect x="-196" y="-244" width="116" height="108" rx="14"/>
+   <rect x="-382" y="-128" width="116" height="108" rx="14"/>
+   <rect x="-258" y="-128" width="116" height="108" rx="14"/>
+   <rect x="-134" y="-128" width="116" height="108" rx="14"/>
+   <rect x="-10" y="-128" width="116" height="108" rx="14"/>
+   <rect x="-382" y="-12" width="116" height="108" rx="14"/>
+   <rect x="-258" y="-12" width="116" height="108" rx="14"/>
+   <rect x="-134" y="-12" width="116" height="108" rx="14"/>
+   <rect x="238" y="-12" width="116" height="108" rx="14"/>
+   <rect x="362" y="-12" width="116" height="108" rx="14"/>
+   <rect x="486" y="-12" width="116" height="108" rx="14"/>
+   <rect x="-320" y="104" width="116" height="108" rx="14"/>
+   <rect x="-196" y="104" width="116" height="108" rx="14"/>
+   <rect x="300" y="104" width="116" height="108" rx="14"/>
+   <rect x="424" y="104" width="116" height="108" rx="14"/>
+   <rect x="548" y="104" width="116" height="108" rx="14"/>
+   <rect x="114" y="220" width="116" height="108" rx="14"/>
+   <rect x="238" y="220" width="116" height="108" rx="14"/>
+   <rect x="362" y="220" width="116" height="108" rx="14"/>
+   <rect x="486" y="220" width="116" height="108" rx="14"/>
+   <rect x="300" y="336" width="116" height="108" rx="14"/>
+   <rect x="424" y="336" width="116" height="108" rx="14"/>
+  </g>
   <!-- Keycaps: G (top-left), H (top-right), V (bottom-left), B (bottom-center under G/H seam), N (bottom-right) -->
   <g fill="#2b313d" stroke="#5b6370" stroke-width="2">
    <rect x="-10" y="-12" width="116" height="108" rx="14"/>

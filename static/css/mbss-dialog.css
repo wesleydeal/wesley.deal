@@ -22,9 +22,11 @@ select {
 #settings {
   position: fixed; top: 16px; right: 16px; width: 42px; height: 42px;
   font-size: 21px; line-height: 1; padding: 0; border-radius: 6px;
-  opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+  opacity: 0; pointer-events: none; transition: opacity 420ms ease;
 }
-#settings.awake, #settings:focus-visible { opacity: 1; pointer-events: auto; }
+#settings.awake, #settings:hover, #settings:focus-visible {
+  opacity: 1; pointer-events: auto; transition-duration: 180ms;
+}
 @media (hover: none) { #settings { opacity: 1; pointer-events: auto; } }
 
 dialog {

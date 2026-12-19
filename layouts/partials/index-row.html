@@ -5,7 +5,7 @@
 <li class="index-row{{ if $art }} has-art{{ end }}">
   <a href="{{ $p.RelPermalink }}">
     {{- with $art }}
-    <span class="index-thumb"><img src="/{{ . }}" alt="" width="56" height="48" loading="lazy" decoding="async"></span>
+    <span class="index-thumb"><img src="/{{ . }}" alt="" width="55" height="50" loading="lazy" decoding="async"></span>
     {{- end }}
     <span class="index-text">
       <span class="index-title">{{ $p.Title }}</span>{{- with $sub }}<span class="sr-only"> — </span><span class="{{ if $.isSec }}index-sec{{ else }}index-sub{{ end }}">{{ . }}</span>{{ end }}

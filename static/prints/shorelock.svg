@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#0c84c6" d="M0 0H220V200H0Z"/>
- <path fill="#075985" d="M0 160Q90 148 134 72Q160 28 220 0V200H0Z"/>
+ <path fill="#0c84c6" d="M-460 0H680V200H-460Z"/>
+ <path fill="#075985" d="M-460 174Q-180 174 0 160Q90 148 134 72Q160 28 220 0H680V200H-460Z"/>
  <!-- Database cylinder (left-back) -->
  <g transform="translate(-14 6)">
   <ellipse cx="86" cy="146" rx="44" ry="15" fill="#06314c"/>

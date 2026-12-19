@@ -2,7 +2,6 @@
 {{- $slug := path.Base .RelPermalink -}}
 {{- $demo := .Params.demo | default (printf "/lab/%s/full.html" $slug) -}}
 {{- $full := .Params.full_url | default (printf "/lab/%s/full.html" $slug) -}}
-{{- $art := partial "illustration.html" . -}}
 
 <section class="lab-showcase" aria-label="{{ .Title }} live demonstration">
   <div class="lab-showcase-viewport">
@@ -45,23 +44,21 @@
 
 <main class="page">
   <article class="prose">
-    <header class="page-head{{ if $art }} page-head--art{{ end }}">
+    <header class="page-head">
       <div class="page-head-copy">
         <h1>{{ .Title }}</h1>
-        {{ if not .Date.IsZero }}
+        {{ if or (not .Date.IsZero) .Params.updated }}
         <div class="page-meta">
-          <span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>
+          {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
+          {{ with .Params.updated }}{{- $u := time.AsTime . -}}<span>Updated <time datetime="{{ $u.Format "2006-01-02" }}">{{ $u.Format "January 2, 2006" }}</time></span>{{ end }}
         </div>
         {{ end }}
       </div>
-      {{- with $art }}
-      <figure class="page-art">
-        <img src="/{{ . }}" alt="" width="154" height="140" decoding="async">
-      </figure>
-      {{- end }}
     </header>
 
     {{ partial "prose-content.html" . }}
+
+    {{ partial "page-foot-meta.html" . }}
   </article>
 
   {{ partial "prev-next.html" . }}

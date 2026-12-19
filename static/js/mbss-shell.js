@@ -212,12 +212,31 @@ export function setupConfigurator({ settingsButton, settingsDialog, titlebar, cl
   }
 
   let idleTimer;
+  let buttonHovered = false;
+  function scheduleSleep(delay = 1400) {
+    clearTimeout(idleTimer);
+    if (buttonHovered || settingsDialog.open) return;
+    idleTimer = setTimeout(() => settingsButton.classList.remove('awake'), delay);
+  }
+  function wakeButton(delay = 1400) {
+    if (settingsDialog.open) return;
+    settingsButton.classList.add('awake');
+    scheduleSleep(delay);
+  }
+  settingsButton.addEventListener('pointerenter', () => {
+    buttonHovered = true;
+    clearTimeout(idleTimer);
+    if (!settingsDialog.open) settingsButton.classList.add('awake');
+  });
+  settingsButton.addEventListener('pointerleave', () => {
+    buttonHovered = false;
+    scheduleSleep(1400);
+  });
   window.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || settingsDialog.open) return;
-    settingsButton.classList.add('awake');
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => settingsButton.classList.remove('awake'), 1400);
+    wakeButton(1400);
   }, { passive: true });
+  wakeButton(3200);
 
   let dialogPlaced = false;
   let dragState = null;
@@ -252,6 +271,7 @@ export function setupConfigurator({ settingsButton, settingsDialog, titlebar, cl
       return;
     }
     settingsDialog.show();
+    clearTimeout(idleTimer);
     settingsButton.classList.remove('awake');
     const rect = settingsDialog.getBoundingClientRect();
     if (!dialogPlaced) {

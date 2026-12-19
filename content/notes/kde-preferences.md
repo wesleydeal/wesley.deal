@@ -2,6 +2,7 @@
 title = "KDE Preferences"
 date = 2026-12-04
 draft = false
+tags = ["linux", "desktop", "design"]
 +++
 
 - **Interface font:** [Inter](https://rsms.me/inter/)

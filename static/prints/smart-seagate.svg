@@ -4,7 +4,7 @@
    <stop stop-color="#636ca2"/><stop offset=".36" stop-color="#bac4ea"/><stop offset=".5" stop-color="#fff6d4"/><stop offset=".63" stop-color="#a6aed9"/><stop offset="1" stop-color="#484979"/>
   </linearGradient>
  </defs>
- <path fill="#403398" d="M0 0H220V200H0Z"/>
+ <path fill="#403398" d="M-460 0H680V200H-460Z"/>
  <g transform="rotate(26 110 100)">
   <rect x="24" y="4" width="172" height="266" rx="21" fill="#141d47" stroke="#ada4ee" stroke-width="4"/>
   <circle cx="110" cy="91" r="78" fill="url(#metal)"/>

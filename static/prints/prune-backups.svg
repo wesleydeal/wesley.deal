@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#153c66" d="M0 0H220V200H0Z"/>
- <path fill="#0b2340" d="M0 160Q90 148 136 74Q165 26 220 0V200H0Z"/>
+ <path fill="#153c66" d="M-460 0H680V200H-460Z"/>
+ <path fill="#0b2340" d="M-460 174Q-180 174 0 160Q90 148 136 74Q165 26 220 0H680V200H-460Z"/>
  <!-- Pruned / faded bottom backup slices -->
  <rect x="44" y="144" width="132" height="24" rx="5" fill="#234f7d" stroke="#5383b5" stroke-width="2" stroke-dasharray="6 4"/>
  <rect x="44" y="112" width="132" height="24" rx="5" fill="#2a5b8c" stroke="#6aa0d4" stroke-width="2" stroke-dasharray="6 4"/>

@@ -2,6 +2,7 @@
 title = "Scroll & middle-click with the TrackPoint"
 date = 2025-06-24
 updated = 2026-12-04
+tags = ["windows", "linux", "hardware", "desktop"]
 +++
 
 ![Diagram showing the ThinkPad TrackPoint middle mouse button mapped to a normal mouse scroll wheel](diagram.svg)

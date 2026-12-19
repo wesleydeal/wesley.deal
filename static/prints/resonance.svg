@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#101233" d="M0 0H220V200H0Z"/>
+ <path fill="#101233" d="M-460 0H680V200H-460Z"/>
  <g transform="rotate(-13 110 100)">
   <path fill="none" stroke="#31dcc7" stroke-width="7" d="M-64 100Q-35 196 0 100C38 4 72 4 110 100S182 196 220 100Q255 4 284 100"/>
   <path fill="none" stroke="#40b6cf" stroke-width="4" d="M-64 100Q-35 172 0 100C38 28 72 28 110 100S182 172 220 100Q255 28 284 100"/>

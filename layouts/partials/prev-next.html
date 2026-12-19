@@ -1,13 +1,15 @@
 {{- /*
-  Article Previous / Next resolution:
+  Article adjacent-page resolution:
   Priority: series > section > site-wide chronological
-  - Series: ordered chronologically ascending (Part 1 -> Part 2 -> ...), or by params.series_order if present.
-  - Section: same .Section, ordered newest-first (Previous = newer, Next = older).
-  - Site-wide chronological: posts + notes + tools, ordered newest-first (Previous = newer, Next = older).
+  - Series: ordered chronologically ascending (Previous = earlier part, Next = later part).
+  - Section: same .Section, ordered newest-first (Newer = index - 1, Older = index + 1).
+  - Site-wide fallback: posts + notes + tools, ordered newest-first (Newer = index - 1, Older = index + 1).
 */ -}}
 {{- $cur := . -}}
 {{- $prev := false -}}
 {{- $next := false -}}
+{{- $prevDir := "Newer" -}}
+{{- $nextDir := "Older" -}}
 {{- $prevScope := "" -}}
 {{- $nextScope := "" -}}
 
@@ -21,10 +23,12 @@
       {{- if eq $p.RelPermalink $cur.RelPermalink -}}
         {{- if gt $i 0 -}}
           {{- $prev = index $seriesPages (sub $i 1) -}}
+          {{- $prevDir = "Previous" -}}
           {{- $prevScope = printf "Series: %s" $seriesName -}}
         {{- end -}}
         {{- if lt (add $i 1) (len $seriesPages) -}}
           {{- $next = index $seriesPages (add $i 1) -}}
+          {{- $nextDir = "Next" -}}
           {{- $nextScope = printf "Series: %s" $seriesName -}}
         {{- end -}}
       {{- end -}}
@@ -32,7 +36,7 @@
   {{- end -}}
 {{- end -}}
 
-{{- /* Tier 2: Section (newest-first, so index-1 is newer / Previous, index+1 is older / Next) */ -}}
+{{- /* Tier 2: Section (newest-first, so index-1 is Newer, index+1 is Older) */ -}}
 {{- if or (not $prev) (not $next) -}}
   {{- $secPages := (where site.RegularPages "Section" $cur.Section).ByDate.Reverse -}}
   {{- if gt (len $secPages) 1 -}}
@@ -62,14 +66,14 @@
           {{- $cand := index $allPages (sub $i 1) -}}
           {{- if or (not $next) (ne $cand.RelPermalink $next.RelPermalink) -}}
             {{- $prev = $cand -}}
-            {{- $prevScope = printf "Chronological · %s" (title $cand.Section) -}}
+            {{- $prevScope = title $cand.Section -}}
           {{- end -}}
         {{- end -}}
         {{- if and (not $next) (lt (add $i 1) (len $allPages)) -}}
           {{- $cand := index $allPages (add $i 1) -}}
           {{- if or (not $prev) (ne $cand.RelPermalink $prev.RelPermalink) -}}
             {{- $next = $cand -}}
-            {{- $nextScope = printf "Chronological · %s" (title $cand.Section) -}}
+            {{- $nextScope = title $cand.Section -}}
           {{- end -}}
         {{- end -}}
       {{- end -}}
@@ -83,7 +87,7 @@
   <a class="pager-link pager-prev" href="{{ .RelPermalink }}">
     <span class="pager-meta">
       <svg class="arr-ico" aria-hidden="true"><use href="#ico-arrow-l"/></svg>
-      <span>Previous{{ with $prevScope }} · {{ . }}{{ end }}</span>
+      <span>{{ $prevDir }}{{ with $prevScope }} · {{ . }}{{ end }}</span>
     </span><span class="sr-only">: </span>
     <span class="pager-title">{{ .LinkTitle }}</span>
   </a>
@@ -94,7 +98,7 @@
   {{- with $next }}
   <a class="pager-link pager-next" href="{{ .RelPermalink }}">
     <span class="pager-meta">
-      <span>{{ with $nextScope }}{{ . }} · {{ end }}Next</span>
+      <span>{{ with $nextScope }}{{ . }} · {{ end }}{{ $nextDir }}</span>
       <svg class="arr-ico" aria-hidden="true"><use href="#ico-arrow-r"/></svg>
     </span><span class="sr-only">: </span>
     <span class="pager-title">{{ .LinkTitle }}</span>

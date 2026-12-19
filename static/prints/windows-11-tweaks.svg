@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#1b75d0" d="M0 0H220V200H0Z"/>
- <path fill="#0f4c92" d="M0 155Q90 140 135 65Q160 22 220 0V200H0Z"/>
+ <path fill="#1b75d0" d="M-460 0H680V200H-460Z"/>
+ <path fill="#0f4c92" d="M-460 170Q-180 170 0 155Q90 140 135 65Q160 22 220 0H680V200H-460Z"/>
  <!-- Window 4-pane grid shadow -->
  <g fill="#092952" transform="translate(6 7)">
   <rect x="38" y="34" width="66" height="60" rx="6"/>

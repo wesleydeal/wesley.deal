@@ -2,7 +2,7 @@
 title = "Hosting LibreChat, a FOSS LLM chat tool, with Caddy reverse proxy and Google SSO"
 date = 2024-04-25
 updated = 2024-04-26
-tags = ["software", "IT", "cloud", "AI"]
+tags = ["self-hosting", "linux", "sysadmin", "security", "ai"]
 +++
 
 > **Note:** These instructions are out of date and no longer reflect how I would deploy this. Kept here for reference.

@@ -2,6 +2,7 @@
 title = "Making Windows 11 Usable"
 date = 2025-03-04
 updated = 2025-06-27
+tags = ["windows", "desktop"]
 +++
 
 Inspired by [Nathan Lineback](http://toastytech.com/guis/indexwindows.html).

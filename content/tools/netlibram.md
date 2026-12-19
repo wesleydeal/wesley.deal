@@ -2,6 +2,7 @@
 title = "Dice Roller for Orrex's Net Libram of Random Magical Effects"
 date = 2018-05-29
 updated = 2026-12-19
+tags = ["web", "tabletop"]
 +++
 
 <link rel="stylesheet" href="/css/netlibram.css">

@@ -2,6 +2,7 @@
 title = "PC Setup Resources"
 date = 2025-02-12
 updated = 2025-02-12
+tags = ["windows", "linux", "desktop"]
 +++
 
 ## Install Images
