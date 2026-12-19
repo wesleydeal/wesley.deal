@@ -1,0 +1,16 @@
+{{- $p := .page -}}
+{{- $art := partial "illustration.html" $p -}}
+{{- $sub := .sub | default $p.Params.subtitle -}}
+{{- $dateFmt := .dateFmt | default "Jan 2006" -}}
+<li class="index-row{{ if $art }} has-art{{ end }}">
+  <a href="{{ $p.RelPermalink }}">
+    {{- with $art }}
+    <span class="index-thumb"><img src="/{{ . }}" alt="" width="56" height="48" loading="lazy" decoding="async"></span>
+    {{- end }}
+    <span class="index-text">
+      <span class="index-title">{{ $p.Title }}</span>
+      {{- with $sub }}<span class="{{ if $.isSec }}index-sec{{ else }}index-sub{{ end }}">{{ . }}</span>{{ end }}
+    </span>
+    {{- if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format $dateFmt }}</time>{{ end }}
+  </a>
+</li>

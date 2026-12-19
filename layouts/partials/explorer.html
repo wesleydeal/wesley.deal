@@ -1,10 +1,5 @@
 {{- $cur := . -}}
-{{- $sections := slice
-  (dict "key" "posts" "label" "posts")
-  (dict "key" "notes" "label" "notes")
-  (dict "key" "tools" "label" "tools")
-  (dict "key" "lab"   "label" "lab")
--}}
+{{- $sections := slice "posts" "notes" "tools" "lab" -}}
 {{- $hasToc := and (not .IsHome) (not .IsSection) (ne .Params.toc false) (ge (strings.Count "<li>" .TableOfContents) 2) -}}
 {{- $isBookmarks := eq .RelPermalink "/bookmarks/" -}}
 <aside class="explorer" id="explorer" aria-label="Site explorer">
@@ -14,9 +9,7 @@
       <span class="exp-name">wesley.deal</span>
     </a>
     <button type="button" class="exp-close-btn" id="exp-close-btn" aria-label="Close navigation">
-      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 4l8 8M12 4l-8 8"/>
-      </svg>
+      <svg width="15" height="15" aria-hidden="true"><use href="#ico-close"/></svg>
     </button>
   </div>
 
@@ -24,47 +17,20 @@
     <div class="exp-section-label">Explorer</div>
     <nav class="tree" aria-label="Site tree">
       <a class="tree-file tree-root" href="/" data-tree-url="/" {{ if $cur.IsHome }}aria-current="page"{{ end }}>
-        <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2.5 7.5L8 2.8l5.5 4.7V13.5h-3.8V9.8H6.3v3.7H2.5z" fill="currentColor" fill-opacity="0.14"/>
-        </svg>
+        <svg class="t-ico" aria-hidden="true"><use href="#ico-home"/></svg>
         <span class="tree-title">home</span>
       </a>
 
       {{- range $sec := $sections }}
-        {{- $secPage := site.GetPage $sec.key -}}
-        {{- $pages := where site.RegularPages "Section" $sec.key -}}
-        {{- $isActiveSection := and (not $cur.IsHome) (eq $cur.Section $sec.key) -}}
+        {{- $secPage := site.GetPage $sec -}}
+        {{- $pages := where site.RegularPages "Section" $sec -}}
+        {{- $isActiveSection := and (not $cur.IsHome) (eq $cur.Section $sec) -}}
         {{- if gt (len $pages) 0 }}
-        <details class="tree-folder" data-folder="{{ $sec.key }}" {{ if $isActiveSection }}open{{ end }}>
-          <summary class="tree-folder-row{{ if and $cur.IsSection (eq $cur.Section $sec.key) }} is-active{{ end }}">
-            <span class="tree-chev" aria-hidden="true">
-              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4.2 2.4L7.8 6L4.2 9.6"/>
-              </svg>
-            </span>
-            {{- if eq $sec.key "posts" }}
-            <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
-              <path d="M5 6h6M5 8.5h6M5 11h3.5"/>
-            </svg>
-            {{- else if eq $sec.key "tools" }}
-            <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10.8 2.4a3.2 3.2 0 0 0-3.7 4.4L2.8 11a1.4 1.4 0 1 0 2 2l4.2-4.3a3.2 3.2 0 0 0 4.4-3.7l-1.9 1.9-1.8-.4-.4-1.8 1.5-2.3z" fill="currentColor" fill-opacity="0.14"/>
-            </svg>
-            {{- else if eq $sec.key "lab" }}
-            <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 2.5h4M6.8 2.5v3.6L3.4 12a1.2 1.2 0 0 0 1 1.8h7.2a1.2 1.2 0 0 0 1-1.8L9.2 6.1V2.5" fill="currentColor" fill-opacity="0.14"/>
-              <path d="M5.2 9.8h5.6"/>
-            </svg>
-            {{- else }}
-            <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="4.2" cy="4.5" r="1.8" fill="currentColor" fill-opacity="0.18"/>
-              <circle cx="11.8" cy="4.5" r="1.8" fill="currentColor" fill-opacity="0.18"/>
-              <circle cx="8" cy="11.8" r="1.8" fill="currentColor" fill-opacity="0.18"/>
-              <path d="M6 4.5h4M5.1 6.1L7.1 10.2M10.9 6.1L8.9 10.2"/>
-            </svg>
-            {{- end }}
-            <a class="tree-folder-link" href="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec.key }}/{{ end }}" data-tree-url="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec.key }}/{{ end }}" {{ if and $cur.IsSection (eq $cur.Section $sec.key) }}aria-current="page"{{ end }}>{{ $sec.label }}</a>
+        <details class="tree-folder" data-folder="{{ $sec }}" {{ if $isActiveSection }}open{{ end }}>
+          <summary class="tree-folder-row{{ if and $cur.IsSection (eq $cur.Section $sec) }} is-active{{ end }}">
+            <span class="tree-chev" aria-hidden="true"><svg width="10" height="10"><use href="#ico-chev"/></svg></span>
+            <svg class="t-ico" aria-hidden="true"><use href="#ico-{{ $sec }}"/></svg>
+            <a class="tree-folder-link" href="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" data-tree-url="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" {{ if and $cur.IsSection (eq $cur.Section $sec) }}aria-current="page"{{ end }}>{{ $sec }}</a>
             <span class="tree-count">{{ len $pages }}</span>
           </summary>
           <ul class="tree-children">
@@ -83,25 +49,16 @@
 
       <div class="tree-divider" aria-hidden="true"></div>
 
-      <a class="tree-file" href="/bookmarks/" data-tree-url="/bookmarks/" {{ if eq $cur.RelPermalink "/bookmarks/" }}aria-current="page"{{ end }}>
-        <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 2.5h8v11l-4-2.6-4 2.6v-11z" fill="currentColor" fill-opacity="0.14"/>
-        </svg>
+      <a class="tree-file" href="/bookmarks/" data-tree-url="/bookmarks/" {{ if $isBookmarks }}aria-current="page"{{ end }}>
+        <svg class="t-ico" aria-hidden="true"><use href="#ico-bookmarks"/></svg>
         <span class="tree-title">bookmarks</span>
       </a>
       <a class="tree-file" href="/archive/" data-tree-url="/archive/" {{ if eq $cur.RelPermalink "/archive/" }}aria-current="page"{{ end }}>
-        <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2.2" y="2.8" width="11.6" height="3" rx="0.8" fill="currentColor" fill-opacity="0.18"/>
-          <path d="M3.2 5.8v7a1 1 0 0 0 1 1h7.6a1 1 0 0 0 1-1v-7" fill="currentColor" fill-opacity="0.1"/>
-          <path d="M6.5 8.8h3"/>
-        </svg>
+        <svg class="t-ico" aria-hidden="true"><use href="#ico-archive"/></svg>
         <span class="tree-title">archive</span>
       </a>
       <a class="tree-file" href="/index.xml" data-no-pjax>
-        <svg class="t-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/>
-          <path d="M3 8.2A4.8 4.8 0 0 1 7.8 13M3 4.2A8.8 8.8 0 0 1 11.8 13"/>
-        </svg>
+        <svg class="t-ico" aria-hidden="true"><use href="#ico-rss"/></svg>
         <span class="tree-title">rss</span>
       </a>
     </nav>

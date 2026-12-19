@@ -8,7 +8,7 @@
     </div>
     {{- with $art }}
     <figure class="page-art">
-      <img src="/{{ . }}" alt="" width="154" height="140">
+      <img src="/{{ . }}" alt="" width="154" height="140" decoding="async">
     </figure>
     {{- end }}
   </header>
@@ -16,19 +16,7 @@
   {{ if .Pages }}
   <ul class="index-list">
     {{- range .Pages.ByDate.Reverse }}
-    {{- $itemArt := partial "illustration.html" . -}}
-    <li class="index-row{{ if $itemArt }} has-art{{ end }}">
-      <a href="{{ .RelPermalink }}">
-        {{- with $itemArt }}
-        <span class="index-thumb"><img src="/{{ . }}" alt="" width="66" height="60" loading="lazy" decoding="async"></span>
-        {{- end }}
-        <span class="index-text">
-          <span class="index-title">{{ .Title }}</span>
-          {{ with .Params.subtitle }}<span class="index-sub">{{ . }}</span>{{ end }}
-        </span>
-        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>{{ end }}
-      </a>
-    </li>
+      {{- partial "index-row.html" (dict "page" .) -}}
     {{- end }}
   </ul>
   {{ end }}
