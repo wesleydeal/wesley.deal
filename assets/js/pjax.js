@@ -1,0 +1,274 @@
+(() => {
+  "use strict";
+
+  const explorer = document.getElementById("explorer");
+  const stage = document.getElementById("stage");
+  const backdrop = document.getElementById("exp-backdrop");
+  const closeBtn = document.getElementById("exp-close-btn");
+  const tocWrap = document.getElementById("explorer-toc");
+  const tocNav = document.getElementById("explorer-toc-nav");
+  const bar = document.getElementById("pjax-bar");
+  if (!explorer || !stage) return;
+
+  const MAX_CACHE = 24;
+  const pageCache = new Map();
+  const inflightPrefetch = new Set();
+  let activeController = null;
+  let barTimer = null;
+
+  function isSlowOrSaveData() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    return Boolean(conn.saveData) || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g";
+  }
+
+  function cacheSet(key, html) {
+    if (pageCache.has(key)) pageCache.delete(key);
+    pageCache.set(key, html);
+    if (pageCache.size > MAX_CACHE) {
+      const oldest = pageCache.keys().next().value;
+      pageCache.delete(oldest);
+    }
+  }
+
+  function startBar() {
+    if (!bar) return;
+    clearTimeout(barTimer);
+    barTimer = setTimeout(() => {
+      bar.classList.add("is-active");
+    }, 120);
+  }
+
+  function stopBar() {
+    if (!bar) return;
+    clearTimeout(barTimer);
+    bar.classList.remove("is-active");
+  }
+
+  function setDrawerOpen(open) {
+    explorer.classList.toggle("is-open", open);
+    if (backdrop) backdrop.hidden = !open;
+    document.querySelectorAll("[data-menu-toggle]").forEach(btn => {
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  function closeMobileDrawer() {
+    if (explorer.classList.contains("is-open")) {
+      setDrawerOpen(false);
+    }
+  }
+
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-menu-toggle]")) {
+      setDrawerOpen(!explorer.classList.contains("is-open"));
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeMobileDrawer);
+  if (backdrop) backdrop.addEventListener("click", closeMobileDrawer);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeMobileDrawer();
+  });
+
+  // Explorer section rows: chevron toggles only; anywhere else navigates AND expands
+  explorer.addEventListener("click", e => {
+    const row = e.target.closest(".tree-folder-row");
+    if (!row) return;
+    if (e.target.closest(".tree-chev")) return;
+    const link = row.querySelector(".tree-folder-link");
+    if (!link || !shouldIntercept(link, e)) return;
+    e.preventDefault();
+    const folder = row.closest("details.tree-folder");
+    if (folder) folder.open = true;
+    navigate(link.href, { push: true });
+  });
+
+  function normalizeTarget(urlStr) {
+    const u = new URL(urlStr, location.href);
+    return u.pathname + u.search;
+  }
+
+  function syncTree(urlStr) {
+    const target = normalizeTarget(urlStr);
+    const links = explorer.querySelectorAll("[data-tree-url]");
+    let matched = null;
+
+    explorer.querySelectorAll(".tree-folder-row.is-active").forEach(r => r.classList.remove("is-active"));
+
+    for (const el of links) {
+      const linkTarget = el.getAttribute("data-tree-url");
+      if (linkTarget === target) {
+        el.setAttribute("aria-current", "page");
+        matched = el;
+        const folderRow = el.closest(".tree-folder-row");
+        if (folderRow) folderRow.classList.add("is-active");
+      } else {
+        el.removeAttribute("aria-current");
+      }
+    }
+
+    if (matched) {
+      const folder = matched.closest("details.tree-folder");
+      if (folder && !matched.classList.contains("tree-folder-link") && !folder.open) {
+        folder.open = true;
+      }
+    }
+  }
+
+  function syncToc(doc) {
+    if (!tocWrap || !tocNav) return;
+    const nextToc = doc.getElementById("explorer-toc");
+    const nextNav = doc.getElementById("explorer-toc-nav");
+    if (nextToc && nextNav && !nextToc.hidden) {
+      tocNav.innerHTML = nextNav.innerHTML;
+      tocWrap.hidden = false;
+    } else {
+      tocNav.innerHTML = "";
+      tocWrap.hidden = true;
+    }
+  }
+
+  function runScripts(container) {
+    const scripts = container.querySelectorAll("script");
+    for (const old of scripts) {
+      if (old.type && old.type !== "text/javascript" && old.type !== "module") continue;
+      const fresh = document.createElement("script");
+      for (const attr of old.attributes) {
+        fresh.setAttribute(attr.name, attr.value);
+      }
+      fresh.textContent = old.textContent;
+      old.replaceWith(fresh);
+    }
+  }
+
+  function applyHtml(html, targetUrl, push) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const nextStage = doc.getElementById("stage");
+    if (!nextStage) {
+      location.assign(targetUrl.href);
+      return;
+    }
+
+    stage.className = nextStage.className;
+    stage.dataset.url = nextStage.dataset.url || targetUrl.pathname;
+    stage.innerHTML = nextStage.innerHTML;
+    document.title = doc.title || document.title;
+
+    if (push) {
+      history.pushState({ pjax: true, url: targetUrl.href }, "", targetUrl.href);
+    }
+
+    syncToc(doc);
+    runScripts(stage);
+    syncTree(targetUrl.href);
+    closeMobileDrawer();
+
+    if (targetUrl.hash) {
+      const anchor = document.getElementById(targetUrl.hash.slice(1));
+      if (anchor) anchor.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  async function navigate(urlStr, { push = true } = {}) {
+    const targetUrl = new URL(urlStr, location.href);
+    const cacheKey = targetUrl.pathname + targetUrl.search;
+
+    if (pageCache.has(cacheKey)) {
+      applyHtml(pageCache.get(cacheKey), targetUrl, push);
+      return;
+    }
+
+    if (activeController) activeController.abort();
+    activeController = new AbortController();
+    stage.classList.add("is-loading");
+    startBar();
+
+    try {
+      const res = await fetch(targetUrl.href, {
+        signal: activeController.signal,
+        headers: { "X-Requested-With": "WD-PJAX" }
+      });
+      if (!res.ok) {
+        location.assign(targetUrl.href);
+        return;
+      }
+
+      const html = await res.text();
+      cacheSet(cacheKey, html);
+      applyHtml(html, targetUrl, push);
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      location.assign(targetUrl.href);
+    } finally {
+      stage.classList.remove("is-loading");
+      stopBar();
+    }
+  }
+
+  function isPjaxEligible(link) {
+    if (!link) return false;
+    if (link.hasAttribute("data-no-pjax") || link.hasAttribute("download")) return false;
+    const target = link.getAttribute("target");
+    if (target && target !== "_self") return false;
+
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return false;
+
+    const url = new URL(href, location.href);
+    if (url.origin !== location.origin) return false;
+    if (url.pathname.startsWith("/resume")) return false;
+    if (url.pathname.endsWith(".xml") || url.pathname.endsWith(".pdf") || url.pathname.endsWith(".html")) return false;
+    return true;
+  }
+
+  function shouldIntercept(link, event) {
+    if (!isPjaxEligible(link)) return false;
+    if (event.defaultPrevented || event.button !== 0) return false;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
+
+    const url = new URL(link.getAttribute("href"), location.href);
+    if (url.pathname === location.pathname && url.search === location.search && url.hash) {
+      return false;
+    }
+    return true;
+  }
+
+  function prefetch(link) {
+    if (isSlowOrSaveData() || !isPjaxEligible(link)) return;
+    const url = new URL(link.getAttribute("href"), location.href);
+    const key = url.pathname + url.search;
+    if (key === location.pathname + location.search || pageCache.has(key) || inflightPrefetch.has(key)) return;
+    inflightPrefetch.add(key);
+    fetch(url.href, { priority: "low", headers: { "X-Requested-With": "WD-PJAX" } })
+      .then(res => (res.ok ? res.text() : null))
+      .then(html => { if (html) cacheSet(key, html); })
+      .catch(() => {})
+      .finally(() => inflightPrefetch.delete(key));
+  }
+
+  document.addEventListener("pointerenter", e => {
+    const link = e.target.closest && e.target.closest("a[href]");
+    if (link) prefetch(link);
+  }, true);
+
+  document.addEventListener("click", e => {
+    const link = e.target.closest("a[href]");
+    if (!shouldIntercept(link, e)) return;
+    e.preventDefault();
+    navigate(link.href, { push: true });
+  });
+
+  window.addEventListener("popstate", () => {
+    navigate(location.href, { push: false });
+  });
+
+  // Seed cache with initial page so Back/Return is instant
+  cacheSet(location.pathname + location.search, document.documentElement.outerHTML);
+  history.replaceState({ pjax: true, url: location.href }, "", location.href);
+  syncTree(location.href);
+
+  window.WD_PJAX = { navigate, syncTree };
+})();

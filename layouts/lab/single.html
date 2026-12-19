@@ -1,0 +1,94 @@
+{{ define "main" }}
+{{- $slug := path.Base .RelPermalink -}}
+{{- $demo := .Params.demo | default (printf "/lab/%s/full.html" $slug) -}}
+{{- $full := .Params.full_url | default (printf "/lab/%s/full.html" $slug) -}}
+{{- $art := partial "illustration.html" . -}}
+
+<section class="lab-showcase" aria-label="{{ .Title }} live demonstration">
+  <div class="lab-showcase-viewport" id="lab-viewport">
+    <iframe id="lab-single-frame" data-src="{{ $demo }}" title="{{ .Title }}" loading="lazy"></iframe>
+    <div class="lab-placeholder" id="lab-placeholder">
+      <button type="button" class="lab-full-cta" id="lab-load-btn">Load live demo</button>
+      <span class="lab-placeholder-note">Deferred on slow / Save-Data connections</span>
+    </div>
+  </div>
+  <div class="lab-showcase-bar">
+    <span class="lab-showcase-hint">{{ .Params.hint | default "Interactive canvas experiment." }}</span>
+    <div class="lab-showcase-actions">
+      {{- if .Params.pausable }}
+      <button type="button" class="lab-btn" id="lab-single-pause">Pause</button>
+      {{- end }}
+      <a class="lab-full-cta" href="{{ $full }}" data-no-pjax>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9 7M2.5 13.5L7 9"/>
+        </svg>
+        <span>Open full screen</span>
+      </a>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const frame = document.getElementById("lab-single-frame");
+    const placeholder = document.getElementById("lab-placeholder");
+    const loadBtn = document.getElementById("lab-load-btn");
+    if (!frame) return;
+
+    function mountDemo() {
+      if (!frame.getAttribute("src")) {
+        frame.src = frame.dataset.src;
+      }
+      if (placeholder) placeholder.hidden = true;
+    }
+
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const constrained = conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g");
+
+    if (constrained) {
+      if (loadBtn) loadBtn.addEventListener("click", mountDemo);
+    } else {
+      if (placeholder) placeholder.hidden = true;
+      requestAnimationFrame(mountDemo);
+    }
+
+    const pauseBtn = document.getElementById("lab-single-pause");
+    if (pauseBtn) {
+      let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      pauseBtn.textContent = paused ? "Resume" : "Pause";
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+        try {
+          if (frame.contentWindow && typeof frame.contentWindow.setPondPaused === "function") {
+            frame.contentWindow.setPondPaused(paused);
+          }
+        } catch (_) {}
+      });
+    }
+  })();
+  </script>
+</section>
+
+<main class="page">
+  <article class="prose">
+    <header class="page-head{{ if $art }} page-head--art{{ end }}">
+      <div class="page-head-copy">
+        <h1>{{ .Title }}</h1>
+        {{ if not .Date.IsZero }}
+        <div class="page-meta">
+          <span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>
+        </div>
+        {{ end }}
+      </div>
+      {{- with $art }}
+      <figure class="page-art">
+        <img src="/{{ . }}" alt="" width="154" height="140" decoding="async">
+      </figure>
+      {{- end }}
+    </header>
+
+    {{ .Content }}
+  </article>
+
+  {{ partial "prev-next.html" . }}
+</main>
+{{ end }}

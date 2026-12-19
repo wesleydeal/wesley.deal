@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <path fill="#f36646" d="M0 0H220V200H0Z"/>
+ <g transform="rotate(-22 110 100)">
+  <rect x="31" y="28" width="120" height="120" rx="21" fill="#792544"/>
+  <rect x="26" y="19" width="120" height="120" rx="21" fill="#fff1cf"/>
+  <circle cx="53" cy="46" r="11" fill="#792544"/>
+  <circle cx="119" cy="46" r="11" fill="#792544"/>
+  <circle cx="86" cy="79" r="11" fill="#792544"/>
+  <circle cx="53" cy="112" r="11" fill="#792544"/>
+  <circle cx="119" cy="112" r="11" fill="#792544"/>
+  <circle cx="146" cy="140" r="50" fill="#131822"/>
+  <circle cx="146" cy="140" r="39" fill="#ffcc4b"/>
+  <circle cx="146" cy="131" r="13" fill="#131822"/>
+  <path fill="#131822" d="M140 136H152L159 163H133Z"/>
+ </g>
+</svg>

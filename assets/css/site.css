@@ -15,6 +15,8 @@
   --back-bg: #7a1c24;
   --back-ink: #f7f3ec;
   --back-accent: #e6b89c;
+  --btn-top: var(--paper);
+  --btn-bot: color-mix(in srgb, var(--surface) 58%, var(--paper));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +37,8 @@
     --back-bg: #1c1c1e;
     --back-ink: #f0ede8;
     --back-accent: #ffd0b0;
+    --btn-top: var(--surface);
+    --btn-bot: var(--paper);
   }
 }
 
@@ -215,7 +219,7 @@ body {
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
-  background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--surface) 55%, var(--paper)) 100%);
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%);
   border: 1px solid var(--rule);
   box-shadow: inset 0 1px 0 var(--highlight), 0 1px 2px rgba(0, 0, 0, 0.06);
   transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
@@ -362,7 +366,7 @@ body {
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
-  background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--surface) 55%, var(--paper)) 100%);
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%);
   border: 1px solid var(--rule);
   box-shadow: inset 0 1px 0 var(--highlight), 0 1px 2px rgba(0, 0, 0, 0.06);
   transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
@@ -573,7 +577,7 @@ body {
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
-  background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--surface) 55%, var(--paper)) 100%);
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%);
   border: 1px solid var(--rule);
   box-shadow: inset 0 1px 0 var(--highlight);
 }
@@ -967,7 +971,7 @@ a.bm-title:focus-visible {
     font-size: 12px;
     font-weight: 600;
     color: var(--ink);
-    background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--surface) 55%, var(--paper)) 100%);
+    background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%);
     border: 1px solid var(--rule);
     box-shadow: inset 0 1px 0 var(--highlight);
   }

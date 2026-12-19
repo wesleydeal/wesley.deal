@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{- $hasToc := and (ne .Params.toc false) (ge (strings.Count "<li>" .TableOfContents) 2) -}}
 {{- $tags := .GetTerms "tags" -}}
 {{- $target := .RelPermalink -}}
 {{- $slug := path.Base $target -}}
@@ -9,61 +8,56 @@
     {{- $backlinks = $backlinks | append . -}}
   {{- end -}}
 {{- end -}}
-{{- $hasRail := or $hasToc (gt (len $tags) 0) (gt (len $backlinks) 0) -}}
-{{- if $hasRail }}
-<div class="page-panes">
-{{- end }}
-  <main class="page">
-    <article class="prose">
-      <header class="page-head">
+{{- $art := partial "illustration.html" . -}}
+<main class="page">
+  <article class="prose">
+    <header class="page-head{{ if $art }} page-head--art{{ end }}">
+      <div class="page-head-copy">
         <h1>{{ .Title }}</h1>
         {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
-        {{ if or (not .Date.IsZero) .Params.updated }}
+        {{ if or (not .Date.IsZero) .Params.updated .Params.series }}
         <div class="page-meta">
+          {{ with .Params.series }}<span class="meta-series">Series: {{ . }}</span>{{ end }}
           {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
           {{ with .Params.updated }}<span>Updated <time datetime="{{ . }}">{{ . }}</time></span>{{ end }}
         </div>
         {{ end }}
-      </header>
-      {{ .Content }}
-    </article>
-  </main>
-{{- if $hasRail }}
-  <aside class="rail" aria-label="Page details">
-    <div class="rail-inner">
-      {{- if $hasToc }}
-      <section class="rail-group">
-        <div class="group-head">On this page</div>
-        <nav class="rail-toc" aria-label="Table of contents">
-          {{ .TableOfContents }}
-        </nav>
-      </section>
+      </div>
+      {{- with $art }}
+      <figure class="page-art">
+        <img src="/{{ . }}" alt="" width="154" height="140" decoding="async" fetchpriority="high">
+      </figure>
       {{- end }}
+    </header>
+
+    {{ .Content }}
+
+    {{- if or (gt (len $tags) 0) (gt (len $backlinks) 0) }}
+    <aside class="page-foot-meta" aria-label="Page metadata">
       {{- with $tags }}
-      <section class="rail-group">
-        <div class="group-head">Tags</div>
-        <ul class="rail-tags">
+      <div class="meta-block">
+        <span class="meta-label">Tags</span>
+        <ul class="meta-tags">
           {{- range . }}
           <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
           {{- end }}
         </ul>
-      </section>
+      </div>
       {{- end }}
       {{- with $backlinks }}
-      <section class="rail-group">
-        <div class="group-head">Linked from</div>
-        <ul class="rail-links">
+      <div class="meta-block">
+        <span class="meta-label">Linked from</span>
+        <ul class="meta-links">
           {{- range . }}
           <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
           {{- end }}
         </ul>
-      </section>
+      </div>
       {{- end }}
-    </div>
-    <div class="rail-colophon" aria-hidden="true">
-      {{ partial "monogram.html" "rail-mark" }}
-    </div>
-  </aside>
-</div>
-{{- end }}
+    </aside>
+    {{- end }}
+  </article>
+
+  {{ partial "prev-next.html" . }}
+</main>
 {{ end }}

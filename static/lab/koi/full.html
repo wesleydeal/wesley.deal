@@ -1,16 +1,14 @@
-+++
-title = "Koi Pond Screensaver"
-date = 2026-05-29
-layout = "raw"
-+++
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title></title>
+<title>Koi Pond — Wesley Deal</title>
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+  @font-face {
+    font-family: "STIX Two Text";
+    src: url("/fonts/stix-two-text/stix-two-text-latin-400-normal.woff2");
+  }
 
   html, body {
     margin: 0;
@@ -27,6 +25,8 @@ layout = "raw"
     image-rendering: pixelated;
     image-rendering: crisp-edges;
   }
+
+  canvas:focus-visible { outline: 2px solid white; outline-offset: -5px; }
 
   .controls {
     position: fixed;
@@ -105,6 +105,9 @@ layout = "raw"
 (() => {
   "use strict";
 
+  const cover = window !== parent && new URLSearchParams(location.search).has("cover");
+  let frameId;
+  let paused = cover && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.getElementById("pond");
   const controls = document.getElementById("controls");
   const autoFeedInput = document.getElementById("autoFeed");
@@ -788,6 +791,9 @@ layout = "raw"
   }
 
   function resize() {
+    if (cover) {
+      settings.scaleOverride = Math.max(1, Math.round(Math.min(innerWidth, innerHeight) / 270));
+    }
     scale = settings.scaleOverride > 0 ? settings.scaleOverride : Math.max(3, Math.floor(Math.min(innerWidth / BASE_W, innerHeight / BASE_H)));
     W = Math.ceil(innerWidth / scale);
     H = Math.ceil(innerHeight / scale);
@@ -1572,7 +1578,7 @@ layout = "raw"
       const size = Math.round(20 * settings.clockScale);
       const dateSize = Math.max(9, Math.round(size * 0.52));
       const gap = Math.max(11, Math.round(size * 0.68));
-      cctx.font = `${size}px "Instrument Serif", Georgia, serif`;
+      cctx.font = `${size}px "STIX Two Text", Georgia, serif`;
       const timeWidth = cctx.measureText(time).width;
       let dateText = "";
       let maxW = timeWidth;
@@ -1581,7 +1587,7 @@ layout = "raw"
         const mm = String(date.getMonth() + 1).padStart(2, "0");
         const dd = String(date.getDate()).padStart(2, "0");
         dateText = `${yyyy}-${mm}-${dd}`;
-        cctx.font = `${dateSize}px "Instrument Serif", Georgia, serif`;
+        cctx.font = `${dateSize}px "STIX Two Text", Georgia, serif`;
         const dw = cctx.measureText(dateText).width;
         if (dw > maxW) maxW = dw;
       }
@@ -1599,13 +1605,13 @@ layout = "raw"
       cctx.lineWidth = 2;
       cctx.strokeStyle = PAL.water[0];
       cctx.fillStyle = "rgba(173, 218, 209, .84)";
-      cctx.font = `${size}px "Instrument Serif", Georgia, serif`;
+      cctx.font = `${size}px "STIX Two Text", Georgia, serif`;
       cctx.strokeText(time, cx, cy);
       cctx.fillText(time, cx, cy);
       if (settings.clockDate) {
         const dateX = Math.round(cx - timeWidth * 0.5);
         cctx.textAlign = "left";
-        cctx.font = `${dateSize}px "Instrument Serif", Georgia, serif`;
+        cctx.font = `${dateSize}px "STIX Two Text", Georgia, serif`;
         cctx.strokeText(dateText, dateX, cy + gap);
         cctx.fillText(dateText, dateX, cy + gap);
       }
@@ -1785,14 +1791,37 @@ layout = "raw"
   }
 
   function frame(now) {
+    if (paused) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     update(dt, now);
     draw();
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
   }
 
   loadSettingsFromUrl();
+  if (cover) {
+    controls.remove();
+    settings.fishCap = innerWidth < 500 ? 4 : 7;
+    settings.padScale = 0.72;
+    canvas.tabIndex = 0;
+    canvas.setAttribute("aria-label", "Feed the fish with Enter or Space");
+    canvas.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!paused && !event.repeat) {
+        const now = performance.now();
+        dropFeedAt(W / 2, H / 2, now);
+        scheduleFeed(now);
+      }
+    });
+    window.setPondPaused = value => {
+      if (value === paused) return;
+      paused = value;
+      if (paused) cancelAnimationFrame(frameId);
+      else frameId = requestAnimationFrame(frame);
+    };
+  }
   if (gl) {
     const palData = new Uint8Array(8 * 4);
     for (let i = 0; i < 8; i++) {
@@ -1821,6 +1850,7 @@ layout = "raw"
   addEventListener("resize", () => {
     resize();
     buildPads();
+    if (paused) draw();
   });
 
   function showControls() {
@@ -1829,7 +1859,7 @@ layout = "raw"
     controlsTimer = setTimeout(() => controls.classList.remove("visible"), 1000);
   }
 
-  addEventListener("mousemove", showControls);
+  if (!cover) addEventListener("mousemove", showControls);
   addEventListener("mouseleave", () => {
     clearTimeout(controlsTimer);
     controls.classList.remove("visible");
@@ -1896,6 +1926,7 @@ layout = "raw"
 
   canvas.addEventListener("pointerdown", (event) => {
     const pos = pointerToPond(event);
+    if (paused) return;
     if (isClockHit(pos.x, pos.y)) {
       clockDragging = true;
       clockSpot.vx = 0;
@@ -1946,7 +1977,8 @@ layout = "raw"
   canvas.addEventListener("pointerup", stopClockDrag);
   canvas.addEventListener("pointercancel", stopClockDrag);
 
-  requestAnimationFrame(frame);
+  if (paused) draw();
+  else frameId = requestAnimationFrame(frame);
 })();
 </script>
 </body>

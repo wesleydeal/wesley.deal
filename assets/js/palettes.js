@@ -2,7 +2,8 @@
   const PALETTES = [
     {
       id: "royal-blue",
-      name: "Royal / Porcelain",
+      name: "Royal",
+      group: "light",
       paper: "#faf9f6",
       surface: "#eeece6",
       ink: "#222324",
@@ -22,7 +23,8 @@
     },
     {
       id: "gmk-jamon",
-      name: "GMK Jamon",
+      name: "Jamón",
+      group: "light",
       paper: "#f7f3ec",
       surface: "#ede6da",
       ink: "#1d1514",
@@ -42,7 +44,8 @@
     },
     {
       id: "infrared",
-      name: "Infrared",
+      name: "Rose",
+      group: "light",
       paper: "#f8f0ee",
       surface: "#efe3e0",
       ink: "#352129",
@@ -61,48 +64,30 @@
       backAccent: "#e9a1a1"
     },
     {
-      id: "infrared-dark",
-      name: "Infrared / Dark",
-      paper: "#291822",
-      surface: "#36232e",
-      ink: "#f8f0ee",
-      muted: "#cdb4bf",
-      rule: "#55404d",
-      accent: "#e9a1a1",
-      accent2: "#f3bdb9",
-      barTop: "#a6526d",
-      barMid: "#783148",
-      barBot: "#512536",
-      barInk: "#f8f0ee",
-      hoverInk: "#291822",
-      highlight: "rgba(255,255,255,0.08)",
-      backBg: "#20121b",
-      backInk: "#f8f0ee",
-      backAccent: "#e9a1a1"
-    },
-    {
       id: "forest-monograph",
-      name: "Forest Monograph",
-      paper: "#f6f4ee",
-      surface: "#ece8df",
-      ink: "#161a17",
-      muted: "#465249",
-      rule: "#cfc9bc",
-      accent: "#1d4f38",
-      accent2: "#337556",
-      barTop: "#367859",
-      barMid: "#1f543b",
-      barBot: "#143827",
-      barInk: "#f6f4ee",
-      hoverInk: "#f6f4ee",
-      highlight: "rgba(255,255,255,0.74)",
-      backBg: "#163828",
-      backInk: "#f6f4ee",
-      backAccent: "#8bc9a8"
+      name: "Forest",
+      group: "light",
+      paper: "#f7f5ef",
+      surface: "#ede9df",
+      ink: "#181e1a",
+      muted: "#4f5951",
+      rule: "#d3ccc0",
+      accent: "#1e5940",
+      accent2: "#b56b2d",
+      barTop: "#2f6e50",
+      barMid: "#1e523a",
+      barBot: "#133626",
+      barInk: "#f7f5ef",
+      hoverInk: "#f7f5ef",
+      highlight: "rgba(255,255,255,0.75)",
+      backBg: "#143526",
+      backInk: "#f7f5ef",
+      backAccent: "#e2b86b"
     },
     {
       id: "carbon-press",
-      name: "Carbon Press",
+      name: "Carbon",
+      group: "light",
       paper: "#f4f2ec",
       surface: "#e8e5dc",
       ink: "#121210",
@@ -121,8 +106,30 @@
       backAccent: "#c9c5ba"
     },
     {
+      id: "infrared-dark",
+      name: "Infrared",
+      group: "dark",
+      paper: "#291822",
+      surface: "#36232e",
+      ink: "#f8f0ee",
+      muted: "#cdb4bf",
+      rule: "#55404d",
+      accent: "#e9a1a1",
+      accent2: "#f3bdb9",
+      barTop: "#a6526d",
+      barMid: "#783148",
+      barBot: "#512536",
+      barInk: "#f8f0ee",
+      hoverInk: "#291822",
+      highlight: "rgba(255,255,255,0.08)",
+      backBg: "#20121b",
+      backInk: "#f8f0ee",
+      backAccent: "#e9a1a1"
+    },
+    {
       id: "phosphor-amber",
-      name: "Phosphor Amber",
+      name: "Phosphor",
+      group: "dark",
       paper: "#191715",
       surface: "#26221f",
       ink: "#efe8d8",
@@ -142,7 +149,8 @@
     },
     {
       id: "signal-obsidian",
-      name: "Signal Obsidian",
+      name: "Signal",
+      group: "dark",
       paper: "#16171a",
       surface: "#202227",
       ink: "#f2f0eb",
@@ -162,7 +170,8 @@
     },
     {
       id: "slate-tangerine",
-      name: "Slate / Tangerine",
+      name: "Industrial",
+      group: "dark",
       paper: "#232325",
       surface: "#2c2c2f",
       ink: "#f0ede8",
@@ -179,6 +188,27 @@
       backBg: "#1c1c1e",
       backInk: "#f0ede8",
       backAccent: "#ffd0b0"
+    },
+    {
+      id: "glacier",
+      name: "Glacier",
+      group: "dark",
+      paper: "#141b24",
+      surface: "#1d2735",
+      ink: "#e6eef8",
+      muted: "#95aec8",
+      rule: "#2e3f54",
+      accent: "#63b3ed",
+      accent2: "#90cdf4",
+      barTop: "#27669f",
+      barMid: "#1b4c7a",
+      barBot: "#123456",
+      barInk: "#eef6ff",
+      hoverInk: "#0e151e",
+      highlight: "rgba(255,255,255,0.09)",
+      backBg: "#0f151d",
+      backInk: "#e6eef8",
+      backAccent: "#bae6fd"
     }
   ];
 
@@ -203,13 +233,17 @@
     r.setProperty("--back-bg", p.backBg);
     r.setProperty("--back-ink", p.backInk);
     r.setProperty("--back-accent", p.backAccent);
+    const isDark = parseInt(p.paper.slice(1, 3), 16) < 128;
+    r.setProperty("--btn-top", isDark ? p.surface : p.paper);
+    r.setProperty("--btn-bot", isDark ? p.paper : `color-mix(in srgb, ${p.surface} 62%, ${p.paper})`);
     document.documentElement.dataset.palette = p.id;
     document.querySelectorAll(".wd-pal-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.id === p.id);
     });
     const activeSw = document.querySelector(".wd-pal-active-sw");
     if (activeSw) {
-      activeSw.innerHTML = `<i style="background:${p.paper}"></i><i style="background:${p.ink}"></i><i style="background:${p.accent}"></i>`;
+      activeSw.style.background = `linear-gradient(135deg, ${p.paper} 49%, ${p.accent} 51%)`;
+      activeSw.style.borderColor = p.rule;
     }
     const toggleBtn = document.querySelector(".wd-pal-toggle");
     if (toggleBtn) {
@@ -218,10 +252,14 @@
     }
   }
 
+  const STORAGE_KEY = "wd-palette";
+
   function mountSwitcher(defaultId, darkDefaultId = "slate-tangerine") {
     const params = new URLSearchParams(window.location.search);
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = params.get("palette") || (prefersDark ? darkDefaultId : (defaultId || "royal-blue"));
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+    const initial = params.get("palette") || saved || (prefersDark ? darkDefaultId : (defaultId || "royal-blue"));
     applyPalette(initial);
 
     const style = document.createElement("style");
@@ -239,10 +277,11 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(180deg, var(--paper) 0%, var(--surface) 100%);
+        gap: 6px;
+        background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%);
         border: 1px solid var(--rule);
         padding: 7px;
-        border-radius: 5px;
+        border-radius: 999px;
         cursor: pointer;
         box-shadow:
           inset 0 1px 0 var(--highlight),
@@ -250,10 +289,6 @@
           0 1px 3px rgba(0,0,0,0.12);
         touch-action: manipulation;
         transition: border-color 0.14s ease, box-shadow 0.14s ease;
-      }
-      .wd-pal-toggle .wd-sw i {
-        width: 7px;
-        height: 16px;
       }
       .wd-pal-toggle:hover,
       .wd-pal-wrap.open .wd-pal-toggle {
@@ -267,8 +302,8 @@
         display: none;
         position: absolute;
         left: 0;
-        bottom: 44px;
-        width: min(238px, calc(100vw - 28px));
+        bottom: 42px;
+        width: min(252px, calc(100vw - 24px));
         background: var(--paper);
         color: var(--ink);
         border: 1px solid var(--rule);
@@ -291,8 +326,8 @@
           var(--bar-mid) 100%
         );
         color: var(--bar-ink);
-        padding: 6px 10px;
-        font-size: 11.5px;
+        padding: 5px 10px;
+        font-size: 11px;
         font-weight: 700;
         text-shadow: 0 1px 1px rgba(0,0,0,0.32);
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
@@ -301,81 +336,111 @@
         justify-content: space-between;
         align-items: center;
       }
-      .wd-pal-list {
-        max-height: min(58vh, 340px);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
-        padding: 5px;
+      .wd-pal-cols {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        background: var(--paper);
+      }
+      .wd-pal-col {
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
         gap: 2px;
-        background: linear-gradient(180deg, var(--surface) 0%, var(--paper) 100%);
+      }
+      .wd-pal-col + .wd-pal-col {
+        border-left: 1px solid var(--rule);
+      }
+      .wd-pal-group {
+        padding: 2px 6px 4px;
+        font-size: 9.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
       }
       .wd-pal-btn {
         display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 7px;
         width: 100%;
-        min-height: 33px;
+        min-height: 27px;
         background: transparent;
         color: var(--ink);
         border: 1px solid transparent;
         border-radius: 4px;
-        padding: 5px 8px;
+        padding: 3px 6px;
         cursor: pointer;
         text-align: left;
-        font: 500 12.5px/1.2 "Open Sauce Two", "Segoe UI", Tahoma, sans-serif;
+        font: 500 12px/1.2 "Open Sauce Two", "Segoe UI", Tahoma, sans-serif;
         touch-action: manipulation;
       }
       .wd-pal-btn:hover {
-        background: var(--paper);
+        background: var(--surface);
         border-color: var(--rule);
-        box-shadow: inset 0 1px 0 var(--highlight);
       }
       .wd-pal-btn.active {
-        background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+        background: var(--accent);
         color: var(--hover-ink);
         border-color: var(--bar-bot);
         font-weight: 700;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
       }
-      .wd-sw {
-        display: inline-flex;
-        border-radius: 2px;
-        overflow: hidden;
-        border: 1px solid rgba(0,0,0,0.28);
-        box-shadow: 0 1px 0 rgba(255,255,255,0.24);
-        flex-shrink: 0;
+      .wd-dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        border: 1px solid rgba(128,128,128,0.45);
+        flex: 0 0 auto;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
       }
-      .wd-sw i { display: block; width: 9px; height: 12px; }
+      .wd-pal-btn.active .wd-dot {
+        border-color: var(--hover-ink);
+      }
+      .wd-pal-toggle .wd-dot {
+        width: 15px;
+        height: 15px;
+      }
       @media print { .wd-pal-wrap { display: none !important; } }
     `;
     document.head.appendChild(style);
 
+    const mountTarget = document.getElementById("themes");
+    const isEmbedded = Boolean(mountTarget);
+
+    const renderCol = (label, groupKey) => `
+      <div class="wd-pal-col">
+        <div class="wd-pal-group">${label}</div>
+        ${PALETTES.filter(p => p.group === groupKey).map(p => `
+          <button class="wd-pal-btn" type="button" data-id="${p.id}">
+            <span class="wd-dot" style="background:linear-gradient(135deg,${p.paper} 49%,${p.accent} 51%);border-color:${p.rule}"></span>
+            <span>${p.name}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+
     const wrap = document.createElement("div");
-    wrap.className = "wd-pal-wrap";
+    wrap.className = isEmbedded ? "wd-pal-wrap wd-pal-embedded" : "wd-pal-wrap";
     wrap.innerHTML = `
       <div class="wd-pal-drawer" role="menu">
-        <div class="wd-pal-head"><span>Appearance</span><span>${PALETTES.length} themes</span></div>
-        <div class="wd-pal-list">
-          ${PALETTES.map(p => `
-            <button class="wd-pal-btn" type="button" data-id="${p.id}">
-              <span class="wd-sw">
-                <i style="background:${p.paper}"></i>
-                <i style="background:${p.ink}"></i>
-                <i style="background:${p.accent}"></i>
-              </span>
-              <span>${p.name}</span>
-            </button>
-          `).join("")}
+        <div class="wd-pal-head"><span>Theme</span></div>
+        <div class="wd-pal-cols">
+          ${renderCol("Light", "light")}
+          ${renderCol("Dark", "dark")}
         </div>
       </div>
       <button class="wd-pal-toggle" type="button" aria-expanded="false" aria-label="Change theme">
-        <span class="wd-sw wd-pal-active-sw"></span>
+        <span class="wd-dot wd-pal-active-sw"></span>
+        ${isEmbedded ? '<span class="wd-pal-label">Theme</span><span class="wd-pal-current"></span>' : ""}
       </button>
     `;
-    document.body.appendChild(wrap);
+    (mountTarget || document.body).appendChild(wrap);
+
+    const currentNameEl = wrap.querySelector(".wd-pal-current");
+    function syncEmbeddedLabel(id) {
+      if (!currentNameEl) return;
+      const p = PALETTES.find(x => x.id === id) || PALETTES[0];
+      if (p) currentNameEl.textContent = p.name;
+    }
 
     const toggle = wrap.querySelector(".wd-pal-toggle");
     toggle.addEventListener("click", e => {
@@ -387,10 +452,10 @@
       btn.addEventListener("click", e => {
         e.stopPropagation();
         applyPalette(btn.dataset.id);
-        if (window.matchMedia("(max-width: 680px)").matches) {
-          wrap.classList.remove("open");
-          toggle.setAttribute("aria-expanded", "false");
-        }
+        syncEmbeddedLabel(btn.dataset.id);
+        try { localStorage.setItem(STORAGE_KEY, btn.dataset.id); } catch (_) {}
+        wrap.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
       });
     });
     document.addEventListener("click", e => {
@@ -400,6 +465,7 @@
       }
     });
     applyPalette(initial);
+    syncEmbeddedLabel(initial);
   }
 
   window.WD_PALETTES = { list: PALETTES, apply: applyPalette, mount: mountSwitcher };

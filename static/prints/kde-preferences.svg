@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <defs>
+  <clipPath id="kde-aperture">
+   <circle cx="110" cy="100" r="46"/>
+  </clipPath>
+  <g id="kde-gear">
+   <rect x="97" y="18" width="26" height="32" rx="4"/>
+   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(45 110 100)"/>
+   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(90 110 100)"/>
+   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(135 110 100)"/>
+   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(180 110 100)"/>
+   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(225 110 100)"/>
+   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(270 110 100)"/>
+   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(315 110 100)"/>
+   <circle cx="110" cy="100" r="66"/>
+  </g>
+ </defs>
+ <!-- Deep teal backdrop -->
+ <path fill="#0b6f86" d="M0 0H220V200H0Z"/>
+ <circle cx="110" cy="100" r="94" fill="none" stroke="#3aa8bd" stroke-width="1" opacity=".4"/>
+ <!-- Gear shadow -->
+ <use href="#kde-gear" fill="#074c5e" transform="translate(4 6) rotate(12 110 100)"/>
+ <!-- Crisp cream gear body -->
+ <use href="#kde-gear" fill="#fff2d6" transform="rotate(12 110 100)"/>
+ <circle cx="110" cy="100" r="53" fill="none" stroke="#d5c09b" stroke-width="2"/>
+ <!-- Clipped Plasma mountain vista inside the gear aperture -->
+ <g clip-path="url(#kde-aperture)">
+  <rect x="60" y="50" width="100" height="100" fill="#123459"/>
+  <circle cx="132" cy="76" r="13" fill="#ffd86b"/>
+  <!-- Distant ridge -->
+  <path fill="#2779a8" d="M58 118L84 90L106 112L134 86L164 114V152H58Z"/>
+  <!-- Foreground peak -->
+  <path fill="#5ecbe8" d="M62 152L103 78L148 152Z"/>
+  <!-- Shaded right slope -->
+  <path fill="#1d5f8d" d="M103 78L148 152H103Z"/>
+  <!-- Snow cap -->
+  <path fill="#fff7e2" d="M103 78L91 100L103 95L115 100Z"/>
+  <!-- Deep base -->
+  <path fill="#0b2440" d="M58 134L94 122L126 132L162 120V152H58Z"/>
+ </g>
+ <!-- Clean inner rim -->
+ <circle cx="110" cy="100" r="46" fill="none" stroke="#0b2440" stroke-width="2.5"/>
+ <!-- Small crisp desktop pointer at lower-right -->
+ <path fill="#ffd86b" stroke="#0b2440" stroke-width="2.5" stroke-linejoin="round" d="M150 128L188 153L169 158L162 177Z"/>
+</svg>

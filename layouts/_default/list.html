@@ -1,16 +1,33 @@
 {{ define "main" }}
+{{- $art := partial "illustration.html" . -}}
 <main class="page">
-  <header class="page-head">
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+  <header class="page-head{{ if $art }} page-head--art{{ end }}">
+    <div class="page-head-copy">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+    </div>
+    {{- with $art }}
+    <figure class="page-art">
+      <img src="/{{ . }}" alt="" width="154" height="140">
+    </figure>
+    {{- end }}
   </header>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{ if .Pages }}
-  <ul class="notes">
-    {{- range .Pages }}
-    <li>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>{{ end }}
+  <ul class="index-list">
+    {{- range .Pages.ByDate.Reverse }}
+    {{- $itemArt := partial "illustration.html" . -}}
+    <li class="index-row{{ if $itemArt }} has-art{{ end }}">
+      <a href="{{ .RelPermalink }}">
+        {{- with $itemArt }}
+        <span class="index-thumb"><img src="/{{ . }}" alt="" width="66" height="60" loading="lazy" decoding="async"></span>
+        {{- end }}
+        <span class="index-text">
+          <span class="index-title">{{ .Title }}</span>
+          {{ with .Params.subtitle }}<span class="index-sub">{{ . }}</span>{{ end }}
+        </span>
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>{{ end }}
+      </a>
     </li>
     {{- end }}
   </ul>

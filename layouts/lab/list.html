@@ -1,0 +1,29 @@
+{{ define "main" }}
+<main class="page">
+  <header class="page-head">
+    <div class="page-head-copy">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ul class="index-list">
+    {{- range .Pages.ByDate.Reverse }}
+    {{- $itemArt := partial "illustration.html" . -}}
+    {{- $slug := path.Base .RelPermalink -}}
+    <li class="index-row{{ if $itemArt }} has-art{{ end }}">
+      <a href="{{ .RelPermalink }}">
+        {{- with $itemArt }}
+        <span class="index-thumb"><img src="/{{ . }}" alt="" width="56" height="48" loading="lazy" decoding="async"></span>
+        {{- end }}
+        <span class="index-text">
+          <span class="index-title">{{ .Title }}</span>
+          {{ with .Params.hint }}<span class="index-sub">{{ . }}</span>{{ end }}
+        </span>
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>{{ end }}
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</main>
+{{ end }}

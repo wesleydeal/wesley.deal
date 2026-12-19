@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <path fill="#071732" d="M0 0H220V200H0Z"/>
+ <circle cx="24" cy="32" r="2" fill="#fff1cf"/>
+ <circle cx="66" cy="18" r="1" fill="#fff1cf"/>
+ <circle cx="189" cy="160" r="2" fill="#fff1cf"/>
+ <circle cx="29" cy="171" r="1" fill="#fff1cf"/>
+ <circle cx="205" cy="69" r="1" fill="#fff1cf"/>
+ <circle cx="166" cy="181" r="1" fill="#fff1cf"/>
+ <circle cx="12" cy="83" r="1" fill="#fff1cf"/>
+ <circle cx="135" cy="28" r="2" fill="#fff1cf"/>
+ <circle cx="93" cy="165" r="2" fill="#fff1cf"/>
+ <path fill="#124c76" d="M-8 166Q9 81 84 82Q133 86 153 38Q179 -8 226 7Q194 33 192 81Q185 137 113 134Q67 128 -8 166"/>
+ <path fill="#008f94" d="M5 144Q49 84 95 96Q136 98 167 38Q167 75 196 94Q168 85 141 114Q118 144 75 132Z"/>
+ <path fill="#55f0cd" d="M47 128Q103 118 111 82Q104 104 157 78Q117 98 114 133Q107 113 47 128"/>
+ <g transform="translate(109 106) scale(2.1)">
+  <path fill="#fff1cf" d="M0 -20Q2 -2 15 0Q2 2 0 20Q-2 2 -15 0Q-2 -2 0 -20"/>
+ </g>
+ <g transform="translate(170 49) scale(1)">
+  <path fill="#92ffef" d="M0 -20Q2 -2 15 0Q2 2 0 20Q-2 2 -15 0Q-2 -2 0 -20"/>
+ </g>
+ <g transform="translate(49 109) scale(0.65)">
+  <path fill="#fff1cf" d="M0 -20Q2 -2 15 0Q2 2 0 20Q-2 2 -15 0Q-2 -2 0 -20"/>
+ </g>
+ <g transform="translate(154 125) scale(0.45)">
+  <path fill="#fff1cf" d="M0 -20Q2 -2 15 0Q2 2 0 20Q-2 2 -15 0Q-2 -2 0 -20"/>
+ </g>
+ <circle cx="84" cy="108" r="3" fill="#fff1cf"/>
+ <circle cx="146" cy="62" r="3" fill="#55f0cd"/>
+ <circle cx="181" cy="88" r="2" fill="#fff1cf"/>
+</svg>

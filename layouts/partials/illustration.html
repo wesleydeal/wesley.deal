@@ -1,0 +1,17 @@
+{{- $art := "" -}}
+{{- if ne .Params.illustration false -}}
+  {{- with .Params.illustration -}}
+    {{- $art = . -}}
+  {{- else -}}
+    {{- $slug := "" -}}
+    {{- if .IsSection -}}
+      {{- $slug = .Section -}}
+    {{- else if .File -}}
+      {{- $slug = path.Base .RelPermalink -}}
+    {{- end -}}
+    {{- if and $slug (fileExists (printf "static/prints/%s.svg" $slug)) -}}
+      {{- $art = printf "prints/%s.svg" $slug -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $art -}}
