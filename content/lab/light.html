@@ -1,0 +1,139 @@
++++
+title = "Ether Screensaver"
+date = 2026-12-18
+layout = "raw"
++++
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ether Screensaver</title>
+<link rel="stylesheet" href="../../css/mbss-dialog.css">
+<style>:root { --panel-min-height: 500px; }</style>
+<script type="module" src="../../js/light.js"></script>
+</head>
+<body>
+<canvas aria-label="Animated Ether orb and spline particle trails" role="img"></canvas>
+
+<button id="settings" aria-label="Open Ether settings" aria-haspopup="dialog">⚙</button>
+<dialog aria-labelledby="settings-title">
+  <div id="titlebar">
+    <h1 id="settings-title">Ether Settings</h1>
+    <button type="button" id="close" aria-label="Close settings">×</button>
+  </div>
+  <form>
+    <div class="sheet">
+      <div class="tablist" role="tablist" aria-label="Settings categories">
+        <button type="button" role="tab" id="tab-general" aria-selected="true" aria-controls="panel-general" tabindex="0">General</button>
+        <button type="button" role="tab" id="tab-orbs" aria-selected="false" aria-controls="panel-orbs" tabindex="-1">Orbs</button>
+        <button type="button" role="tab" id="tab-splines" aria-selected="false" aria-controls="panel-splines" tabindex="-1">Splines</button>
+        <button type="button" role="tab" id="tab-color" aria-selected="false" aria-controls="panel-color" tabindex="-1">Color</button>
+        <button type="button" role="tab" id="tab-display" aria-selected="false" aria-controls="panel-display" tabindex="-1">Display</button>
+      </div>
+
+      <div class="panels">
+        <section role="tabpanel" id="panel-general" aria-labelledby="tab-general">
+          <fieldset>
+            <legend>Preset</legend>
+            <select name="theme" aria-label="Preset"></select>
+            <div class="row">
+              <button type="button" id="prev" class="nav-btn" aria-label="Previous preset" title="Previous preset">←</button>
+              <button type="button" id="next" class="nav-btn" aria-label="Next preset" title="Next preset">→</button>
+              <label><input type="checkbox" name="cycle">Cycle presets</label>
+              <button type="button" id="replay">Replay</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Simulation</legend>
+            <div id="sim-fields" class="fields cols"></div>
+          </fieldset>
+        </section>
+
+        <section role="tabpanel" id="panel-orbs" aria-labelledby="tab-orbs" hidden>
+          <fieldset>
+            <legend>Orb distribution and geometry</legend>
+            <div id="orb-fields" class="fields cols"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Halos</legend>
+            <div id="halo-fields" class="fields cols"></div>
+          </fieldset>
+        </section>
+
+        <section role="tabpanel" id="panel-splines" aria-labelledby="tab-splines" hidden>
+          <fieldset>
+            <legend>Spline curves</legend>
+            <div id="spline-fields" class="fields cols"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Camera traversal</legend>
+            <div id="travel-fields" class="fields cols"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Property cycling</legend>
+            <div class="row" style="margin-top: 0;">
+              <label style="margin-left: 0;"><input type="checkbox" name="cycleProps">Cycle preset properties dynamically</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section role="tabpanel" id="panel-color" aria-labelledby="tab-color" hidden>
+          <fieldset>
+            <legend>Scheme and luminance</legend>
+            <div id="color-fields" class="fields cols"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Hue cone and dynamics</legend>
+            <div id="hue-fields" class="fields cols"></div>
+          </fieldset>
+        </section>
+
+        <section role="tabpanel" id="panel-display" aria-labelledby="tab-display" hidden>
+          <fieldset>
+            <legend>Glow, tone, and texture</legend>
+            <div id="look-fields" class="fields cols"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Rendering</legend>
+            <div class="fields cols">
+              <label>Renderer
+                <select name="renderer">
+                  <option value="auto">Automatic</option>
+                  <option value="gpu">GPU · WebGL 2</option>
+                  <option value="cpu">Software · Canvas 2D</option>
+                </select>
+              </label>
+              <label>Render resolution
+                <select name="resolution">
+                  <option value="320">Fit within 320 × 240</option>
+                  <option value="640">Fit within 640 × 480</option>
+                  <option value="960" selected>Fit within 960 × 720</option>
+                  <option value="1280">Fit within 1280 × 960</option>
+                  <option value="1920">Fit within 1920 × 1440</option>
+                  <option value="native">Native display</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>About</legend>
+            <p class="credit">An homage to <a href="https://www.mathsavers.com/light.htm" target="_blank" rel="noopener">MBSS Light</a> by Patrick D. Grengs II. Also see <a href="../gravity-wells/">Gravity Wells Screensaver</a> and <a href="../resonance/">Resonance Screensaver</a>.</p>
+          </fieldset>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-left">
+        <button id="reset" type="button">Reset preset</button>
+        <button id="pause" type="button">Pause motion</button>
+      </div>
+      <div class="footer-right">
+        <button id="close-footer" type="button">Close</button>
+      </div>
+    </footer>
+  </form>
+</dialog>
+</body>
+</html>
