@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if .IsHome }}Wesley Deal — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
 {{ partial "favicon.html" . }}
-{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/site.css") (resources.Get "css/rework.css") | resources.Concat "css/rework-bundle.css" | minify }}
-<link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+<link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/site.css") (resources.Get "css/rework.css") | resources.Concat "css/rework-bundle.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
 {{ range .AlternativeOutputFormats -}}
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
 {{ end -}}
 </head>
 <body>
+<div class="pjax-bar" id="pjax-bar" aria-hidden="true"></div>
 <div class="shell">
   {{ partial "explorer.html" . }}
   <div class="stage" id="stage" data-url="{{ .RelPermalink }}">
@@ -21,10 +24,10 @@
     {{ block "main" . }}{{ end }}
   </div>
 </div>
-{{ $palettes := resources.Get "js/palettes.js" | minify }}
-<script src="{{ $palettes.RelPermalink }}"></script>
+{{ $palettes := resources.Get "js/palettes.js" | minify | fingerprint }}
+<script src="{{ $palettes.RelPermalink }}" integrity="{{ $palettes.Data.Integrity }}"></script>
 <script>WD_PALETTES.mount("{{ .Params.palette | default .Site.Params.defaultPalette }}");</script>
-{{ $pjax := resources.Get "js/pjax.js" | minify }}
-<script src="{{ $pjax.RelPermalink }}"></script>
+{{ $pjax := resources.Get "js/pjax.js" | minify | fingerprint }}
+<script src="{{ $pjax.RelPermalink }}" integrity="{{ $pjax.Data.Integrity }}" defer></script>
 </body>
 </html>

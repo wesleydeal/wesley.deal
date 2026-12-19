@@ -6,6 +6,33 @@ body {
   min-height: 100dvh;
 }
 
+/* Slow-connection PJAX progress indicator */
+.pjax-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.pjax-bar.is-active {
+  opacity: 1;
+  animation: pjax-progress 2.2s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes pjax-progress {
+  0% { transform: scaleX(0.08); }
+  55% { transform: scaleX(0.68); }
+  100% { transform: scaleX(0.92); }
+}
+
 .shell {
   display: grid;
   grid-template-columns: clamp(220px, 19vw, 260px) minmax(0, 1fr);
@@ -176,15 +203,29 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 12px;
-  height: 12px;
+  width: 22px;
+  height: 22px;
+  margin: -5px -4px -5px -6px;
+  border-radius: 3px;
   color: var(--muted);
-  transition: transform 0.14s ease;
+  transition: transform 0.14s ease, background 0.12s ease;
   flex: 0 0 auto;
 }
 
-.tree-folder[open] > .tree-folder-row .tree-chev {
+.tree-chev:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.tree-folder-row.is-active .tree-chev:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tree-folder[open] > .tree-folder-row .tree-chev svg {
   transform: rotate(90deg);
+}
+
+.tree-chev svg {
+  transition: transform 0.14s ease;
 }
 
 .t-ico {
@@ -360,8 +401,7 @@ body {
   bottom: calc(100% + 6px);
   top: auto;
   width: auto;
-  max-height: 60vh;
-  overflow-y: auto;
+  min-width: 236px;
 }
 
 /* ── Right Stage & Monumental Isometric Breadcrumb Bar ────────────────────── */
@@ -482,11 +522,30 @@ body {
 
 .section-more {
   order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.arr-ico {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  transition: transform 0.14s ease;
+}
+
+.section-more:hover .arr-ico,
+.pager-next:hover .arr-ico {
+  transform: translateX(2px);
+}
+
+.pager-prev:hover .arr-ico {
+  transform: translateX(-2px);
 }
 
 .section-more:hover {
@@ -506,7 +565,7 @@ body {
   align-items: start;
   gap: 12px;
   padding: 14px 15px;
-  background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--surface) 62%, var(--paper)) 100%);
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%);
   border: 1px solid var(--rule);
   border-radius: 6px;
   text-decoration: none;
@@ -580,88 +639,6 @@ body {
   transform: translateX(2px);
 }
 
-/* Framed Interactive Lab Card (Home + /lab/) */
-.lab-card {
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  overflow: hidden;
-  background: #061923;
-}
-
-.lab-viewport {
-  position: relative;
-  width: 100%;
-  height: clamp(280px, 40vh, 380px);
-  background: #061923;
-}
-
-.lab-card--tall .lab-viewport {
-  height: clamp(360px, 58vh, 560px);
-}
-
-.lab-viewport iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
-.lab-bar--card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  padding: 10px 14px;
-  background: #0d1820;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f7f3ec;
-  font-size: 13px;
-}
-
-.lab-nav,
-.lab-info,
-.lab-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.lab-info {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.lab-title {
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.lab-title:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.lab-hint {
-  color: rgba(247, 243, 236, 0.75);
-  font-size: 12.5px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lab-counter {
-  font-size: 12px;
-  color: rgba(247, 243, 236, 0.78);
-  font-variant-numeric: tabular-nums;
-  min-width: 34px;
-  text-align: center;
-}
-
 .lab-btn {
   display: inline-flex;
   align-items: center;
@@ -702,6 +679,28 @@ body {
   height: 100%;
   border: 0;
   display: block;
+}
+
+.lab-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #0b141c;
+  color: #e6eef8;
+  z-index: 2;
+}
+
+.lab-placeholder[hidden] {
+  display: none;
+}
+
+.lab-placeholder-note {
+  font-size: 12px;
+  opacity: 0.72;
 }
 
 .lab-showcase-bar {
@@ -839,15 +838,10 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.index-row + .index-row {
   border-top: 1px solid var(--rule);
-}
-
-.page-head + .index-list {
-  border-top: 0;
-}
-
-.index-row {
-  border-bottom: 1px solid var(--rule);
 }
 
 .index-row a {
@@ -1021,6 +1015,9 @@ body {
 }
 
 .pager-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--muted);

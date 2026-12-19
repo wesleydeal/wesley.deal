@@ -164,7 +164,10 @@
   <section class="home-section">
     <div class="section-bar">
       <h2>Recently Added</h2>
-      <a class="section-more" href="/archive/">Full archive →</a>
+      <a class="section-more" href="/archive/">
+        <span>Full archive</span>
+        <svg class="arr-ico" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5"/></svg>
+      </a>
     </div>
     <ul class="index-list">
       {{- range $recent }}
@@ -173,7 +176,7 @@
       <li class="index-row{{ if $itemArt }} has-art{{ end }}">
         <a href="{{ .RelPermalink }}">
           {{- with $itemArt }}
-          <span class="index-thumb"><img src="/{{ . }}" alt="" width="55" height="50" loading="lazy"></span>
+          <span class="index-thumb"><img src="/{{ . }}" alt="" width="55" height="50" loading="lazy" decoding="async"></span>
           {{- end }}
           <span class="index-text">
             <span class="index-title">{{ .Title }}</span>

@@ -7,9 +7,43 @@
   const closeBtn = document.getElementById("exp-close-btn");
   const tocWrap = document.getElementById("explorer-toc");
   const tocNav = document.getElementById("explorer-toc-nav");
+  const bar = document.getElementById("pjax-bar");
   if (!explorer || !stage) return;
 
+  const MAX_CACHE = 24;
+  const pageCache = new Map();
+  const inflightPrefetch = new Set();
   let activeController = null;
+  let barTimer = null;
+
+  function isSlowOrSaveData() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    return Boolean(conn.saveData) || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g";
+  }
+
+  function cacheSet(key, html) {
+    if (pageCache.has(key)) pageCache.delete(key);
+    pageCache.set(key, html);
+    if (pageCache.size > MAX_CACHE) {
+      const oldest = pageCache.keys().next().value;
+      pageCache.delete(oldest);
+    }
+  }
+
+  function startBar() {
+    if (!bar) return;
+    clearTimeout(barTimer);
+    barTimer = setTimeout(() => {
+      bar.classList.add("is-active");
+    }, 120);
+  }
+
+  function stopBar() {
+    if (!bar) return;
+    clearTimeout(barTimer);
+    bar.classList.remove("is-active");
+  }
 
   function setDrawerOpen(open) {
     explorer.classList.toggle("is-open", open);
@@ -37,12 +71,17 @@
     if (e.key === "Escape") closeMobileDrawer();
   });
 
-  // Clicking a folder name navigates without toggling <details>
+  // Explorer section rows: chevron toggles only; anywhere else navigates AND expands
   explorer.addEventListener("click", e => {
-    const folderLink = e.target.closest(".tree-folder-link");
-    if (folderLink) {
-      e.stopPropagation();
-    }
+    const row = e.target.closest(".tree-folder-row");
+    if (!row) return;
+    if (e.target.closest(".tree-chev")) return;
+    const link = row.querySelector(".tree-folder-link");
+    if (!link || !shouldIntercept(link, e)) return;
+    e.preventDefault();
+    const folder = row.closest("details.tree-folder");
+    if (folder) folder.open = true;
+    navigate(link.href, { push: true });
   });
 
   function normalizeTarget(urlStr) {
@@ -103,25 +142,49 @@
     }
   }
 
+  function applyHtml(html, targetUrl, push) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const nextStage = doc.getElementById("stage");
+    if (!nextStage) {
+      location.assign(targetUrl.href);
+      return;
+    }
+
+    stage.className = nextStage.className;
+    stage.dataset.url = nextStage.dataset.url || targetUrl.pathname;
+    stage.innerHTML = nextStage.innerHTML;
+    document.title = doc.title || document.title;
+
+    if (push) {
+      history.pushState({ pjax: true, url: targetUrl.href }, "", targetUrl.href);
+    }
+
+    syncToc(doc);
+    runScripts(stage);
+    syncTree(targetUrl.href);
+    closeMobileDrawer();
+
+    if (targetUrl.hash) {
+      const anchor = document.getElementById(targetUrl.hash.slice(1));
+      if (anchor) anchor.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
   async function navigate(urlStr, { push = true } = {}) {
     const targetUrl = new URL(urlStr, location.href);
+    const cacheKey = targetUrl.pathname + targetUrl.search;
 
-    // Fast path: switching lab experiment while already on /lab/
-    if (
-      targetUrl.pathname === "/lab/" &&
-      targetUrl.searchParams.has("view") &&
-      location.pathname === "/lab/" &&
-      document.getElementById("lab-stage") &&
-      window.WD_LAB &&
-      window.WD_LAB.selectSlug(targetUrl.searchParams.get("view"))
-    ) {
-      closeMobileDrawer();
+    if (pageCache.has(cacheKey)) {
+      applyHtml(pageCache.get(cacheKey), targetUrl, push);
       return;
     }
 
     if (activeController) activeController.abort();
     activeController = new AbortController();
     stage.classList.add("is-loading");
+    startBar();
 
     try {
       const res = await fetch(targetUrl.href, {
@@ -134,45 +197,19 @@
       }
 
       const html = await res.text();
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const nextStage = doc.getElementById("stage");
-      if (!nextStage) {
-        location.assign(targetUrl.href);
-        return;
-      }
-
-      stage.className = nextStage.className;
-      stage.dataset.url = nextStage.dataset.url || targetUrl.pathname;
-      stage.innerHTML = nextStage.innerHTML;
-      document.title = doc.title || document.title;
-
-      if (push) {
-        history.pushState({ pjax: true, url: targetUrl.href }, "", targetUrl.href);
-      }
-
-      syncToc(doc);
-      runScripts(stage);
-      syncTree(targetUrl.href);
-      closeMobileDrawer();
-
-      if (targetUrl.hash) {
-        const anchor = document.getElementById(targetUrl.hash.slice(1));
-        if (anchor) anchor.scrollIntoView();
-      } else {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
+      cacheSet(cacheKey, html);
+      applyHtml(html, targetUrl, push);
     } catch (err) {
       if (err && err.name === "AbortError") return;
       location.assign(targetUrl.href);
     } finally {
       stage.classList.remove("is-loading");
+      stopBar();
     }
   }
 
-  function shouldIntercept(link, event) {
+  function isPjaxEligible(link) {
     if (!link) return false;
-    if (event.defaultPrevented || event.button !== 0) return false;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
     if (link.hasAttribute("data-no-pjax") || link.hasAttribute("download")) return false;
     const target = link.getAttribute("target");
     if (target && target !== "_self") return false;
@@ -183,14 +220,39 @@
     const url = new URL(href, location.href);
     if (url.origin !== location.origin) return false;
     if (url.pathname.startsWith("/resume")) return false;
-    if (url.pathname.endsWith(".xml") || url.pathname.endsWith(".pdf")) return false;
+    if (url.pathname.endsWith(".xml") || url.pathname.endsWith(".pdf") || url.pathname.endsWith(".html")) return false;
+    return true;
+  }
 
+  function shouldIntercept(link, event) {
+    if (!isPjaxEligible(link)) return false;
+    if (event.defaultPrevented || event.button !== 0) return false;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
+
+    const url = new URL(link.getAttribute("href"), location.href);
     if (url.pathname === location.pathname && url.search === location.search && url.hash) {
       return false;
     }
-
     return true;
   }
+
+  function prefetch(link) {
+    if (isSlowOrSaveData() || !isPjaxEligible(link)) return;
+    const url = new URL(link.getAttribute("href"), location.href);
+    const key = url.pathname + url.search;
+    if (key === location.pathname + location.search || pageCache.has(key) || inflightPrefetch.has(key)) return;
+    inflightPrefetch.add(key);
+    fetch(url.href, { priority: "low", headers: { "X-Requested-With": "WD-PJAX" } })
+      .then(res => (res.ok ? res.text() : null))
+      .then(html => { if (html) cacheSet(key, html); })
+      .catch(() => {})
+      .finally(() => inflightPrefetch.delete(key));
+  }
+
+  document.addEventListener("pointerenter", e => {
+    const link = e.target.closest && e.target.closest("a[href]");
+    if (link) prefetch(link);
+  }, true);
 
   document.addEventListener("click", e => {
     const link = e.target.closest("a[href]");
@@ -203,6 +265,8 @@
     navigate(location.href, { push: false });
   });
 
+  // Seed cache with initial page so Back/Return is instant
+  cacheSet(location.pathname + location.search, document.documentElement.outerHTML);
   history.replaceState({ pjax: true, url: location.href }, "", location.href);
   syncTree(location.href);
 

@@ -81,7 +81,10 @@
 <nav class="pager" aria-label="Adjacent pages">
   {{- with $prev }}
   <a class="pager-link pager-prev" href="{{ .RelPermalink }}">
-    <span class="pager-meta">← Previous{{ with $prevScope }} · {{ . }}{{ end }}</span>
+    <span class="pager-meta">
+      <svg class="arr-ico" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 7h-9M6 3.5L2.5 7 6 10.5"/></svg>
+      <span>Previous{{ with $prevScope }} · {{ . }}{{ end }}</span>
+    </span>
     <span class="pager-title">{{ .LinkTitle }}</span>
   </a>
   {{- else }}
@@ -89,7 +92,10 @@
   {{- end }}
   {{- with $next }}
   <a class="pager-link pager-next" href="{{ .RelPermalink }}">
-    <span class="pager-meta">{{ with $nextScope }}{{ . }} · {{ end }}Next →</span>
+    <span class="pager-meta">
+      <span>{{ with $nextScope }}{{ . }} · {{ end }}Next</span>
+      <svg class="arr-ico" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5"/></svg>
+    </span>
     <span class="pager-title">{{ .LinkTitle }}</span>
   </a>
   {{- end }}
