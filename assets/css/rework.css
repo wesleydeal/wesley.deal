@@ -274,14 +274,14 @@ body {
 }
 
 .tree-children .tree-file {
-  padding: 5px 16px 5px 42px;
+  padding: 5px 16px 5px 36px;
   position: relative;
 }
 
 .tree-children .tree-file::before {
   content: "";
   position: absolute;
-  left: 28px;
+  left: 21px;
   top: 0;
   bottom: 0;
   width: 1px;
