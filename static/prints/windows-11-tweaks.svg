@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <path fill="#1b75d0" d="M0 0H220V200H0Z"/>
+ <path fill="#0f4c92" d="M0 155Q90 140 135 65Q160 22 220 0V200H0Z"/>
+ <!-- Window 4-pane grid shadow -->
+ <g fill="#092952" transform="translate(6 7)">
+  <rect x="38" y="34" width="66" height="60" rx="6"/>
+  <rect x="114" y="34" width="66" height="60" rx="6"/>
+  <rect x="38" y="104" width="66" height="60" rx="6"/>
+  <rect x="114" y="104" width="66" height="60" rx="6"/>
+ </g>
+ <!-- Top-left, top-right, bottom-left panes -->
+ <rect x="38" y="34" width="66" height="60" rx="6" fill="#fff1cf"/>
+ <rect x="114" y="34" width="66" height="60" rx="6" fill="#fff1cf"/>
+ <rect x="38" y="104" width="66" height="60" rx="6" fill="#fff1cf"/>
+ <!-- Bottom-right pane: active tweak/toggle accent -->
+ <rect x="114" y="104" width="66" height="60" rx="6" fill="#ffcc4b"/>
+ <!-- Crisp slider controls overlaid across panes -->
+ <rect x="52" y="57" width="38" height="14" rx="7" fill="#0f4c92"/>
+ <circle cx="79" cy="64" r="5" fill="#fff1cf"/>
+ <rect x="128" y="57" width="38" height="14" rx="7" fill="#1b75d0"/>
+ <circle cx="139" cy="64" r="5" fill="#fff1cf"/>
+ <path fill="none" stroke="#0f4c92" stroke-width="5" stroke-linecap="round" d="M54 126H88M54 142H76"/>
+ <!-- Checkmark in golden tweaked pane -->
+ <path fill="none" stroke="#092952" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M132 135L144 147L164 122"/>
+</svg>

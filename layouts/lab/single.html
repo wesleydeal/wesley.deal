@@ -7,6 +7,7 @@
 <section class="lab-showcase" aria-label="{{ .Title }} live demonstration">
   <div class="lab-showcase-viewport">
     <iframe id="lab-single-frame" src="{{ $demo }}" title="{{ .Title }}" loading="lazy"></iframe>
+    <noscript><p>Interactive WebGL/Canvas screensaver — enable JavaScript to view the live demonstration.</p></noscript>
   </div>
   <div class="lab-showcase-bar">
     <span class="lab-showcase-hint">{{ .Params.hint | default "Interactive canvas experiment." }}</span>
@@ -60,7 +61,7 @@
       {{- end }}
     </header>
 
-    {{ .Content }}
+    {{ partial "prose-content.html" . }}
   </article>
 
   {{ partial "prev-next.html" . }}

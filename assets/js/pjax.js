@@ -117,14 +117,13 @@
   }
 
   function syncToc(doc) {
-    if (!tocWrap || !tocNav) return;
+    if (!tocWrap) return;
     const nextToc = doc.getElementById("explorer-toc");
-    const nextNav = doc.getElementById("explorer-toc-nav");
-    if (nextToc && nextNav && !nextToc.hidden) {
-      tocNav.innerHTML = nextNav.innerHTML;
+    if (nextToc && !nextToc.hidden && nextToc.innerHTML.trim()) {
+      tocWrap.innerHTML = nextToc.innerHTML;
       tocWrap.hidden = false;
     } else {
-      tocNav.innerHTML = "";
+      tocWrap.innerHTML = "";
       tocWrap.hidden = true;
     }
   }

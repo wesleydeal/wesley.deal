@@ -1,12 +1,12 @@
 {{ define "main" }}
 {{- $recent := first 8 (where site.RegularPages "Section" "in" (slice "posts" "tools" "notes" "lab")).ByDate.Reverse -}}
 {{- $cards := slice
-  (dict "key" "posts"     "name" "Posts"     "url" "/posts/"     "count" (len (where site.RegularPages "Section" "posts")) "desc" "Longer technical write-ups and essays.")
-  (dict "key" "notes"     "name" "Notes"     "url" "/notes/"     "count" (len (where site.RegularPages "Section" "notes")) "desc" "Working references, setups, and configs.")
-  (dict "key" "tools"     "name" "Tools"     "url" "/tools/"     "count" (len (where site.RegularPages "Section" "tools")) "desc" "Small utilities that run locally in the browser.")
-  (dict "key" "lab"       "name" "Lab"       "url" "/lab/"       "count" (len (where site.RegularPages "Section" "lab"))   "desc" "Interactive canvas & WebGL screensavers.")
-  (dict "key" "bookmarks" "name" "Bookmarks" "url" "/bookmarks/" "count" 0                                                  "desc" "Curated links and worthwhile reading.")
-  (dict "key" "archive"   "name" "Archive"   "url" "/archive/"   "count" 0                                                  "desc" "Everything on the site in chronological order.")
+  (dict "key" "posts"     "name" "Posts"     "url" "/posts/")
+  (dict "key" "notes"     "name" "Notes"     "url" "/notes/")
+  (dict "key" "tools"     "name" "Tools"     "url" "/tools/")
+  (dict "key" "lab"       "name" "Lab"       "url" "/lab/")
+  (dict "key" "bookmarks" "name" "Bookmarks" "url" "/bookmarks/")
+  (dict "key" "archive"   "name" "Archive"   "url" "/archive/")
 -}}
 
 <main class="page home-page">
@@ -71,10 +71,7 @@
       {{- range $cards }}
       <a class="cat-card" href="{{ .url }}">
         <svg class="cat-ico" aria-hidden="true"><use href="#ico-{{ .key }}"/></svg>
-        <span class="cat-copy">
-          <span class="cat-row"><span class="cat-name">{{ .name }}</span>{{ if gt .count 0 }}<span class="cat-count">{{ .count }}</span>{{ end }}</span>
-          <span class="cat-desc">{{ .desc }}</span>
-        </span>
+        <span class="cat-name">{{ .name }}</span>
         <svg class="cat-chev" aria-hidden="true"><use href="#ico-chev"/></svg>
       </a>
       {{- end }}

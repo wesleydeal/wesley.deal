@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <path fill="#e08a1e" d="M0 0H220V200H0Z"/>
+ <path fill="#b9630c" d="M0 148Q85 162 145 92Q182 48 220 0V200H0Z"/>
+ <g transform="rotate(-28 110 102)">
+  <!-- Hard shadow -->
+  <rect x="76" y="18" width="52" height="44" rx="4" fill="#6b3207" transform="translate(7 6)"/>
+  <rect x="64" y="56" width="76" height="118" rx="14" fill="#6b3207" transform="translate(7 6)"/>
+  <!-- Metallic USB connector -->
+  <rect x="76" y="18" width="52" height="44" rx="4" fill="#cbd5e1"/>
+  <rect x="76" y="18" width="52" height="12" rx="3" fill="#e2e8f0"/>
+  <rect x="86" y="30" width="11" height="13" rx="2" fill="#334155"/>
+  <rect x="107" y="30" width="11" height="13" rx="2" fill="#334155"/>
+  <!-- Drive body -->
+  <rect x="64" y="56" width="76" height="118" rx="14" fill="#fff1cf"/>
+  <!-- Accent band -->
+  <rect x="64" y="74" width="76" height="18" fill="#1e293b"/>
+  <!-- Boot/install circle + arrow emblem -->
+  <circle cx="102" cy="128" r="22" fill="#e08a1e"/>
+  <path fill="none" stroke="#fff1cf" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M102 116V138M93 130L102 139L111 130"/>
+  <!-- Lanyard slot -->
+  <rect x="92" y="158" width="20" height="6" rx="3" fill="#b9630c"/>
+ </g>
+</svg>

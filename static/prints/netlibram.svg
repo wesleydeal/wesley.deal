@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <path fill="#2d1358" d="M0 0H220V200H0Z"/>
+ <path fill="#190836" d="M0 160Q94 148 140 74Q168 28 220 0V200H0Z"/>
+ <!-- Arcane orbit ring -->
+ <circle cx="110" cy="100" r="78" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 7" opacity=".7"/>
+ <!-- Sparks -->
+ <path fill="#ffd166" d="M36 46L40 56L50 60L40 64L36 74L32 64L22 60L32 56Z"/>
+ <path fill="#ff5c8a" d="M180 126L183 134L191 137L183 140L180 148L177 140L169 137L177 134Z"/>
+ <circle cx="176" cy="48" r="5" fill="#38bdf8"/>
+ <circle cx="44" cy="150" r="4" fill="#ffd166"/>
+ <!-- Polyhedral d10 shadow -->
+ <polygon points="110,24 176,88 156,154 110,176 64,154 44,88" fill="#0d031f" transform="translate(6 7)"/>
+ <!-- Polyhedral d10 facets -->
+ <polygon points="110,24 176,88 110,114 44,88" fill="#fff1cf"/>
+ <polygon points="110,24 176,88 156,154 110,114" fill="#ff5c8a"/>
+ <polygon points="110,24 44,88 64,154 110,114" fill="#f4d58d"/>
+ <polygon points="110,114 156,154 110,176 64,154" fill="#7c3aed"/>
+ <!-- Crisp facet edges -->
+ <polygon points="110,24 176,88 156,154 110,176 64,154 44,88" fill="none" stroke="#190836" stroke-width="3.5" stroke-linejoin="round"/>
+ <path fill="none" stroke="#190836" stroke-width="3" stroke-linejoin="round" d="M110 24V114M44 88L110 114L176 88M64 154L110 114L156 154"/>
+ <!-- Center highlight diamond -->
+ <polygon points="110,60 124,78 110,96 96,78" fill="#190836"/>
+ <polygon points="110,67 118,78 110,89 102,78" fill="#ffd166"/>
+</svg>

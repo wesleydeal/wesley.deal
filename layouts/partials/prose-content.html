@@ -1,0 +1,15 @@
+{{- $html := .Content -}}
+{{- if or (strings.Contains $html "→") (strings.Contains $html "←") -}}
+  {{- $arrowR := `<span class="ui-arrow"><span class="sr-only">→</span><svg class="ui-arrow-ico" width="12" height="12" aria-hidden="true"><use href="#ico-arrow-r"/></svg></span>` -}}
+  {{- $arrowL := `<span class="ui-arrow"><span class="sr-only">←</span><svg class="ui-arrow-ico" width="12" height="12" aria-hidden="true"><use href="#ico-arrow-l"/></svg></span>` -}}
+  {{- $blocks := findRE `(?s)<pre\b[^>]*>.*?</pre>|<code\b[^>]*>.*?</code>` $html -}}
+  {{- range $i, $b := $blocks -}}
+    {{- $html = replace $html $b (printf "%%WD_CODEBLOCK_%d%%" $i) 1 -}}
+  {{- end -}}
+  {{- $html = replace $html "→" $arrowR -}}
+  {{- $html = replace $html "←" $arrowL -}}
+  {{- range $i, $b := $blocks -}}
+    {{- $html = replace $html (printf "%%WD_CODEBLOCK_%d%%" $i) $b 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $html | safeHTML -}}

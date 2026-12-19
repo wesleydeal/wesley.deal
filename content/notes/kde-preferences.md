@@ -18,7 +18,7 @@ draft = false
 **System Settings → Keyboard → Shortcuts**
 
 * **Ctrl+Alt+T** to open Kwi: disable Konsole's own Ctrl+Alt+T
-* **Meta+Tab** for Window Management -> Toggle Overview; remove from Window Management -> Walk Through Windows
+* **Meta+Tab** for Window Management → Toggle Overview; remove from Window Management → Walk Through Windows
 
 <!--
 See also [Nobara Linux Notes](/notes/nobara/).

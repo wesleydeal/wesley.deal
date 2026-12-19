@@ -84,18 +84,19 @@
     <span class="pager-meta">
       <svg class="arr-ico" aria-hidden="true"><use href="#ico-arrow-l"/></svg>
       <span>Previous{{ with $prevScope }} · {{ . }}{{ end }}</span>
-    </span>
+    </span><span class="sr-only">: </span>
     <span class="pager-title">{{ .LinkTitle }}</span>
   </a>
   {{- else }}
   <span class="pager-spacer" aria-hidden="true"></span>
   {{- end }}
+  {{- if and $prev $next }}<span class="sr-only"> | </span>{{ end }}
   {{- with $next }}
   <a class="pager-link pager-next" href="{{ .RelPermalink }}">
     <span class="pager-meta">
       <span>{{ with $nextScope }}{{ . }} · {{ end }}Next</span>
       <svg class="arr-ico" aria-hidden="true"><use href="#ico-arrow-r"/></svg>
-    </span>
+    </span><span class="sr-only">: </span>
     <span class="pager-title">{{ .LinkTitle }}</span>
   </a>
   {{- end }}

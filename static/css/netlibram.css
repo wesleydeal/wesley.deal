@@ -1,0 +1,152 @@
+.nl-tool {
+  margin: 1.25rem 0 2rem;
+}
+
+.nl-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.5rem 1.75rem 1.75rem;
+  cursor: pointer;
+  font: inherit;
+  display: block;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.nl-card:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.nl-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nl-id {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+  min-height: 1.3em;
+}
+
+.nl-effect {
+  display: block;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+
+.nl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.nl-btn {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--btn-top, var(--paper)), var(--btn-bot, var(--surface)));
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nl-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nl-btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.nl-btn--primary:hover {
+  color: var(--paper);
+  filter: brightness(1.06);
+}
+
+.nl-lookup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.nl-lookup input {
+  width: 5.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+.nl-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.nl-history {
+  margin-top: 1.25rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 0.65rem 1rem;
+}
+
+.nl-history summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nl-history-list {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+
+.nl-history-list li {
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nl-history-list .nl-h-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--accent);
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .nl-card {
+    padding: 1.15rem 1.25rem 1.35rem;
+  }
+  .nl-lookup {
+    margin-left: 0;
+  }
+}

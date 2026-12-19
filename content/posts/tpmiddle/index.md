@@ -65,7 +65,7 @@ As per [/u/JakandClank on reddit](https://old.reddit.com/r/thinkpad/comments/q2c
 >
 > To make w10wheel work just like tpmiddle, I did this:
 >
-> 1. Go to the trackpoint settings by going to Start-> start typing "mouse settings" -> click on "Mouse settings".
+> 1. Go to the trackpoint settings by going to Start → start typing "mouse settings" → click on "Mouse settings".
 > 2. Under "Synaptics Trackpoint" click on **Settings**.
 > 3. Set the **Middle Button Action** to **Middle Button**.
 > 4. Launch w10wheel if it's not running already.

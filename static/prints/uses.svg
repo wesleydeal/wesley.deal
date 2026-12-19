@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <path fill="#c44572" d="M0 0H220V200H0Z"/>
+ <path fill="#8e284e" d="M0 162Q98 152 146 84Q175 40 220 0V200H0Z"/>
+ <!-- Compact mechanical keyboard shadow -->
+ <rect x="26" y="56" width="174" height="98" rx="12" fill="#52122b"/>
+ <!-- Keyboard case -->
+ <rect x="20" y="48" width="174" height="98" rx="12" fill="#fff1cf"/>
+ <!-- Inner plate -->
+ <rect x="29" y="57" width="156" height="80" rx="6" fill="#232836"/>
+ <!-- Row 1 keycaps -->
+ <rect x="35" y="63" width="18" height="18" rx="3" fill="#e85d5d"/>
+ <rect x="57" y="63" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="79" y="63" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="101" y="63" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="123" y="63" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="145" y="63" width="34" height="18" rx="3" fill="#64748b"/>
+ <!-- Row 2 keycaps -->
+ <rect x="35" y="86" width="24" height="18" rx="3" fill="#64748b"/>
+ <rect x="63" y="86" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="85" y="86" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="107" y="86" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="129" y="86" width="18" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="151" y="86" width="28" height="18" rx="3" fill="#ffcc4b"/>
+ <!-- Row 3 bottom row + spacebar -->
+ <rect x="35" y="109" width="22" height="18" rx="3" fill="#64748b"/>
+ <rect x="61" y="109" width="72" height="18" rx="3" fill="#f2e6cf"/>
+ <rect x="137" y="109" width="19" height="18" rx="3" fill="#64748b"/>
+ <rect x="160" y="109" width="19" height="18" rx="3" fill="#64748b"/>
+</svg>

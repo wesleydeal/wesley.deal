@@ -53,6 +53,10 @@
         <svg class="t-ico" aria-hidden="true"><use href="#ico-bookmarks"/></svg>
         <span class="tree-title">bookmarks</span>
       </a>
+      <a class="tree-file" href="/uses/" data-tree-url="/uses/" {{ if eq $cur.RelPermalink "/uses/" }}aria-current="page"{{ end }}>
+        <svg class="t-ico" aria-hidden="true"><use href="#ico-uses"/></svg>
+        <span class="tree-title">uses</span>
+      </a>
       <a class="tree-file" href="/archive/" data-tree-url="/archive/" {{ if eq $cur.RelPermalink "/archive/" }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-archive"/></svg>
         <span class="tree-title">archive</span>
@@ -64,6 +68,7 @@
     </nav>
 
     <section class="exp-toc" id="explorer-toc" aria-label="On this page" {{ if and (not $hasToc) (not $isBookmarks) }}hidden{{ end }}>
+      {{- if or $hasToc $isBookmarks }}
       <div class="exp-section-label">On this page</div>
       <nav class="exp-toc-nav" id="explorer-toc-nav">
         {{- if $hasToc }}
@@ -78,6 +83,7 @@
           {{- end }}
         {{- end }}
       </nav>
+      {{- end }}
     </section>
   </div>
 

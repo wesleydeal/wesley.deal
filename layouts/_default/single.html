@@ -30,7 +30,7 @@
       {{- end }}
     </header>
 
-    {{ .Content }}
+    {{ partial "prose-content.html" . }}
 
     {{- if or (gt (len $tags) 0) (gt (len $backlinks) 0) }}
     <aside class="page-foot-meta" aria-label="Page metadata">
