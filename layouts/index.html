@@ -29,6 +29,11 @@
   <section class="bio-card" aria-label="Biography">
     <div class="titlebar">
       <span class="tb-left">Biography</span>
+      <button type="button" class="tb-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="explorer" aria-label="Open navigation">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+        </svg>
+      </button>
       {{ partial "mosaic.html" "bio" }}
     </div>
     <div class="panes bio-panes">
@@ -102,74 +107,76 @@
     <div class="section-bar"><h2>Sections</h2></div>
     <div class="cat-grid">
       <a class="cat-card" href="/posts/">
-        <span class="cat-head">
-          <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
-            <path d="M5 6h6M5 8.5h6M5 11h3.5"/>
-          </svg>
-          <span class="cat-name">Posts</span>
-          <span class="cat-count">{{ $postsCount }}</span>
+        <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M5 6h6M5 8.5h6M5 11h3.5"/>
+        </svg>
+        <span class="cat-copy">
+          <span class="cat-row"><span class="cat-name">Posts</span><span class="cat-count">{{ $postsCount }}</span></span>
+          <span class="cat-desc">Longer technical write-ups and essays.</span>
         </span>
-        <span class="cat-desc">Longer technical write-ups and essays.</span>
+        <svg class="cat-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
       </a>
 
       <a class="cat-card" href="/notes/">
-        <span class="cat-head">
-          <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="4.2" cy="4.5" r="1.8" fill="currentColor" fill-opacity="0.18"/>
-            <circle cx="11.8" cy="4.5" r="1.8" fill="currentColor" fill-opacity="0.18"/>
-            <circle cx="8" cy="11.8" r="1.8" fill="currentColor" fill-opacity="0.18"/>
-            <path d="M6 4.5h4M5.1 6.1L7.1 10.2M10.9 6.1L8.9 10.2"/>
-          </svg>
-          <span class="cat-name">Notes</span>
-          <span class="cat-count">{{ $notesCount }}</span>
+        <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="4.2" cy="4.5" r="1.8" fill="currentColor" fill-opacity="0.18"/>
+          <circle cx="11.8" cy="4.5" r="1.8" fill="currentColor" fill-opacity="0.18"/>
+          <circle cx="8" cy="11.8" r="1.8" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M6 4.5h4M5.1 6.1L7.1 10.2M10.9 6.1L8.9 10.2"/>
+        </svg>
+        <span class="cat-copy">
+          <span class="cat-row"><span class="cat-name">Notes</span><span class="cat-count">{{ $notesCount }}</span></span>
+          <span class="cat-desc">Working references, setups, and configs.</span>
         </span>
-        <span class="cat-desc">Working references, setups, and configs.</span>
+        <svg class="cat-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
       </a>
 
       <a class="cat-card" href="/tools/">
-        <span class="cat-head">
-          <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10.8 2.4a3.2 3.2 0 0 0-3.7 4.4L2.8 11a1.4 1.4 0 1 0 2 2l4.2-4.3a3.2 3.2 0 0 0 4.4-3.7l-1.9 1.9-1.8-.4-.4-1.8 1.5-2.3z" fill="currentColor" fill-opacity="0.14"/>
-          </svg>
-          <span class="cat-name">Tools</span>
-          <span class="cat-count">{{ $toolsCount }}</span>
+        <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.8 2.4a3.2 3.2 0 0 0-3.7 4.4L2.8 11a1.4 1.4 0 1 0 2 2l4.2-4.3a3.2 3.2 0 0 0 4.4-3.7l-1.9 1.9-1.8-.4-.4-1.8 1.5-2.3z" fill="currentColor" fill-opacity="0.14"/>
+        </svg>
+        <span class="cat-copy">
+          <span class="cat-row"><span class="cat-name">Tools</span><span class="cat-count">{{ $toolsCount }}</span></span>
+          <span class="cat-desc">Small utilities that run locally in the browser.</span>
         </span>
-        <span class="cat-desc">Small utilities that run locally in the browser.</span>
+        <svg class="cat-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
       </a>
 
       <a class="cat-card" href="/lab/">
-        <span class="cat-head">
-          <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2.5h4M6.8 2.5v3.6L3.4 12a1.2 1.2 0 0 0 1 1.8h7.2a1.2 1.2 0 0 0 1-1.8L9.2 6.1V2.5" fill="currentColor" fill-opacity="0.14"/>
-            <path d="M5.2 9.8h5.6"/>
-          </svg>
-          <span class="cat-name">Lab</span>
-          <span class="cat-count">{{ $labCount }}</span>
+        <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2.5h4M6.8 2.5v3.6L3.4 12a1.2 1.2 0 0 0 1 1.8h7.2a1.2 1.2 0 0 0 1-1.8L9.2 6.1V2.5" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M5.2 9.8h5.6"/>
+        </svg>
+        <span class="cat-copy">
+          <span class="cat-row"><span class="cat-name">Lab</span><span class="cat-count">{{ $labCount }}</span></span>
+          <span class="cat-desc">Interactive canvas &amp; WebGL screensavers.</span>
         </span>
-        <span class="cat-desc">Interactive canvas &amp; WebGL screensavers.</span>
+        <svg class="cat-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
       </a>
 
       <a class="cat-card" href="/bookmarks/">
-        <span class="cat-head">
-          <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 2.5h8v11l-4-2.6-4 2.6v-11z" fill="currentColor" fill-opacity="0.14"/>
-          </svg>
-          <span class="cat-name">Bookmarks</span>
+        <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 2.5h8v11l-4-2.6-4 2.6v-11z" fill="currentColor" fill-opacity="0.14"/>
+        </svg>
+        <span class="cat-copy">
+          <span class="cat-row"><span class="cat-name">Bookmarks</span></span>
+          <span class="cat-desc">Curated links and worthwhile reading.</span>
         </span>
-        <span class="cat-desc">Curated links and worthwhile reading.</span>
+        <svg class="cat-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
       </a>
 
       <a class="cat-card" href="/archive/">
-        <span class="cat-head">
-          <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.2" y="2.8" width="11.6" height="3" rx="0.8" fill="currentColor" fill-opacity="0.18"/>
-            <path d="M3.2 5.8v7a1 1 0 0 0 1 1h7.6a1 1 0 0 0 1-1v-7" fill="currentColor" fill-opacity="0.1"/>
-            <path d="M6.5 8.8h3"/>
-          </svg>
-          <span class="cat-name">Archive</span>
+        <svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.2" y="2.8" width="11.6" height="3" rx="0.8" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M3.2 5.8v7a1 1 0 0 0 1 1h7.6a1 1 0 0 0 1-1v-7" fill="currentColor" fill-opacity="0.1"/>
+          <path d="M6.5 8.8h3"/>
+        </svg>
+        <span class="cat-copy">
+          <span class="cat-row"><span class="cat-name">Archive</span></span>
+          <span class="cat-desc">Everything on the site in chronological order.</span>
         </span>
-        <span class="cat-desc">Everything on the site in chronological order.</span>
+        <svg class="cat-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.4L7.8 6L4.2 9.6"/></svg>
       </a>
     </div>
   </section>

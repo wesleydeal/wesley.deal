@@ -353,8 +353,11 @@
     `;
     document.head.appendChild(style);
 
+    const mountTarget = document.getElementById("themes");
+    const isEmbedded = Boolean(mountTarget);
+
     const wrap = document.createElement("div");
-    wrap.className = "wd-pal-wrap";
+    wrap.className = isEmbedded ? "wd-pal-wrap wd-pal-embedded" : "wd-pal-wrap";
     wrap.innerHTML = `
       <div class="wd-pal-drawer" role="menu">
         <div class="wd-pal-head"><span>Appearance</span><span>${PALETTES.length} themes</span></div>
@@ -373,9 +376,17 @@
       </div>
       <button class="wd-pal-toggle" type="button" aria-expanded="false" aria-label="Change theme">
         <span class="wd-sw wd-pal-active-sw"></span>
+        ${isEmbedded ? '<span class="wd-pal-label">Theme</span><span class="wd-pal-current"></span>' : ""}
       </button>
     `;
-    (document.getElementById("themes") || document.body).appendChild(wrap);
+    (mountTarget || document.body).appendChild(wrap);
+
+    const currentNameEl = wrap.querySelector(".wd-pal-current");
+    function syncEmbeddedLabel(id) {
+      if (!currentNameEl) return;
+      const p = PALETTES.find(x => x.id === id) || PALETTES[0];
+      if (p) currentNameEl.textContent = p.name;
+    }
 
     const toggle = wrap.querySelector(".wd-pal-toggle");
     toggle.addEventListener("click", e => {
@@ -387,10 +398,9 @@
       btn.addEventListener("click", e => {
         e.stopPropagation();
         applyPalette(btn.dataset.id);
-        if (window.matchMedia("(max-width: 680px)").matches) {
-          wrap.classList.remove("open");
-          toggle.setAttribute("aria-expanded", "false");
-        }
+        syncEmbeddedLabel(btn.dataset.id);
+        wrap.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
       });
     });
     document.addEventListener("click", e => {
@@ -400,6 +410,7 @@
       }
     });
     applyPalette(initial);
+    syncEmbeddedLabel(initial);
   }
 
   window.WD_PALETTES = { list: PALETTES, apply: applyPalette, mount: mountSwitcher };

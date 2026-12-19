@@ -3,26 +3,39 @@
 
   const explorer = document.getElementById("explorer");
   const stage = document.getElementById("stage");
-  const menuBtn = document.getElementById("exp-menu-btn");
+  const backdrop = document.getElementById("exp-backdrop");
+  const closeBtn = document.getElementById("exp-close-btn");
   const tocWrap = document.getElementById("explorer-toc");
   const tocNav = document.getElementById("explorer-toc-nav");
   if (!explorer || !stage) return;
 
   let activeController = null;
 
-  if (menuBtn) {
-    menuBtn.addEventListener("click", () => {
-      const open = explorer.classList.toggle("is-open");
-      menuBtn.setAttribute("aria-expanded", String(open));
+  function setDrawerOpen(open) {
+    explorer.classList.toggle("is-open", open);
+    if (backdrop) backdrop.hidden = !open;
+    document.querySelectorAll("[data-menu-toggle]").forEach(btn => {
+      btn.setAttribute("aria-expanded", String(open));
     });
   }
 
   function closeMobileDrawer() {
     if (explorer.classList.contains("is-open")) {
-      explorer.classList.remove("is-open");
-      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      setDrawerOpen(false);
     }
   }
+
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-menu-toggle]")) {
+      setDrawerOpen(!explorer.classList.contains("is-open"));
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeMobileDrawer);
+  if (backdrop) backdrop.addEventListener("click", closeMobileDrawer);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeMobileDrawer();
+  });
 
   // Clicking a folder name navigates without toggling <details>
   explorer.addEventListener("click", e => {
