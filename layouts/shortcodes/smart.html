@@ -1,0 +1,31 @@
+<fieldset class="decoder">
+  <legend>48-bit decoder</legend>
+  <label>Raw value <input id="raw-counter" value="13219996990" maxlength="30" spellcheck="false"></label>
+  <button type="button" value="13219996990">Seek example</button>
+  <button type="button" value="130917967">Read example</button>
+  <output for="raw-counter">0003 | 13F9253E — 3 errors in 335,095,102 operations</output>
+</fieldset>
+<script>
+{
+  const input = document.querySelector("#raw-counter");
+  const output = document.querySelector(".decoder output");
+  function decode() {
+    const raw = input.value.trim();
+    if (!/^(0x[\da-f]+|\d+)$/i.test(raw) || Number(raw) >= 2 ** 48) {
+      output.value = "Enter 0 to 281474976710655, or prefix hexadecimal with 0x.";
+      return;
+    }
+    const hex = Number(raw).toString(16).toUpperCase().padStart(12, "0");
+    const errors = parseInt(hex.slice(0, 4), 16);
+    const total = parseInt(hex.slice(4), 16);
+    output.value = hex.slice(0, 4) + " | " + hex.slice(4) + "\n" +
+      errors.toLocaleString("en-US") + (errors === 1 ? " error in " : " errors in ") +
+      total.toLocaleString("en-US") + (total === 1 ? " operation" : " operations");
+  }
+  input.oninput = decode;
+  document.querySelectorAll(".decoder button").forEach(button => {
+    button.onclick = () => { input.value = button.value; decode(); };
+  });
+  decode();
+}
+</script>

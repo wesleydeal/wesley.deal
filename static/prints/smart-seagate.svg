@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <defs>
+  <linearGradient id="metal" x2="1" y2="1">
+   <stop stop-color="#636ca2"/><stop offset=".36" stop-color="#bac4ea"/><stop offset=".5" stop-color="#fff6d4"/><stop offset=".63" stop-color="#a6aed9"/><stop offset="1" stop-color="#484979"/>
+  </linearGradient>
+ </defs>
+ <path fill="#403398" d="M0 0H220V200H0Z"/>
+ <g transform="rotate(26 110 100)">
+  <rect x="24" y="4" width="172" height="266" rx="21" fill="#141d47" stroke="#ada4ee" stroke-width="4"/>
+  <circle cx="110" cy="91" r="78" fill="url(#metal)"/>
+  <path d="M110 91L40 58A78 78 0 0 1 63 29ZM110 91L180 124A78 78 0 0 1 157 153Z" fill="#fff4de" opacity=".65"/>
+  <g stroke="#484979" stroke-width=".65" fill="none">
+   <circle cx="110" cy="91" r="72"/><circle cx="110" cy="91" r="68"/><circle cx="110" cy="91" r="62"/>
+  </g>
+  <circle cx="110" cy="91" r="22" fill="#141d47" stroke="#fff4de" stroke-width="3"/>
+  <circle cx="110" cy="91" r="13" fill="url(#metal)"/>
+  <circle cx="110" cy="91" r="4" fill="#141d47"/>
+  <path d="M125 135L49 171L68 199L130 144Z" fill="#fff4de" stroke="#141d47" stroke-width="3"/>
+  <path d="M110 148L72 170L78 177Z" fill="#141d47"/>
+  <circle cx="56" cy="188" r="22" fill="#f67538" stroke="#141d47" stroke-width="3"/>
+  <circle cx="56" cy="188" r="9" fill="#141d47"/>
+ </g>
+</svg>

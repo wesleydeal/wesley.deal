@@ -1,0 +1,97 @@
+{{- /*
+  Article Previous / Next resolution:
+  Priority: series > section > site-wide chronological
+  - Series: ordered chronologically ascending (Part 1 -> Part 2 -> ...), or by params.series_order if present.
+  - Section: same .Section, ordered newest-first (Previous = newer, Next = older).
+  - Site-wide chronological: posts + notes + tools, ordered newest-first (Previous = newer, Next = older).
+*/ -}}
+{{- $cur := . -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- $prevScope := "" -}}
+{{- $nextScope := "" -}}
+
+{{- /* Tier 1: Series */ -}}
+{{- with .Params.series -}}
+  {{- $seriesName := . -}}
+  {{- $seriesPages := where site.RegularPages "Params.series" $seriesName -}}
+  {{- $seriesPages = $seriesPages.ByDate -}}
+  {{- if gt (len $seriesPages) 1 -}}
+    {{- range $i, $p := $seriesPages -}}
+      {{- if eq $p.RelPermalink $cur.RelPermalink -}}
+        {{- if gt $i 0 -}}
+          {{- $prev = index $seriesPages (sub $i 1) -}}
+          {{- $prevScope = printf "Series: %s" $seriesName -}}
+        {{- end -}}
+        {{- if lt (add $i 1) (len $seriesPages) -}}
+          {{- $next = index $seriesPages (add $i 1) -}}
+          {{- $nextScope = printf "Series: %s" $seriesName -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Tier 2: Section (newest-first, so index-1 is newer / Previous, index+1 is older / Next) */ -}}
+{{- if or (not $prev) (not $next) -}}
+  {{- $secPages := (where site.RegularPages "Section" $cur.Section).ByDate.Reverse -}}
+  {{- if gt (len $secPages) 1 -}}
+    {{- $secLabel := title $cur.Section -}}
+    {{- range $i, $p := $secPages -}}
+      {{- if eq $p.RelPermalink $cur.RelPermalink -}}
+        {{- if and (not $prev) (gt $i 0) -}}
+          {{- $prev = index $secPages (sub $i 1) -}}
+          {{- $prevScope = $secLabel -}}
+        {{- end -}}
+        {{- if and (not $next) (lt (add $i 1) (len $secPages)) -}}
+          {{- $next = index $secPages (add $i 1) -}}
+          {{- $nextScope = $secLabel -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Tier 3: Site-wide chronological fallback (posts, notes, tools) */ -}}
+{{- if or (not $prev) (not $next) -}}
+  {{- $allPages := (where site.RegularPages "Section" "in" (slice "posts" "notes" "tools")).ByDate.Reverse -}}
+  {{- if gt (len $allPages) 1 -}}
+    {{- range $i, $p := $allPages -}}
+      {{- if eq $p.RelPermalink $cur.RelPermalink -}}
+        {{- if and (not $prev) (gt $i 0) -}}
+          {{- $cand := index $allPages (sub $i 1) -}}
+          {{- if or (not $next) (ne $cand.RelPermalink $next.RelPermalink) -}}
+            {{- $prev = $cand -}}
+            {{- $prevScope = printf "Chronological · %s" (title $cand.Section) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if and (not $next) (lt (add $i 1) (len $allPages)) -}}
+          {{- $cand := index $allPages (add $i 1) -}}
+          {{- if or (not $prev) (ne $cand.RelPermalink $prev.RelPermalink) -}}
+            {{- $next = $cand -}}
+            {{- $nextScope = printf "Chronological · %s" (title $cand.Section) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if or $prev $next }}
+<nav class="pager" aria-label="Adjacent pages">
+  {{- with $prev }}
+  <a class="pager-link pager-prev" href="{{ .RelPermalink }}">
+    <span class="pager-meta">← Previous{{ with $prevScope }} · {{ . }}{{ end }}</span>
+    <span class="pager-title">{{ .LinkTitle }}</span>
+  </a>
+  {{- else }}
+  <span class="pager-spacer" aria-hidden="true"></span>
+  {{- end }}
+  {{- with $next }}
+  <a class="pager-link pager-next" href="{{ .RelPermalink }}">
+    <span class="pager-meta">{{ with $nextScope }}{{ . }} · {{ end }}Next →</span>
+    <span class="pager-title">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

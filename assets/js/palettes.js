@@ -375,7 +375,7 @@
         <span class="wd-sw wd-pal-active-sw"></span>
       </button>
     `;
-    document.body.appendChild(wrap);
+    (document.getElementById("themes") || document.body).appendChild(wrap);
 
     const toggle = wrap.querySelector(".wd-pal-toggle");
     toggle.addEventListener("click", e => {

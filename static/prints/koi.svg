@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+ <defs>
+  <pattern id="water" width="44" height="26" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke="#8ccdc3" stroke-width=".9">
+    <path d="M0 20Q22 -4 44 20M0 25Q22 1 44 25M0 30Q22 6 44 30M0 -1Q22 23 44 -1"/>
+   </g>
+  </pattern>
+  <g id="fish">
+   <path fill="#fff1cc" d="M65 55Q35 47 33 69Q44 73 56 72M93 69Q119 82 104 101Q90 99 79 86M65 137Q69 159 106 174Q91 173 84 166Q94 181 114 193Q61 184 65 137"/>
+   <path fill="currentColor" d="M65 153C51 112 36 77 70 39Q87 22 100 25Q112 29 104 50C92 86 63 102 65 153"/>
+   <path fill="#fff1cc" d="M67 43Q91 54 105 36Q112 25 97 25Q82 26 67 43M54 69Q66 65 69 76T92 77L79 98Q60 88 56 108Z"/>
+   <path fill="#17202a" d="M78 43Q83 37 85 43T78 43M97 47Q100 41 101 46T97 47"/>
+   <path d="M59 90Q67 65 77 60M72 84L62 105" fill="none" stroke="#17333b" stroke-width="2"/>
+  </g>
+ </defs>
+ <path fill="#00606e" d="M0 0H220V200H0Z"/>
+ <path fill="url(#water)" opacity=".38" d="M0 0H220V200H0Z"/>
+ <circle cx="110" cy="100" r="79" fill="#003846"/>
+ <circle cx="110" cy="100" r="89" fill="none" stroke="#69c7bd" stroke-width=".8"/>
+ <use href="#fish" color="#ff4724" transform="rotate(22 110 100)"/>
+ <use href="#fish" color="#ffad36" transform="rotate(202 110 100)"/>
+</svg>

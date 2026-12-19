@@ -1,0 +1,141 @@
+{{ define "main" }}
+{{- $labs := slice -}}
+{{- $koi := site.GetPage "lab/koi" -}}
+{{- if $koi }}{{- $labs = $labs | append $koi -}}{{- end -}}
+{{- range (where site.RegularPages "Section" "lab").ByDate.Reverse -}}
+  {{- if ne .RelPermalink "/lab/koi/" -}}
+    {{- $labs = $labs | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $labData := slice -}}
+{{- range $labs -}}
+  {{- $slug := path.Base .RelPermalink -}}
+  {{- $hint := "Interactive canvas experiment." -}}
+  {{- if eq $slug "koi" -}}{{- $hint = "Tap the water to feed the fish." -}}{{- end -}}
+  {{- if eq $slug "gravity-wells" -}}{{- $hint = "Orbital particle trails around drifting wells." -}}{{- end -}}
+  {{- if eq $slug "light" -}}{{- $hint = "Refracted waves and luminous caustic interference." -}}{{- end -}}
+  {{- if eq $slug "resonance" -}}{{- $hint = "Harmonic oscillators and standing wave patterns." -}}{{- end -}}
+  {{- $src := .RelPermalink -}}
+  {{- if eq $slug "koi" -}}{{- $src = printf "%s?cover=1" .RelPermalink -}}{{- end -}}
+  {{- $labData = $labData | append (dict "slug" $slug "title" .LinkTitle "url" .RelPermalink "src" $src "hint" $hint "pausable" (eq $slug "koi")) -}}
+{{- end -}}
+
+<main class="page">
+  <header class="page-head">
+    <div class="page-head-copy">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  {{- with index $labData 0 }}
+  <div class="lab-card lab-card--tall" id="lab-stage">
+    <div class="lab-viewport">
+      <iframe id="lab-frame" src="{{ .src }}" title="{{ .title }}"></iframe>
+    </div>
+    <div class="lab-bar lab-bar--card">
+      <div class="lab-nav">
+        <button type="button" class="lab-btn" id="lab-prev" aria-label="Previous lab experiment">← Prev</button>
+        <span class="lab-counter" id="lab-counter">1 / {{ len $labData }}</span>
+        <button type="button" class="lab-btn" id="lab-next" aria-label="Next lab experiment">Next →</button>
+      </div>
+      <div class="lab-info">
+        <a class="lab-title" id="lab-title" href="{{ .url }}" data-no-pjax>{{ .title }} ↗</a>
+        <span class="lab-hint" id="lab-hint">{{ .hint }}</span>
+      </div>
+      <div class="lab-actions">
+        <button type="button" class="lab-btn" id="lab-pause" {{ if not .pausable }}hidden{{ end }}>Pause</button>
+      </div>
+    </div>
+    <script type="application/json" id="lab-manifest">{{ $labData | jsonify | safeJS }}</script>
+    <script>
+    (() => {
+      const manifestEl = document.getElementById("lab-manifest");
+      if (!manifestEl) return;
+      const labs = JSON.parse(manifestEl.textContent);
+      if (!labs.length) return;
+      const frame = document.getElementById("lab-frame");
+      const titleEl = document.getElementById("lab-title");
+      const hintEl = document.getElementById("lab-hint");
+      const counterEl = document.getElementById("lab-counter");
+      const prevBtn = document.getElementById("lab-prev");
+      const nextBtn = document.getElementById("lab-next");
+      const pauseBtn = document.getElementById("lab-pause");
+      let index = 0;
+      let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function syncLab(i, pushUrl) {
+        index = (i + labs.length) % labs.length;
+        const item = labs[index];
+        if (frame.getAttribute("src") !== item.src) frame.src = item.src;
+        frame.title = item.title;
+        titleEl.textContent = item.title + " ↗";
+        titleEl.href = item.url;
+        hintEl.textContent = item.hint;
+        counterEl.textContent = (index + 1) + " / " + labs.length;
+        pauseBtn.hidden = !item.pausable;
+        if (item.pausable) pauseBtn.textContent = paused ? "Resume" : "Pause";
+        if (pushUrl) {
+          const nextUrl = "/lab/?view=" + encodeURIComponent(item.slug);
+          if (location.pathname + location.search !== nextUrl) {
+            history.replaceState({ pjax: true, url: nextUrl }, "", nextUrl);
+          }
+        }
+        if (window.WD_PJAX && window.WD_PJAX.syncTree) {
+          window.WD_PJAX.syncTree("/lab/?view=" + item.slug);
+        }
+      }
+
+      const reqSlug = new URLSearchParams(location.search).get("view");
+      if (reqSlug) {
+        const found = labs.findIndex(l => l.slug === reqSlug);
+        if (found >= 0) syncLab(found, false);
+      }
+
+      prevBtn.addEventListener("click", () => syncLab(index - 1, true));
+      nextBtn.addEventListener("click", () => syncLab(index + 1, true));
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+        try {
+          if (frame.contentWindow && typeof frame.contentWindow.setPondPaused === "function") {
+            frame.contentWindow.setPondPaused(paused);
+          }
+        } catch (_) {}
+      });
+
+      window.WD_LAB = {
+        selectSlug(slug) {
+          const found = labs.findIndex(l => l.slug === slug);
+          if (found >= 0) {
+            syncLab(found, true);
+            return true;
+          }
+          return false;
+        }
+      };
+    })();
+    </script>
+  </div>
+  {{- end }}
+
+  <ul class="index-list" style="margin-top:24px;">
+    {{- range $labs }}
+    {{- $itemArt := partial "illustration.html" . -}}
+    {{- $slug := path.Base .RelPermalink -}}
+    <li class="index-row{{ if $itemArt }} has-art{{ end }}">
+      <a href="/lab/?view={{ $slug }}" data-lab-slug="{{ $slug }}">
+        {{- with $itemArt }}
+        <span class="index-thumb"><img src="/{{ . }}" alt="" width="55" height="50" loading="lazy"></span>
+        {{- end }}
+        <span class="index-text">
+          <span class="index-title">{{ .Title }}</span>
+          <span class="index-sec">lab/{{ $slug }}</span>
+        </span>
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>{{ end }}
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</main>
+{{ end }}
