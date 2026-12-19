@@ -1,30 +1,33 @@
 +++
 title = "Reading Seagate’s 48-bit SMART counters"
 date = 2017-09-17
-subtitle = "From the sdx1.net archive, with a working decoder"
+updated = 2026-12-19
+subtitle = "how I accidentally became salesman of the month"
 +++
 
-I once pronounced a string of hard drives defective at the computer shop where I worked. The disk utility said one of them had logged **13,219,996,990** seek errors. Business was good for SSD upgrades.
+When I was 16, I worked at a computer shop. My standard diagnostics kit for slow computers included using a disk health utility based on `smartctl`, which very frequently identified Seagate hard drives as failing. I saw dozens of systems with seek error counts in the millions. On this basis, we sold quite a few SSD upgrades.
 
-The number was right. I’d read it wrong.
+My coworkers soon adopted this practice as well. We joked about how awful these Seagate drives in particular were, that they were all on the verge of failure when a customer walked in.
 
-## One number, two counters
+Months into this job, I discovered that this basis was false[^1]. Seagate uses the read and seek error rate fields to store two separate values, and the tools had been reading them as a single decimal number.
 
-On the Seagate drives I was looking at, the raw value for attribute 7 packed two numbers into 48 bits. The upper 16 bits counted seek errors. The lower 32 counted seeks. The same trick worked for the raw read error rate in attribute 1.
+## Interpreting raw read and seek error rates
 
-Try the two numbers from my original article, or paste a decimal or hexadecimal value.
+Most Seagate drives pack the values as such: the upper (first) 16 bits of the field store the number of errors and the lower 32 bits store the number of events.
+
+If you have a (misinterpreted) decimal value for one of these fields, you can paste it below to see its translation.
 
 {{< smart >}}
 
-## Why hexadecimal helps
+Alternatively, you can read the values as hexadecimal and use only the first four digits to count the number of errors.
 
-Each hexadecimal digit represents four bits. Write the number with leading zeroes until you have twelve digits. Split after the fourth.
+## Does it matter?
 
-For my drive, that gave me `0003` and `13F9253E`. Three errors in 335,095,102 seeks. Quite a difference.
-
-This decoding depends on the drive’s firmware. Check how your model encodes the attribute before using the result. A single counter can’t tell you whether a disk is healthy.
+Probably not today. You're better off in most cases trusting the drive's overall self-reported SMART status rather than trying to interpret each parameter yourself. And if you're doing anything latency sensitive off of a mechanical drive... don't.
 
 ## Further reading
 
 - [The explanation by fzabkar that helped me figure this out](https://web.archive.org/web/20211208195204/http://www.users.on.net/~fzabkar/HDD/Seagate_SER_RRER_HEC.html)
 - [Stjepan Groš on Seagate SMART values](https://sgros.blogspot.com/2013/01/seagate-disk-smart-values.html)
+
+[^1]: though I posit that the SSD upgrades were still warranted given that the initial complaint was poor performance
