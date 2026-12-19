@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <defs>
-  <pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-   <path stroke="#77b895" stroke-width="2" d="M1 0V8"/>
-  </pattern>
-  <path id="key" fill-rule="evenodd" d="M-26 -8A31 31 0 1 1 -26 8H-125V-16H-112V-6H-102V-18H-89V-8ZM6 0A9 9 0 1 0 24 0A9 9 0 1 0 6 0"/>
- </defs>
- <path fill="#084339" d="M0 0H220V200H0Z"/>
- <circle cx="110" cy="100" r="92" fill="url(#p)"/>
- <g transform="translate(110 100) rotate(-43)">
-  <use href="#key" fill="#ffd259" x="49" y="-38"/>
-  <use href="#key" fill="#ffefd0" x="67" y="37" transform="rotate(180 12 37)"/>
-  <path d="M-70 -40H10M-17 40H65" stroke="#084339" stroke-width="2"/>
+ <path fill="#f36646" d="M0 0H220V200H0Z"/>
+ <g transform="rotate(-22 110 100)">
+  <rect x="31" y="28" width="120" height="120" rx="21" fill="#792544"/>
+  <rect x="26" y="19" width="120" height="120" rx="21" fill="#fff1cf"/>
+  <circle cx="53" cy="46" r="11" fill="#792544"/>
+  <circle cx="119" cy="46" r="11" fill="#792544"/>
+  <circle cx="86" cy="79" r="11" fill="#792544"/>
+  <circle cx="53" cy="112" r="11" fill="#792544"/>
+  <circle cx="119" cy="112" r="11" fill="#792544"/>
+  <circle cx="146" cy="140" r="50" fill="#131822"/>
+  <circle cx="146" cy="140" r="39" fill="#ffcc4b"/>
+  <circle cx="146" cy="131" r="13" fill="#131822"/>
+  <path fill="#131822" d="M140 136H152L159 163H133Z"/>
  </g>
 </svg>

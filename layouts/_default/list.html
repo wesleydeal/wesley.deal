@@ -17,11 +17,8 @@
   <ul class="index-list">
     {{- range .Pages.ByDate.Reverse }}
     {{- $itemArt := partial "illustration.html" . -}}
-    {{- $isLab := eq .Section "lab" -}}
-    {{- $href := .RelPermalink -}}
-    {{- if $isLab -}}{{- $href = printf "/lab/?view=%s" (path.Base .RelPermalink) -}}{{- end -}}
     <li class="index-row{{ if $itemArt }} has-art{{ end }}">
-      <a href="{{ $href }}" {{ if $isLab }}data-lab-slug="{{ path.Base .RelPermalink }}"{{ end }}>
+      <a href="{{ .RelPermalink }}">
         {{- with $itemArt }}
         <span class="index-thumb"><img src="/{{ . }}" alt="" width="66" height="60" loading="lazy"></span>
         {{- end }}

@@ -69,14 +69,9 @@
           </summary>
           <ul class="tree-children">
             {{- range $pages.ByDate.Reverse }}
-            {{- $isLab := eq $sec.key "lab" -}}
             {{- $slug := path.Base .RelPermalink -}}
-            {{- $href := .RelPermalink -}}
-            {{- if $isLab -}}
-              {{- $href = printf "/lab/?view=%s" $slug -}}
-            {{- end }}
             <li>
-              <a class="tree-file" href="{{ $href }}" title="{{ .Title }}" data-tree-url="{{ $href }}" {{ if $isLab }}data-lab-slug="{{ $slug }}"{{ end }} {{ if eq $cur.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>
+              <a class="tree-file" href="{{ .RelPermalink }}" title="{{ .Title }}" data-tree-url="{{ .RelPermalink }}" {{ if eq $cur.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>
                 <span class="tree-slug">{{ $slug }}</span>
               </a>
             </li>

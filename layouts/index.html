@@ -15,14 +15,10 @@
 {{- $labData := slice -}}
 {{- range $labs -}}
   {{- $slug := path.Base .RelPermalink -}}
-  {{- $hint := "Interactive canvas experiment." -}}
-  {{- if eq $slug "koi" -}}{{- $hint = "Tap the water to feed the fish." -}}{{- end -}}
-  {{- if eq $slug "gravity-wells" -}}{{- $hint = "Orbital particle trails around drifting wells." -}}{{- end -}}
-  {{- if eq $slug "light" -}}{{- $hint = "Refracted waves and luminous caustic interference." -}}{{- end -}}
-  {{- if eq $slug "resonance" -}}{{- $hint = "Harmonic oscillators and standing wave patterns." -}}{{- end -}}
-  {{- $src := .RelPermalink -}}
-  {{- if eq $slug "koi" -}}{{- $src = printf "%s?cover=1" .RelPermalink -}}{{- end -}}
-  {{- $labData = $labData | append (dict "slug" $slug "title" .LinkTitle "url" .RelPermalink "src" $src "hint" $hint "pausable" (eq $slug "koi")) -}}
+  {{- $hint := .Params.hint | default "Interactive canvas experiment." -}}
+  {{- $src := .Params.demo | default (printf "/lab/%s/full.html" $slug) -}}
+  {{- $full := .Params.full_url | default (printf "/lab/%s/full.html" $slug) -}}
+  {{- $labData = $labData | append (dict "slug" $slug "title" .LinkTitle "url" .RelPermalink "full" $full "src" $src "hint" $hint "pausable" (eq .Params.pausable true)) -}}
 {{- end -}}
 
 <main class="page home-page">
@@ -189,12 +185,9 @@
     <ul class="index-list">
       {{- range $recent }}
       {{- $itemArt := partial "illustration.html" . -}}
-      {{- $isLab := eq .Section "lab" -}}
       {{- $slug := path.Base .RelPermalink -}}
-      {{- $href := .RelPermalink -}}
-      {{- if $isLab -}}{{- $href = printf "/lab/?view=%s" $slug -}}{{- end -}}
       <li class="index-row{{ if $itemArt }} has-art{{ end }}">
-        <a href="{{ $href }}" {{ if $isLab }}data-lab-slug="{{ $slug }}"{{ end }}>
+        <a href="{{ .RelPermalink }}">
           {{- with $itemArt }}
           <span class="index-thumb"><img src="/{{ . }}" alt="" width="55" height="50" loading="lazy"></span>
           {{- end }}
@@ -226,11 +219,12 @@
           <button type="button" class="lab-btn" id="lab-next" aria-label="Next lab experiment">Next →</button>
         </div>
         <div class="lab-info">
-          <a class="lab-title" id="lab-title" href="{{ .url }}" data-no-pjax>{{ .title }} ↗</a>
+          <a class="lab-title" id="lab-title" href="{{ .url }}">{{ .title }} →</a>
           <span class="lab-hint" id="lab-hint">{{ .hint }}</span>
         </div>
         <div class="lab-actions">
           <button type="button" class="lab-btn" id="lab-pause" {{ if not .pausable }}hidden{{ end }}>Pause</button>
+          <a class="lab-btn" id="lab-full" href="{{ .full }}" data-no-pjax>Full screen ↗</a>
         </div>
       </div>
       <script type="application/json" id="lab-manifest">{{ $labData | jsonify | safeJS }}</script>
@@ -247,6 +241,7 @@
         const prevBtn = document.getElementById("lab-prev");
         const nextBtn = document.getElementById("lab-next");
         const pauseBtn = document.getElementById("lab-pause");
+        const fullBtn = document.getElementById("lab-full");
         let index = 0;
         let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -255,8 +250,9 @@
           const item = labs[index];
           if (frame.getAttribute("src") !== item.src) frame.src = item.src;
           frame.title = item.title;
-          titleEl.textContent = item.title + " ↗";
+          titleEl.textContent = item.title + " →";
           titleEl.href = item.url;
+          fullBtn.href = item.full;
           hintEl.textContent = item.hint;
           counterEl.textContent = (index + 1) + " / " + labs.length;
           pauseBtn.hidden = !item.pausable;
