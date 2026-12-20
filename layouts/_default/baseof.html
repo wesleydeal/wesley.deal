@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}Wesley Deal — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+<title>{{ if eq .Type "resume" }}{{ .Title }}{{ else if .IsHome }}Wesley Deal — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
 {{ partial "favicon.html" . }}
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,8 +12,9 @@
 {{ range .AlternativeOutputFormats -}}
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
 {{ end -}}
+{{ if eq .Type "resume" }}{{ partial "resume-head.html" . }}{{ end }}
 </head>
-<body>
+<body{{ if eq .Type "resume" }} class="resume-page"{{ end }}>
 <a class="skip-link" href="#stage">Skip to content</a>
 {{ partial "icons.html" . }}
 <div class="pjax-bar" id="pjax-bar" aria-hidden="true"></div>
@@ -31,5 +32,9 @@
 <script>WD_PALETTES.mount("{{ .Params.palette | default .Site.Params.defaultPalette }}");</script>
 {{ $pjax := resources.Get "js/pjax.js" | minify | fingerprint }}
 <script src="{{ $pjax.RelPermalink }}" integrity="{{ $pjax.Data.Integrity }}" defer></script>
+{{ if eq .Type "resume" }}
+  {{ $resume := resources.Get "js/resume.js" | minify | fingerprint }}
+  <script src="{{ $resume.RelPermalink }}" integrity="{{ $resume.Data.Integrity }}" defer></script>
+{{ end }}
 </body>
 </html>

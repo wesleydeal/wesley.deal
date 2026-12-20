@@ -1,0 +1,24 @@
+{{- $r := hugo.Data.resume -}}
+{{- $default := $r.default_variant | default "general" -}}
+{{- $allIds := slice -}}
+{{- range $r.variants }}{{ $allIds = $allIds | append .id }}{{ end -}}
+{{- if not .Params.listed }}
+<meta name="robots" content="noindex">
+{{- end }}
+<script>document.documentElement.classList.add("has-js");</script>
+{{- if .Params.isDefault }}
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var v = q.get("variant");
+  var known = {{ $allIds | jsonify | safeJS }};
+  if (v && v !== {{ $default | jsonify | safeJS }} && known.indexOf(v) !== -1) {
+    q.delete("variant");
+    var qs = q.toString();
+    location.replace("/resume/" + encodeURIComponent(v) + "/" + (qs ? "?" + qs : ""));
+  }
+})();
+</script>
+{{- end }}
+{{ $styles := resources.Get "css/resume.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">

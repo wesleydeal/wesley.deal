@@ -3,47 +3,8 @@
 {{- $default := $r.default_variant | default "general" -}}
 {{- $listed := where $r.variants "listed" true -}}
 {{- $isListed := .Params.listed | default false -}}
-{{- $allIds := slice -}}
-{{- range $r.variants }}{{ $allIds = $allIds | append .id }}{{ end -}}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }}</title>
-{{- if not $isListed }}
-<meta name="robots" content="noindex">
-{{- end }}
-{{ partial "favicon.html" . }}
-<link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("has-js");</script>
-{{- if .Params.isDefault }}
-<script>
-(function(){
-  var q = new URLSearchParams(location.search);
-  var v = q.get("variant");
-  var known = {{ $allIds | jsonify | safeJS }};
-  if (v && v !== {{ $default | jsonify | safeJS }} && known.indexOf(v) !== -1) {
-    q.delete("variant");
-    var qs = q.toString();
-    location.replace("/resume/" + encodeURIComponent(v) + "/" + (qs ? "?" + qs : ""));
-  }
-})();
-</script>
-{{- end }}
-{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/resume.css") | resources.Concat "css/resume.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
-</head>
-<body>
-
-<a class="home-corner" href="/" title="Back to wesley.deal">
-  <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M11.8 11.8L4.2 4.2M4.2 10.2V4.2H10.2"/>
-  </svg>
-  <span>Home</span>
-</a>
-
+<div class="resume-view">
+<div class="resume-document">
 <div class="sheet-wrap">
   {{- if and $isListed (gt (len $listed) 1) }}
   <nav class="res-tabs" aria-label="Resume variants">
@@ -192,6 +153,7 @@
     </footer>
   </main>
 </div>
+</div>
 
 <div class="tool-dock js-only" role="toolbar" aria-label="Resume tools">
   <div class="td-zoom" role="group" aria-label="Zoom">
@@ -269,10 +231,4 @@
   </button>
 </div>
 
-{{ $palettes := resources.Get "js/palettes.js" | minify | fingerprint }}
-<script src="{{ $palettes.RelPermalink }}" integrity="{{ $palettes.Data.Integrity }}"></script>
-<script>WD_PALETTES.mount("{{ .Site.Params.defaultPalette }}");</script>
-{{ $resume := resources.Get "js/resume.js" | minify | fingerprint }}
-<script src="{{ $resume.RelPermalink }}" integrity="{{ $resume.Data.Integrity }}"></script>
-</body>
-</html>
+</div>

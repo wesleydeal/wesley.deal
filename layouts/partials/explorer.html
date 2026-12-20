@@ -15,7 +15,7 @@
 
   <div class="exp-body" id="exp-body">
     <div class="exp-section-label">Explorer</div>
-    <nav class="tree" aria-label="Site tree">
+    <nav class="tree" aria-label="Site navigation">
       <a class="tree-file tree-root" href="/" data-tree-url="/" {{ if $cur.IsHome }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-home"/></svg>
         <span class="tree-title">home</span>
@@ -31,7 +31,6 @@
             <span class="tree-chev" aria-hidden="true"><svg width="10" height="10"><use href="#ico-chev"/></svg></span>
             <svg class="t-ico" aria-hidden="true"><use href="#ico-{{ $sec }}"/></svg>
             <a class="tree-folder-link" href="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" data-tree-url="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" {{ if and $cur.IsSection (eq $cur.Section $sec) }}aria-current="page"{{ end }}>{{ $sec }}</a>
-            <span class="tree-count">{{ len $pages }}</span>
           </summary>
           <ul class="tree-children">
             {{- range $pages.ByDate.Reverse }}
@@ -49,9 +48,13 @@
 
       <div class="tree-divider" aria-hidden="true"></div>
 
-      <a class="tree-file" href="/resume/" data-no-pjax>
+      <a class="tree-file{{ if and (eq $cur.Type "resume") (not $cur.Params.isDefault) }} is-active{{ end }}" href="/resume/" data-no-pjax {{ if $cur.Params.isDefault }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-resume"/></svg>
         <span class="tree-title">resume</span>
+      </a>
+      <a class="tree-file" href="/ideas/" data-tree-url="/ideas/" {{ if eq $cur.RelPermalink "/ideas/" }}aria-current="page"{{ end }}>
+        <svg class="t-ico" aria-hidden="true"><use href="#ico-ideas"/></svg>
+        <span class="tree-title">ideas</span>
       </a>
       <a class="tree-file" href="/bookmarks/" data-tree-url="/bookmarks/" {{ if $isBookmarks }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-bookmarks"/></svg>

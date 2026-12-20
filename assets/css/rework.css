@@ -182,6 +182,7 @@ body {
 }
 
 .tree-file[aria-current="page"],
+.tree-file.is-active,
 .tree-folder-row.is-active {
   background: var(--accent);
   color: var(--hover-ink);
@@ -189,9 +190,9 @@ body {
 }
 
 .tree-file[aria-current="page"] .t-ico,
+.tree-file.is-active .t-ico,
 .tree-folder-row.is-active .t-ico,
 .tree-folder-row.is-active .tree-chev,
-.tree-folder-row.is-active .tree-count,
 .tree-folder-row.is-active .tree-folder-link {
   color: var(--hover-ink);
 }
@@ -254,13 +255,6 @@ body {
 
 .tree-folder-row:not(.is-active) .tree-folder-link:hover {
   color: var(--accent);
-}
-
-.tree-count {
-  margin-left: auto;
-  font-size: 11.5px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .tree-children {

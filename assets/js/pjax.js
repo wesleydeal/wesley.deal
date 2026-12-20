@@ -208,7 +208,7 @@
   }
 
   function isPjaxEligible(link) {
-    if (!link) return false;
+    if (!link || document.body.classList.contains("resume-page")) return false;
     if (link.hasAttribute("data-no-pjax") || link.hasAttribute("download")) return false;
     const target = link.getAttribute("target");
     if (target && target !== "_self") return false;
@@ -218,7 +218,7 @@
 
     const url = new URL(href, location.href);
     if (url.origin !== location.origin) return false;
-    if (url.pathname.startsWith("/resume")) return false;
+    if (/^\/resume(?:\/|$)/.test(url.pathname)) return false;
     if (url.pathname.endsWith(".xml") || url.pathname.endsWith(".pdf") || url.pathname.endsWith(".html")) return false;
     return true;
   }

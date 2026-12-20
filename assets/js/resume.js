@@ -1,19 +1,18 @@
 (function () {
   const root = document.documentElement;
   const sheet = document.getElementById("resume-sheet");
+  const resumeView = document.querySelector(".resume-view");
   const guides = document.getElementById("page-guides");
   const pageCountEl = document.getElementById("td-page-count");
 
   const SHEET_PX = 8.5 * 96;
   function computeFitZoom() {
-    if (window.innerWidth <= 8.8 * 96) return 1.0;
-    const target = (window.innerWidth - 64) / SHEET_PX;
-    const clamped = Math.max(0.95, Math.min(1.3, target));
-    return Math.round(clamped * 20) / 20;
+    const target = (resumeView.clientWidth - 32) / SHEET_PX;
+    return Math.min(1.3, Math.floor(target * 20) / 20);
   }
 
-  let defaultZoom = computeFitZoom();
-  let zoom = defaultZoom;
+  let zoom;
+  let fitZoom = true;
 
   const zoomVal = document.getElementById("rb-zoom-reset");
   const zoomIn = document.getElementById("rb-zoom-in");
@@ -26,12 +25,22 @@
     if (zoomVal) zoomVal.textContent = Math.round(zoom * 100) + "%";
   }
 
-  if (zoomVal) setZoom(defaultZoom);
-  if (zoomIn) zoomIn.addEventListener("click", () => setZoom(zoom + 0.05));
-  if (zoomOut) zoomOut.addEventListener("click", () => setZoom(zoom - 0.05));
-  if (zoomVal) zoomVal.addEventListener("click", () => {
-    defaultZoom = computeFitZoom();
-    setZoom(defaultZoom);
+  function adjustZoom(amount) {
+    fitZoom = false;
+    setZoom(zoom + amount);
+  }
+
+  function resetZoom() {
+    fitZoom = true;
+    setZoom(computeFitZoom());
+  }
+
+  resetZoom();
+  zoomIn.addEventListener("click", () => adjustZoom(0.05));
+  zoomOut.addEventListener("click", () => adjustZoom(-0.05));
+  zoomVal.addEventListener("click", resetZoom);
+  window.addEventListener("resize", () => {
+    if (fitZoom) resetZoom();
   });
   if (printBtn) printBtn.addEventListener("click", () => window.print());
 
