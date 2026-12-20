@@ -1,34 +1,384 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <defs>
-  <pattern id="dp-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-   <path d="M22 0H0V22" fill="none" stroke="#d8be8a" stroke-width=".8"/>
-  </pattern>
- </defs>
- <path fill="#f4dfad" d="M-460 0H680V200H-460Z"/>
- <path fill="url(#dp-grid)" d="M-460 0H680V200H-460Z"/>
- <!-- Architectural guide lines & precision arc -->
- <g fill="none" stroke="#a8865e" stroke-width="1">
-  <path d="M25 0V200M110 0V200M195 0V200M-460 85H680M-460 168H680"/>
-  <path d="M62 128A54 54 0 0 1 158 128" stroke-dasharray="3 3"/>
- </g>
- <!-- Red sphere (left weight) with subtle shadow crescent & inner ring -->
- <circle cx="58" cy="51" r="33" fill="#e64327"/>
- <path fill="#be2d18" d="M58 18A33 33 0 0 1 78 77A28 28 0 0 0 58 18Z"/>
- <circle cx="58" cy="51" r="24" fill="none" stroke="#f9d89c" stroke-width="1.2" opacity=".65"/>
- <!-- Split-tone blue pyramid (right weight) -->
- <path fill="#11467f" d="M126 84L161 16V84Z"/>
- <path fill="#1f69ad" d="M161 16L196 84H161Z"/>
- <path fill="none" stroke="#f4dfad" stroke-width="1" d="M161 16V84"/>
- <!-- Balance beam & triangular fulcrum base -->
- <rect x="22" y="79" width="176" height="12" rx="2" fill="#161c28"/>
- <circle cx="29" cy="85" r="2.6" fill="#ffcc4b"/>
- <circle cx="191" cy="85" r="2.6" fill="#ffcc4b"/>
- <path fill="#161c28" d="M110 91L66 168H154Z"/>
- <path fill="#273144" d="M110 91L154 168H110Z"/>
- <!-- Brass pivot & center medallion -->
- <circle cx="110" cy="85" r="7" fill="#ffcc4b" stroke="#161c28" stroke-width="2"/>
- <circle cx="110" cy="138" r="14" fill="#ffcc4b"/>
- <circle cx="110" cy="138" r="6" fill="#161c28"/>
- <!-- Ground bar -->
- <rect x="50" y="168" width="120" height="6" rx="2" fill="#161c28"/>
+  <defs>
+    <!-- Subtle fibrous cotton cyanotype paper grain -->
+    <filter id="dp-paper-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78 0.72" numOctaves="3" seed="27" result="noise"/>
+      <feColorMatrix type="matrix" in="noise" result="mono" values="0.33 0.33 0.33 0 0                 0.33 0.33 0.33 0 0                 0.33 0.33 0.33 0 0                 0    0    0    1 0"/>
+      <feComponentTransfer in="mono" result="soft">
+        <feFuncR type="linear" slope="0.22" intercept="0.39"/>
+        <feFuncG type="linear" slope="0.24" intercept="0.39"/>
+        <feFuncB type="linear" slope="0.28" intercept="0.41"/>
+        <feFuncA type="linear" slope="0" intercept="0.22"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="soft" result="blended"/>
+      <feComposite in="blended" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <!-- Soft shadows -->
+    <filter id="dp-shadow-sheet" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur stdDeviation="5.2"/>
+    </filter>
+    <filter id="dp-shadow-curl" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.4"/>
+    </filter>
+    <filter id="dp-shadow-compass" x="-30%" y="-25%" width="165%" height="160%">
+      <feGaussianBlur stdDeviation="3.8"/>
+    </filter>
+    <filter id="dp-shadow-tip" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="dp-arc-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="0.9" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Cyanotype blueprint paper base -->
+    <linearGradient id="dp-bp-grad" x1="0.06" y1="0.04" x2="0.92" y2="0.96">
+      <stop offset="0" stop-color="#2c78c4"/>
+      <stop offset="0.32" stop-color="#1e61a6"/>
+      <stop offset="0.68" stop-color="#13457e"/>
+      <stop offset="1" stop-color="#0b2d56"/>
+    </linearGradient>
+    <!-- Soft diagonal satin sheen on blueprint -->
+    <radialGradient id="dp-bp-sheen" cx="0.22" cy="0.16" r="0.72">
+      <stop offset="0" stop-color="#9ad8ff" stop-opacity="0.28"/>
+      <stop offset="0.48" stop-color="#4ea0e8" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#092140" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Crease shadow approaching curled corner -->
+    <linearGradient id="dp-curl-crease" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071e38" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#071e38" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#041224" stop-opacity="0.58"/>
+    </linearGradient>
+    <!-- Matte white underside of curled paper corner -->
+    <linearGradient id="dp-curl-back" x1="0.15" y1="0.15" x2="0.9" y2="0.85">
+      <stop offset="0" stop-color="#b8cde0"/>
+      <stop offset="0.28" stop-color="#e8eff5"/>
+      <stop offset="0.62" stop-color="#ffffff"/>
+      <stop offset="0.88" stop-color="#d8e3ec"/>
+      <stop offset="1" stop-color="#9ab0c4"/>
+    </linearGradient>
+    <!-- Brushed stainless steel gradients for compass -->
+    <linearGradient id="dp-steel-left" x1="0" y1="0" x2="1" y2="0.1">
+      <stop offset="0" stop-color="#f7fbff"/>
+      <stop offset="0.26" stop-color="#dce4ee"/>
+      <stop offset="0.52" stop-color="#93a0b0"/>
+      <stop offset="0.78" stop-color="#586474"/>
+      <stop offset="1" stop-color="#37414e"/>
+    </linearGradient>
+    <linearGradient id="dp-steel-right" x1="0" y1="0" x2="1" y2="0.1">
+      <stop offset="0" stop-color="#e9f0f8"/>
+      <stop offset="0.28" stop-color="#bcc8d6"/>
+      <stop offset="0.58" stop-color="#768393"/>
+      <stop offset="0.84" stop-color="#485362"/>
+      <stop offset="1" stop-color="#2c3542"/>
+    </linearGradient>
+    <linearGradient id="dp-steel-bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#cfd8e3"/>
+      <stop offset="1" stop-color="#606c7c"/>
+    </linearGradient>
+    <linearGradient id="dp-handle-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4d5766"/>
+      <stop offset="0.2" stop-color="#eef4fb"/>
+      <stop offset="0.4" stop-color="#c3cedb"/>
+      <stop offset="0.65" stop-color="#6e7a8a"/>
+      <stop offset="0.86" stop-color="#b8c4d2"/>
+      <stop offset="1" stop-color="#3e4754"/>
+    </linearGradient>
+    <radialGradient id="dp-head-grad" cx="0.34" cy="0.28" r="0.76">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.28" stop-color="#e1e8f0"/>
+      <stop offset="0.64" stop-color="#8b97a6"/>
+      <stop offset="1" stop-color="#3e4857"/>
+    </radialGradient>
+    <linearGradient id="dp-needle-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.38" stop-color="#ced7e2"/>
+      <stop offset="0.72" stop-color="#5d6878"/>
+      <stop offset="1" stop-color="#2a323e"/>
+    </linearGradient>
+    <!-- Warm machined brass / gold gradients -->
+    <linearGradient id="dp-brass-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e4409"/>
+      <stop offset="0.22" stop-color="#e8bd54"/>
+      <stop offset="0.42" stop-color="#fff4b5"/>
+      <stop offset="0.62" stop-color="#c78b1f"/>
+      <stop offset="0.84" stop-color="#e6b952"/>
+      <stop offset="1" stop-color="#5e3807"/>
+    </linearGradient>
+    <linearGradient id="dp-brass-vert" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5ba"/>
+      <stop offset="0.3" stop-color="#f0c354"/>
+      <stop offset="0.68" stop-color="#b57816"/>
+      <stop offset="1" stop-color="#663d08"/>
+    </linearGradient>
+    <radialGradient id="dp-screw-brass" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#fff9cf"/>
+      <stop offset="0.32" stop-color="#f4cb5c"/>
+      <stop offset="0.7" stop-color="#b57917"/>
+      <stop offset="1" stop-color="#5e3806"/>
+    </radialGradient>
+    <!-- Drafting pencil lacquer body (classic turquoise/teal or warm amber cedar? Warm crimson-amber pops brilliantly against blueprint!) -->
+    <linearGradient id="dp-pencil-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f28d52"/>
+      <stop offset="0.32" stop-color="#d95f26"/>
+      <stop offset="0.68" stop-color="#9e3811"/>
+      <stop offset="1" stop-color="#5e1d08"/>
+    </linearGradient>
+    <linearGradient id="dp-pencil-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f9e4c2"/>
+      <stop offset="0.45" stop-color="#dfb886"/>
+      <stop offset="1" stop-color="#9a6e42"/>
+    </linearGradient>
+    <!-- Blueprint main sheet clip path -->
+    <clipPath id="dp-bp-clip">
+      <path d="M29 58 L181 40 C184 39.7 186.5 41.8 186.8 44.8 L194 128 C191 135 178 156 151 171 L31 176 C27.8 176.1 25.5 173.8 25.3 170.5 L24.5 63.5 C24.5 60.5 26.5 58.3 29 58 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Soft grounded shadow beneath blueprint sheet -->
+  <path d="M31 64 L183 46 L197 134 L154 176 L33 181 Z" fill="#081221" opacity="0.34" filter="url(#dp-shadow-sheet)"/>
+  <!-- Extra deeper shadow beneath lifted bottom-right corner curl -->
+  <path d="M150 172 C164 166 184 150 195 130 L198 148 C186 164 168 176 151 176 Z" fill="#050d1a" opacity="0.42" filter="url(#dp-shadow-curl)"/>
+  <!-- Cyanotype blueprint sheet -->
+  <g clip-path="url(#dp-bp-clip)">
+    <!-- Rich Prussian blue base -->
+    <path d="M22 36 L202 36 L202 182 L22 182 Z" fill="url(#dp-bp-grad)"/>
+    <!-- Cotton paper texture overlay -->
+    <path d="M22 36 L202 36 L202 182 L22 182 Z" fill="url(#dp-bp-grad)" filter="url(#dp-paper-grain)" opacity="0.72"/>
+    <!-- Subtle upper-left lighting sheen -->
+    <path d="M22 36 L202 36 L202 182 L22 182 Z" fill="url(#dp-bp-sheen)"/>
+    <!-- Perspective architectural drafting grid lines -->
+    <g stroke="#a8dcff" fill="none" opacity="0.22" stroke-width="0.6">
+      <!-- Vertical perspective grid -->
+      <path d="M40 57 L40 176"/>
+      <path d="M56 55 L56 175"/>
+      <path d="M72 53 L73 174"/>
+      <path d="M88 51 L90 174"/>
+      <path d="M104 49 L107 173"/>
+      <path d="M120 47 L124 172"/>
+      <path d="M136 45 L141 172"/>
+      <path d="M152 43 L158 171"/>
+      <path d="M168 41 L175 170"/>
+      <!-- Horizontal perspective grid -->
+      <path d="M24 72 L188 55"/>
+      <path d="M24 88 L190 73"/>
+      <path d="M24 104 L191 91"/>
+      <path d="M25 120 L193 109"/>
+      <path d="M25 136 L195 127"/>
+      <path d="M25 152 L195 145"/>
+      <path d="M26 168 L195 163"/>
+    </g>
+    <!-- Stronger major drafting grid lines -->
+    <g stroke="#c7ecff" fill="none" opacity="0.28" stroke-width="0.85">
+      <path d="M56 55 L56 175"/>
+      <path d="M88 51 L90 174"/>
+      <path d="M120 47 L124 172"/>
+      <path d="M152 43 L158 171"/>
+      <path d="M24 88 L190 73"/>
+      <path d="M25 120 L193 109"/>
+      <path d="M25 152 L195 145"/>
+    </g>
+    <!-- Blueprint technical border frame + ruler tick marks -->
+    <path d="M31 62 L179 45.5 L186 162 L33 169 Z" fill="none" stroke="#dff3ff" stroke-width="1.1" opacity="0.72"/>
+    <path d="M33.5 64.5 L176.5 48.5 L183 159.5 L35.5 166.5 Z" fill="none" stroke="#a6dbff" stroke-width="0.55" opacity="0.45"/>
+    <!-- Minimal technical ticks along left edge -->
+    <g stroke="#d5f0ff" stroke-width="0.7" opacity="0.58">
+      <path d="M31 74 L35.5 73.5"/>
+      <path d="M31 90 L35.5 89.5"/>
+      <path d="M31.5 106 L36 105.5"/>
+      <path d="M32 122 L36.5 121.5"/>
+      <path d="M32.5 138 L37 137.5"/>
+      <path d="M33 154 L37.5 153.5"/>
+    </g>
+    <!-- Architectural golden-proportion & construction lines on blueprint -->
+    <g fill="none" stroke="#e4f5ff">
+      <!-- Outer construction crosshair passing through needle anchor (84, 128) -->
+      <path d="M36 131.5 L168 117.5" stroke-width="0.75" stroke-dasharray="4 2.5" opacity="0.55"/>
+      <path d="M77 62 L89 162" stroke-width="0.75" stroke-dasharray="4 2.5" opacity="0.55"/>
+      <!-- Diagonal golden tangent guideline -->
+      <path d="M38 158 L164 60" stroke-width="0.65" stroke-dasharray="2.5 2.5" opacity="0.4"/>
+      <!-- Faint inner concentric reference ellipse -->
+      <ellipse cx="84" cy="128" rx="34" ry="25" transform="rotate(-7.5 84 128)" stroke-width="0.75" stroke-dasharray="3 2.5" opacity="0.48"/>
+      <!-- Faint full guide ellipse (the circle being drawn) -->
+      <ellipse cx="84" cy="128" rx="68.5" ry="49" transform="rotate(-7.5 84 128)" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.34"/>
+      <!-- Small center registration target under the compass needle -->
+      <circle cx="84" cy="128" r="5.5" stroke-width="0.9" opacity="0.8"/>
+      <path d="M76 128.8 L92 127.2 M83.2 121 L84.8 135" stroke-width="0.85" opacity="0.85"/>
+    </g>
+    <!-- Crisp luminous freshly-drafted solid compass arc sweeping directly into pencil tip (152.5, 118.2) -->
+    <path d="M38 92.5 A68.5 49 -7.5 0 1 151.8 118.4" fill="none" stroke="#ffffff" stroke-width="2.15" stroke-linecap="round" opacity="0.95" filter="url(#dp-arc-glow)"/>
+    <!-- Tiny crisp corner title block marks matching blueprint perspective -->
+    <g stroke="#d3eeff" fill="none" opacity="0.56" stroke-width="0.72">
+      <path d="M40 153 L68 151.6 L68.8 162.8 L40.6 164.2 Z"/>
+      <path d="M40.3 157.8 L68.4 156.4"/>
+      <path d="M51 152.4 L51.7 163.6"/>
+      <path d="M42.8 160.8 L48.5 160.5" opacity="0.65"/>
+      <path d="M54 154.8 L65 154.2 M54.5 160.2 L62.5 159.8" opacity="0.55"/>
+    </g>
+    <!-- Shadow gradient leading up to curled bottom-right corner -->
+    <path d="M138 134 L196 120 L198 176 L142 178 Z" fill="url(#dp-curl-crease)"/>
+    <!-- Soft top-left crisp paper edge highlight -->
+    <path d="M25.3 170.5 L24.5 63.5 C24.5 60.5 26.5 58.3 29 58 L181 40" fill="none" stroke="#8ecbff" stroke-width="1.2" opacity="0.65"/>
+  </g>
+  <!-- Crisp border outline around blueprint sheet -->
+  <path d="M29 58 L181 40 C184 39.7 186.5 41.8 186.8 44.8 L194 128 C191 135 178 156 151 171 L31 176 C27.8 176.1 25.5 173.8 25.3 170.5 L24.5 63.5 C24.5 60.5 26.5 58.3 29 58 Z" fill="none" stroke="#0c2f59" stroke-width="0.95" opacity="0.75"/>
+  <!-- Curled matte white bottom-right paper corner flap -->
+  <g>
+    <path d="M194 127.6 C183.5 133.4 166.5 136 159 135 C163.2 145.5 162 162.2 151 171 C174.5 160 190 143.5 194 127.6 Z" fill="url(#dp-curl-back)" stroke="#859db5" stroke-width="0.75" stroke-linejoin="round"/>
+    <!-- Subtle luminous curl crest highlight -->
+    <path d="M160.5 136.5 C164 146 162.5 161 153 169.5" fill="none" stroke="#ffffff" stroke-width="1.25" opacity="0.9"/>
+    <!-- Faint shadow along fold lip -->
+    <path d="M193 128.6 C183 134.4 168 136.5 160 135.5" fill="none" stroke="#859db5" stroke-width="0.75" opacity="0.62"/>
+  </g>
+  <!-- Directional cast shadow of compass onto the blueprint plane (upper-left light!) -->
+  <g opacity="0.44" filter="url(#dp-shadow-compass)">
+    <!-- Handle shadow -->
+    <path d="M111 22 L119 42 L112 43 L106 23 Z" fill="#041124"/>
+    <!-- Head shadow -->
+    <ellipse cx="117" cy="49" rx="12" ry="11" fill="#041124"/>
+    <!-- Left leg shadow anchored at needle tip (84, 128) -->
+    <path d="M112 52 L84 128 L94 128 L120 56 Z" fill="#041124"/>
+    <!-- Right leg & pencil shadow anchored at graphite tip (152, 118) -->
+    <path d="M122 50 L152 118 L166 112 L130 48 Z" fill="#041124"/>
+    <!-- Crossbar shadow -->
+    <path d="M98 95 L146 92 L147 98 L97 101 Z" fill="#041124"/>
+    <ellipse cx="122" cy="96" rx="6" ry="8" fill="#041124"/>
+  </g>
+  <!-- Sharp contact shadow dots right under both grounded tips -->
+  <ellipse cx="84.8" cy="128.8" rx="3.4" ry="1.8" fill="#020c1a" opacity="0.65" filter="url(#dp-shadow-tip)"/>
+  <ellipse cx="152.2" cy="118.8" rx="3.8" ry="2.0" fill="#020c1a" opacity="0.6" filter="url(#dp-shadow-tip)"/>
+  <!-- ================= PRECISION ARCHITECT'S BOW COMPASS ================= -->
+  <g>
+    <!-- Top knurled handle stem (slight upper-left lean matching bisector) -->
+    <g transform="translate(108 36) rotate(-7)">
+      <!-- Fluted handle cylinder -->
+      <rect x="-4.4" y="-23" width="8.8" height="20" rx="2.6" fill="url(#dp-handle-grad)" stroke="#2e3744" stroke-width="0.75"/>
+      <!-- Knurled horizontal/diagonal ridges -->
+      <g stroke="#2a3340" stroke-width="0.75" opacity="0.52">
+        <path d="M-4 -19 L4 -17.5"/>
+        <path d="M-4 -15.5 L4 -14"/>
+        <path d="M-4 -12 L4 -10.5"/>
+        <path d="M-4 -8.5 L4 -7"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="0.5" opacity="0.65">
+        <path d="M-3.5 -20.2 L3.5 -18.7"/>
+        <path d="M-3.5 -16.7 L3.5 -15.2"/>
+        <path d="M-3.5 -13.2 L3.5 -11.7"/>
+      </g>
+      <!-- Bright rounded top cap bevel -->
+      <ellipse cx="0" cy="-22.2" rx="3.6" ry="1.4" fill="#eef4fc" stroke="#5f6b7a" stroke-width="0.4"/>
+      <!-- Neck collar into yoke -->
+      <rect x="-6.2" y="-5" width="12.4" height="3.8" rx="1.2" fill="url(#dp-brass-grad)" stroke="#5c3605" stroke-width="0.6"/>
+    </g>
+    <!-- Threaded horizontal adjustment crossbar + knurled brass thumbwheel -->
+    <g>
+      <!-- Threaded steel spindle spanning between legs -->
+      <path d="M89 83.2 L141 79.4 L141.4 84.4 L89.4 88.2 Z" fill="url(#dp-steel-bevel)" stroke="#303845" stroke-width="0.65"/>
+      <!-- Helical screw threads -->
+      <g stroke="#394352" stroke-width="0.85" opacity="0.72">
+        <path d="M97 82.8 L95.5 87.5"/>
+        <path d="M100.5 82.5 L99 87.2"/>
+        <path d="M104 82.2 L102.5 87"/>
+        <path d="M107.5 82 L106 86.7"/>
+        <path d="M123.5 80.8 L122 85.5"/>
+        <path d="M127 80.5 L125.5 85.3"/>
+        <path d="M130.5 80.3 L129 85"/>
+        <path d="M134 80 L132.5 84.8"/>
+      </g>
+      <!-- Subtle brass pivot end caps -->
+      <circle cx="91.5" cy="85.8" r="2.6" fill="url(#dp-screw-brass)" stroke="#593506" stroke-width="0.55"/>
+      <circle cx="137.8" cy="82.2" r="2.6" fill="url(#dp-screw-brass)" stroke="#593506" stroke-width="0.55"/>
+      <!-- Central knurled brass thumbwheel nut -->
+      <g transform="translate(115 83.8) rotate(-4.2)">
+        <rect x="-4.8" y="-9.5" width="9.6" height="19" rx="2.4" fill="url(#dp-brass-vert)" stroke="#583405" stroke-width="0.75"/>
+        <!-- Precision knurl grooves -->
+        <g stroke="#5c3504" stroke-width="0.75" opacity="0.58">
+          <path d="M-4.3 -6.5 L4.3 -6.5"/>
+          <path d="M-4.3 -3.5 L4.3 -3.5"/>
+          <path d="M-4.3 -0.5 L4.3 -0.5"/>
+          <path d="M-4.3 2.5 L4.3 2.5"/>
+          <path d="M-4.3 5.5 L4.3 5.5"/>
+        </g>
+        <!-- Crisp specular edge catches -->
+        <path d="M-2.2 -8 L-2.2 8" stroke="#fff9d2" stroke-width="1.3" opacity="0.68" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- LEFT LEG: Brushed steel tapered beam + brass clamp + hardened needle tip -->
+    <g>
+      <!-- Main sculpted faceted steel beam -->
+      <path d="M101 38 L111 41 L97 104 L91 103 L96 42 Z" fill="url(#dp-steel-left)" stroke="#2b3340" stroke-width="0.75"/>
+      <!-- Crisp bright upper-left machined bevel facet -->
+      <path d="M101 39 L104.5 40 L93.2 103 L91.4 102.5 Z" fill="#ffffff" opacity="0.46"/>
+      <!-- Recessed dark inner groove -->
+      <path d="M106.5 45 L95.5 96" stroke="#364150" stroke-width="1.1" opacity="0.5"/>
+      <!-- Brass stepped ferrule clamp collar -->
+      <g transform="translate(93.8 103.5) rotate(14.5)">
+        <rect x="-4.6" y="-2.2" width="9.2" height="5.5" rx="1.2" fill="url(#dp-brass-grad)" stroke="#5c3605" stroke-width="0.6"/>
+        <!-- Tiny side clamping thumbscrew -->
+        <path d="M-4.6 0.6 L-8.4 0.6" stroke="#8a560d" stroke-width="2.1" stroke-linecap="round"/>
+        <ellipse cx="-8.8" cy="0.6" rx="1.6" ry="3.2" fill="url(#dp-brass-vert)" stroke="#5c3605" stroke-width="0.55"/>
+      </g>
+      <!-- Hardened polished steel needle point planting at exact crosshair (84, 128) -->
+      <path d="M90.6 105.5 L94.8 106.6 L84 128 Z" fill="url(#dp-needle-grad)" stroke="#232b36" stroke-width="0.6"/>
+      <!-- Razor needle edge glint -->
+      <path d="M91.5 106.2 L84.6 126.2" stroke="#ffffff" stroke-width="0.85" opacity="0.88"/>
+      <!-- Subtle brass shoulder ring near bottom -->
+      <path d="M89.2 111.5 L93 112.5" stroke="#5b390c" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <!-- RIGHT LEG: Brushed steel tapered beam + brass chuck + sharpened drafting pencil -->
+    <g>
+      <!-- Main sculpted faceted steel beam -->
+      <path d="M109 40 L118 37 L145.5 93 L137.5 96.5 Z" fill="url(#dp-steel-right)" stroke="#2b3340" stroke-width="0.75"/>
+      <!-- Bright upper-left bevel facet -->
+      <path d="M110.2 39.8 L113.5 38.8 L140.5 95 L138 96 Z" fill="#f4f8fd" opacity="0.42"/>
+      <!-- Subtle dark chamfer line -->
+      <path d="M115 44 L141.5 92" stroke="#303a48" stroke-width="1" opacity="0.45"/>
+      <!-- Brass lead/pencil chuck clamp assembly -->
+      <g transform="translate(141.8 94.5) rotate(-26.5)">
+        <rect x="-5.4" y="-3.2" width="10.8" height="6.8" rx="1.3" fill="url(#dp-brass-grad)" stroke="#5c3605" stroke-width="0.6"/>
+        <!-- Side knurled brass clamp screw -->
+        <path d="M5.4 0.2 L9.4 0.2" stroke="#8a560d" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="9.8" cy="0.2" rx="1.8" ry="3.6" fill="url(#dp-brass-vert)" stroke="#5c3605" stroke-width="0.55"/>
+        <path d="M9.2 -2 L9.2 2.4" stroke="#fff7c2" stroke-width="0.65" opacity="0.75"/>
+      </g>
+      <!-- Warm vermilion/terracotta lacquered drafting pencil shaft seated inside chuck -->
+      <g transform="translate(142.3 96.4) rotate(-25.8)">
+        <!-- Upper pencil tail extending slightly past chuck -->
+        <rect x="-3.4" y="-17.5" width="6.8" height="14" rx="0.9" fill="url(#dp-pencil-body)" stroke="#4c1807" stroke-width="0.6"/>
+        <!-- Brass ferrule cap at top end -->
+        <rect x="-3.5" y="-18.6" width="7" height="3.2" rx="0.6" fill="url(#dp-brass-grad)" stroke="#5a3405" stroke-width="0.45"/>
+        <!-- Tiny warm rose eraser cap -->
+        <rect x="-3.1" y="-20.4" width="6.2" height="2.2" rx="0.9" fill="#e87a7a" stroke="#7c2828" stroke-width="0.4"/>
+        <!-- Main pencil hexagonal body reaching down to wood cone -->
+        <rect x="-3.4" y="1" width="6.8" height="10.8" fill="url(#dp-pencil-body)" stroke="#4c1807" stroke-width="0.55"/>
+        <!-- Bright facet highlight along pencil lacquer -->
+        <path d="M-1.5 -14.2 L-1.5 -4 M-1.5 1.6 L-1.5 11.2" stroke="#ffd2ad" stroke-width="0.95" opacity="0.58"/>
+        <!-- Sharpened cedar wood cone -->
+        <path d="M-3.3 11.6 L3.3 11.6 L0 23.6 Z" fill="url(#dp-pencil-wood)" stroke="#6d4a26" stroke-width="0.5"/>
+        <!-- Tiny sculpted scalloped pencil collar line -->
+        <path d="M-3.1 11.7 Q-1.5 13.2 0 11.6 Q1.5 13.2 3.1 11.7" fill="none" stroke="#855b32" stroke-width="0.55" opacity="0.65"/>
+        <!-- Dark honed graphite tip landing precisely on blueprint arc (152, 118) -->
+        <path d="M-1.35 18.8 L1.35 18.8 L0 24.0 Z" fill="#1e242c"/>
+        <path d="M-0.7 19.4 L-0.1 22.5" stroke="#aab6c4" stroke-width="0.45" opacity="0.75"/>
+      </g>
+    </g>
+    <!-- Main circular machined yoke / pivot head -->
+    <g transform="translate(108 36)">
+      <!-- Outer beveled steel ring -->
+      <circle cx="0" cy="0" r="11.0" fill="url(#dp-head-grad)" stroke="#232b36" stroke-width="0.95"/>
+      <!-- Inner recessed chamfer -->
+      <circle cx="0" cy="0" r="8.3" fill="none" stroke="#3f4b5c" stroke-width="0.85" opacity="0.75"/>
+      <circle cx="-0.4" cy="-0.4" r="9.7" fill="none" stroke="#ffffff" stroke-width="0.95" opacity="0.72"/>
+      <!-- Subtle top-left metallic arc glint -->
+      <path d="M-7.6 -4.6 A8.8 8.8 0 0 1 4.2 -7.7" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.82"/>
+      <!-- Machined central brass pivot screw -->
+      <circle cx="0" cy="0" r="4.6" fill="url(#dp-screw-brass)" stroke="#593505" stroke-width="0.65"/>
+      <!-- Slotted screw groove -->
+      <path d="M-3.1 -1.6 L3.1 1.6" stroke="#4d2c03" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M-2.9 -2.2 L3.3 1" stroke="#fff7c2" stroke-width="0.55" stroke-linecap="round" opacity="0.72"/>
+    </g>
+  </g>
 </svg>

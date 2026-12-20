@@ -1,23 +1,289 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <defs>
-  <linearGradient id="metal" x2="1" y2="1">
-   <stop stop-color="#636ca2"/><stop offset=".36" stop-color="#bac4ea"/><stop offset=".5" stop-color="#fff6d4"/><stop offset=".63" stop-color="#a6aed9"/><stop offset="1" stop-color="#484979"/>
-  </linearGradient>
- </defs>
- <path fill="#403398" d="M-460 0H680V200H-460Z"/>
- <g transform="rotate(26 110 100)">
-  <rect x="24" y="4" width="172" height="266" rx="21" fill="#141d47" stroke="#ada4ee" stroke-width="4"/>
-  <circle cx="110" cy="91" r="78" fill="url(#metal)"/>
-  <path d="M110 91L40 58A78 78 0 0 1 63 29ZM110 91L180 124A78 78 0 0 1 157 153Z" fill="#fff4de" opacity=".65"/>
-  <g stroke="#484979" stroke-width=".65" fill="none">
-   <circle cx="110" cy="91" r="72"/><circle cx="110" cy="91" r="68"/><circle cx="110" cy="91" r="62"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="smart-seagate-gold" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7bd"/>
+      <stop offset="0.333" stop-color="#ffd354"/>
+      <stop offset="0.667" stop-color="#e39a1c"/>
+      <stop offset="1" stop-color="#9e5506"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-rim" x2=".85" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.2" stop-color="#9ba7b7"/>
+      <stop offset="0.4" stop-color="#414856"/>
+      <stop offset="0.6" stop-color="#eef5ff"/>
+      <stop offset="0.8" stop-color="#919ba6"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-brass" x2="1" y2="0">
+      <stop offset="0" stop-color="#88430c"/>
+      <stop offset="0.2" stop-color="#fff199"/>
+      <stop offset="0.4" stop-color="#ffd34c"/>
+      <stop offset="0.6" stop-color="#b86d07"/>
+      <stop offset="0.8" stop-color="#ffe781"/>
+      <stop offset="1" stop-color="#a35500"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-platter" x2=".85" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.167" stop-color="#9aacc3"/>
+      <stop offset="0.333" stop-color="#fff"/>
+      <stop offset="0.5" stop-color="#e5faff"/>
+      <stop offset="0.667" stop-color="#8294ab"/>
+      <stop offset="0.833" stop-color="#fff"/>
+      <stop offset="1" stop-color="#a1b7d0"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-al" x2=".85" y2="1">
+      <stop offset="0" stop-color="#fefefe"/>
+      <stop offset="0.25" stop-color="#e4e7eb"/>
+      <stop offset="0.5" stop-color="#d9dee3"/>
+      <stop offset="0.75" stop-color="#b8bfc8"/>
+      <stop offset="1" stop-color="#89939e"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-edge" x2="0" y2="1">
+      <stop offset="0" stop-color="#838c94"/>
+      <stop offset="0.25" stop-color="#d6dce1"/>
+      <stop offset="0.5" stop-color="#78818a"/>
+      <stop offset="0.75" stop-color="#303740"/>
+      <stop offset="1" stop-color="#171a22"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-satin" x2="1" y2="0">
+      <stop offset="0" stop-color="#a1a8b1"/>
+      <stop offset="0.2" stop-color="#f1f6fb"/>
+      <stop offset="0.4" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#d9dfe5"/>
+      <stop offset="0.8" stop-color="#bfc7cf"/>
+      <stop offset="1" stop-color="#7d868f"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-graphite" x2=".85" y2="1">
+      <stop offset="0" stop-color="#626975"/>
+      <stop offset="0.333" stop-color="#343b44"/>
+      <stop offset="0.667" stop-color="#222630"/>
+      <stop offset="1" stop-color="#151720"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-well" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="0.5" stop-color="#151820"/>
+      <stop offset="1" stop-color="#60616a"/>
+    </linearGradient>
+    <linearGradient id="smart-seagate-black" x2="1" y2="0">
+      <stop offset="0" stop-color="#30343a"/>
+      <stop offset="0.333" stop-color="#141619"/>
+      <stop offset="0.667" stop-color="#000000"/>
+      <stop offset="1" stop-color="#11141a"/>
+    </linearGradient>
+    <filter id="smart-seagate-blur3" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="smart-seagate-blur5" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="smart-seagate-sheen">
+      <stop stop-color="#c6d3e6" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#f6ffff" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#fefbdb" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(110 98) scale(0.94) translate(-110 -100)">
+    <g transform="translate(0 11) rotate(16 110 100) scale(1 .89)">
+      <g opacity="0.5" filter="url(#smart-seagate-blur5)">
+        <rect x="45" y="27" width="133" height="163" rx="10" fill="#121824"/>
+      </g>
+      <g transform="translate(0 10)">
+        <rect x="45" y="16" width="130" height="161" rx="10" fill="url(#smart-seagate-black)" stroke="#15161a" stroke-width="1"/>
+      </g>
+      <g transform="translate(0 6)">
+        <rect x="45" y="16" width="130" height="161" rx="10" fill="url(#smart-seagate-black)" stroke="#15161a" stroke-width="1"/>
+      </g>
+      <g transform="translate(0 3)">
+        <rect x="45" y="16" width="130" height="161" rx="10" fill="url(#smart-seagate-black)" stroke="#15161a" stroke-width="1"/>
+      </g>
+      <rect x="62" y="178" width="63" height="7" rx="1" fill="url(#smart-seagate-well)"/>
+      <rect x="65" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="69" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="73" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="77" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="81" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="85" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="89" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="93" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="97" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="101" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="105" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="109" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="113" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="117" y="179" width="2" height="5" rx="0" fill="url(#smart-seagate-gold)"/>
+      <rect x="45" y="11" width="130" height="165" rx="10" fill="url(#smart-seagate-graphite)"/>
+      <rect x="46" y="12" width="128" height="163" rx="9" fill="url(#smart-seagate-al)" stroke="#fff" stroke-width="0.8"/>
+      <path d="M54 80a56 56 0 0 1 112 0v68q0 16 -16 16H78Q54 161 54 80Z" fill="url(#smart-seagate-well)" stroke="#fff" stroke-width="2"/>
+      <ellipse cx="110" cy="80" rx="55" ry="55" fill="url(#smart-seagate-black)"/>
+      <ellipse cx="110" cy="80" rx="52" ry="52" fill="url(#smart-seagate-platter)" stroke="#b9c7d8" stroke-width="0.8"/>
+      <g transform="rotate(12 110 80)">
+        <path d="M110 80L91 32Q110 24 129 32Z" fill="url(#smart-seagate-sheen)"/>
+      </g>
+      <g transform="rotate(58 110 80)">
+        <path d="M110 80L91 32Q110 24 129 32Z" fill="url(#smart-seagate-sheen)"/>
+      </g>
+      <g transform="rotate(114 110 80)">
+        <path d="M110 80L91 32Q110 24 129 32Z" fill="url(#smart-seagate-sheen)"/>
+      </g>
+      <g transform="rotate(192 110 80)">
+        <path d="M110 80L91 32Q110 24 129 32Z" fill="url(#smart-seagate-sheen)"/>
+      </g>
+      <g transform="rotate(238 110 80)">
+        <path d="M110 80L91 32Q110 24 129 32Z" fill="url(#smart-seagate-sheen)"/>
+      </g>
+      <g transform="rotate(294 110 80)">
+        <path d="M110 80L91 32Q110 24 129 32Z" fill="url(#smart-seagate-sheen)"/>
+      </g>
+      <ellipse cx="110" cy="80" rx="24" ry="24" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="25" ry="25" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="26" ry="26" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="27" ry="27" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="28" ry="28" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="29" ry="29" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="30" ry="30" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="31" ry="31" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="32" ry="32" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="33" ry="33" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="34" ry="34" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="35" ry="35" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="36" ry="36" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="37" ry="37" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="38" ry="38" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="39" ry="39" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="40" ry="40" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="41" ry="41" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="42" ry="42" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="43" ry="43" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="44" ry="44" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="45" ry="45" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="46" ry="46" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="47" ry="47" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="48" ry="48" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="49" ry="49" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="50" ry="50" fill="none" stroke="#fff" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="51" ry="51" fill="none" stroke="#637389" stroke-width="0.42" opacity="0.42"/>
+      <ellipse cx="110" cy="80" rx="22" ry="22" fill="url(#smart-seagate-black)"/>
+      <ellipse cx="110" cy="80" rx="21" ry="21" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="110" cy="80" rx="19" ry="19" fill="url(#smart-seagate-satin)"/>
+      <ellipse cx="110" cy="80" rx="11" ry="11" fill="url(#smart-seagate-edge)"/>
+      <ellipse cx="110" cy="80" rx="9" ry="9" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="110" cy="80" rx="6" ry="6" fill="url(#smart-seagate-al)"/>
+      <g transform="rotate(0 110 80)">
+        <ellipse cx="110" cy="65.5" rx="3.0999999999999996" ry="3.0999999999999996" fill="#fff" opacity="0.64"/>
+        <ellipse cx="110" cy="65" rx="3.0" ry="3.0" fill="#262e38"/>
+        <ellipse cx="110" cy="65" rx="2.4" ry="2.4" fill="url(#smart-seagate-rim)"/>
+        <ellipse cx="110" cy="65" rx="1.8239999999999998" ry="1.8239999999999998" fill="url(#smart-seagate-al)"/>
+        <g transform="translate(110 65) scale(0.6)">
+          <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+        </g>
+      </g>
+      <g transform="rotate(60 110 80)">
+        <ellipse cx="110" cy="65.5" rx="3.0999999999999996" ry="3.0999999999999996" fill="#fff" opacity="0.64"/>
+        <ellipse cx="110" cy="65" rx="3.0" ry="3.0" fill="#262e38"/>
+        <ellipse cx="110" cy="65" rx="2.4" ry="2.4" fill="url(#smart-seagate-rim)"/>
+        <ellipse cx="110" cy="65" rx="1.8239999999999998" ry="1.8239999999999998" fill="url(#smart-seagate-al)"/>
+        <g transform="translate(110 65) scale(0.6)">
+          <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+        </g>
+      </g>
+      <g transform="rotate(120 110 80)">
+        <ellipse cx="110" cy="65.5" rx="3.0999999999999996" ry="3.0999999999999996" fill="#fff" opacity="0.64"/>
+        <ellipse cx="110" cy="65" rx="3.0" ry="3.0" fill="#262e38"/>
+        <ellipse cx="110" cy="65" rx="2.4" ry="2.4" fill="url(#smart-seagate-rim)"/>
+        <ellipse cx="110" cy="65" rx="1.8239999999999998" ry="1.8239999999999998" fill="url(#smart-seagate-al)"/>
+        <g transform="translate(110 65) scale(0.6)">
+          <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+        </g>
+      </g>
+      <g transform="rotate(180 110 80)">
+        <ellipse cx="110" cy="65.5" rx="3.0999999999999996" ry="3.0999999999999996" fill="#fff" opacity="0.64"/>
+        <ellipse cx="110" cy="65" rx="3.0" ry="3.0" fill="#262e38"/>
+        <ellipse cx="110" cy="65" rx="2.4" ry="2.4" fill="url(#smart-seagate-rim)"/>
+        <ellipse cx="110" cy="65" rx="1.8239999999999998" ry="1.8239999999999998" fill="url(#smart-seagate-al)"/>
+        <g transform="translate(110 65) scale(0.6)">
+          <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+        </g>
+      </g>
+      <g transform="rotate(240 110 80)">
+        <ellipse cx="110" cy="65.5" rx="3.0999999999999996" ry="3.0999999999999996" fill="#fff" opacity="0.64"/>
+        <ellipse cx="110" cy="65" rx="3.0" ry="3.0" fill="#262e38"/>
+        <ellipse cx="110" cy="65" rx="2.4" ry="2.4" fill="url(#smart-seagate-rim)"/>
+        <ellipse cx="110" cy="65" rx="1.8239999999999998" ry="1.8239999999999998" fill="url(#smart-seagate-al)"/>
+        <g transform="translate(110 65) scale(0.6)">
+          <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+        </g>
+      </g>
+      <g transform="rotate(300 110 80)">
+        <ellipse cx="110" cy="65.5" rx="3.0999999999999996" ry="3.0999999999999996" fill="#fff" opacity="0.64"/>
+        <ellipse cx="110" cy="65" rx="3.0" ry="3.0" fill="#262e38"/>
+        <ellipse cx="110" cy="65" rx="2.4" ry="2.4" fill="url(#smart-seagate-rim)"/>
+        <ellipse cx="110" cy="65" rx="1.8239999999999998" ry="1.8239999999999998" fill="url(#smart-seagate-al)"/>
+        <g transform="translate(110 65) scale(0.6)">
+          <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+        </g>
+      </g>
+      <g opacity="0.72" filter="url(#smart-seagate-blur3)">
+        <path d="M76 107L142 129 138 161Z" fill="#000"/>
+      </g>
+      <path d="M79 103L141 122Q162 130 152 149L131 158 121 141Z" fill="url(#smart-seagate-edge)" stroke="#30363d" stroke-width="2"/>
+      <g transform="translate(0 -3)">
+        <path d="M79 103L141 122Q162 130 152 149L131 158 121 141Z" fill="url(#smart-seagate-al)" stroke="#fff" stroke-width="0.9"/>
+        <path d="M91 110l36 13 -6 9Z" fill="url(#smart-seagate-well)"/>
+        <ellipse cx="138" cy="138" rx="15" ry="15" fill="url(#smart-seagate-rim)" stroke="#4c5156" stroke-width="1"/>
+        <ellipse cx="138" cy="138" rx="11" ry="11" fill="url(#smart-seagate-satin)"/>
+        <ellipse cx="138" cy="138.5" rx="6.7" ry="6.7" fill="#fff" opacity="0.64"/>
+        <ellipse cx="138" cy="138" rx="6.6" ry="6.6" fill="#262e38"/>
+        <ellipse cx="138" cy="138" rx="6" ry="6" fill="url(#smart-seagate-rim)"/>
+        <ellipse cx="138" cy="138" rx="4.5600000000000005" ry="4.5600000000000005" fill="url(#smart-seagate-al)"/>
+        <g transform="translate(138 138) scale(1.5)">
+          <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+        </g>
+      </g>
+      <path d="M77 100l7 7" fill="none" stroke="#111" stroke-width="3"/>
+      <path d="M75 99l8 7" fill="none" stroke="#ffd672" stroke-width="1.6"/>
+      <path d="M67 137q32 10 44 22H72Z" fill="url(#smart-seagate-brass)"/>
+      <ellipse cx="54" cy="21.5" rx="4.7" ry="4.7" fill="#fff" opacity="0.64"/>
+      <ellipse cx="54" cy="21" rx="4.6" ry="4.6" fill="#262e38"/>
+      <ellipse cx="54" cy="21" rx="4" ry="4" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="54" cy="21" rx="3.04" ry="3.04" fill="url(#smart-seagate-al)"/>
+      <g transform="translate(54 21) scale(1.0)">
+        <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+      </g>
+      <ellipse cx="54" cy="115.5" rx="4.7" ry="4.7" fill="#fff" opacity="0.64"/>
+      <ellipse cx="54" cy="115" rx="4.6" ry="4.6" fill="#262e38"/>
+      <ellipse cx="54" cy="115" rx="4" ry="4" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="54" cy="115" rx="3.04" ry="3.04" fill="url(#smart-seagate-al)"/>
+      <g transform="translate(54 115) scale(1.0)">
+        <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+      </g>
+      <ellipse cx="54" cy="167.5" rx="4.7" ry="4.7" fill="#fff" opacity="0.64"/>
+      <ellipse cx="54" cy="167" rx="4.6" ry="4.6" fill="#262e38"/>
+      <ellipse cx="54" cy="167" rx="4" ry="4" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="54" cy="167" rx="3.04" ry="3.04" fill="url(#smart-seagate-al)"/>
+      <g transform="translate(54 167) scale(1.0)">
+        <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+      </g>
+      <ellipse cx="166" cy="21.5" rx="4.7" ry="4.7" fill="#fff" opacity="0.64"/>
+      <ellipse cx="166" cy="21" rx="4.6" ry="4.6" fill="#262e38"/>
+      <ellipse cx="166" cy="21" rx="4" ry="4" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="166" cy="21" rx="3.04" ry="3.04" fill="url(#smart-seagate-al)"/>
+      <g transform="translate(166 21) scale(1.0)">
+        <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+      </g>
+      <ellipse cx="166" cy="115.5" rx="4.7" ry="4.7" fill="#fff" opacity="0.64"/>
+      <ellipse cx="166" cy="115" rx="4.6" ry="4.6" fill="#262e38"/>
+      <ellipse cx="166" cy="115" rx="4" ry="4" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="166" cy="115" rx="3.04" ry="3.04" fill="url(#smart-seagate-al)"/>
+      <g transform="translate(166 115) scale(1.0)">
+        <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+      </g>
+      <ellipse cx="166" cy="167.5" rx="4.7" ry="4.7" fill="#fff" opacity="0.64"/>
+      <ellipse cx="166" cy="167" rx="4.6" ry="4.6" fill="#262e38"/>
+      <ellipse cx="166" cy="167" rx="4" ry="4" fill="url(#smart-seagate-rim)"/>
+      <ellipse cx="166" cy="167" rx="3.04" ry="3.04" fill="url(#smart-seagate-al)"/>
+      <g transform="translate(166 167) scale(1.0)">
+        <path d="M-2 -1l1 -1 1 .6 1 -.6 1 1 -.5 1 .5 1 -1 1 -1 -.6 -1 .6 -1 -1 .5 -1Z" fill="url(#smart-seagate-well)"/>
+      </g>
+    </g>
   </g>
-  <circle cx="110" cy="91" r="22" fill="#141d47" stroke="#fff4de" stroke-width="3"/>
-  <circle cx="110" cy="91" r="13" fill="url(#metal)"/>
-  <circle cx="110" cy="91" r="4" fill="#141d47"/>
-  <path d="M125 135L49 171L68 199L130 144Z" fill="#fff4de" stroke="#141d47" stroke-width="3"/>
-  <path d="M110 148L72 170L78 177Z" fill="#141d47"/>
-  <circle cx="56" cy="188" r="22" fill="#f67538" stroke="#141d47" stroke-width="3"/>
-  <circle cx="56" cy="188" r="9" fill="#141d47"/>
- </g>
 </svg>

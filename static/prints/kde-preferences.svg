@@ -1,45 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <defs>
-  <clipPath id="kde-aperture">
-   <circle cx="110" cy="100" r="46"/>
-  </clipPath>
-  <g id="kde-gear">
-   <rect x="97" y="18" width="26" height="32" rx="4"/>
-   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(45 110 100)"/>
-   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(90 110 100)"/>
-   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(135 110 100)"/>
-   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(180 110 100)"/>
-   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(225 110 100)"/>
-   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(270 110 100)"/>
-   <rect x="97" y="18" width="26" height="32" rx="4" transform="rotate(315 110 100)"/>
-   <circle cx="110" cy="100" r="66"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="kde-preferences-edge" x2="0" y2="1">
+      <stop offset="0" stop-color="#838c94"/>
+      <stop offset="0.25" stop-color="#d6dce1"/>
+      <stop offset="0.5" stop-color="#78818a"/>
+      <stop offset="0.75" stop-color="#303740"/>
+      <stop offset="1" stop-color="#171a22"/>
+    </linearGradient>
+    <linearGradient id="kde-preferences-satin" x2="1" y2="0">
+      <stop offset="0" stop-color="#a1a8b1"/>
+      <stop offset="0.2" stop-color="#f1f6fb"/>
+      <stop offset="0.4" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#d9dfe5"/>
+      <stop offset="0.8" stop-color="#bfc7cf"/>
+      <stop offset="1" stop-color="#7d868f"/>
+    </linearGradient>
+    <linearGradient id="kde-preferences-well" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="0.5" stop-color="#151820"/>
+      <stop offset="1" stop-color="#60616a"/>
+    </linearGradient>
+    <filter id="kde-preferences-blur1" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+    <filter id="kde-preferences-blur3" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <linearGradient id="kde-preferences-machined" x2=".85" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.2" stop-color="#e9eef1"/>
+      <stop offset="0.4" stop-color="#aab6c6"/>
+      <stop offset="0.6" stop-color="#ffffff"/>
+      <stop offset="0.8" stop-color="#c4ccd4"/>
+      <stop offset="1" stop-color="#8f9dab"/>
+    </linearGradient>
+    <linearGradient id="kde-preferences-cut" x2="1" y2="0">
+      <stop offset="0" stop-color="#212831"/>
+      <stop offset="0.25" stop-color="#474f56"/>
+      <stop offset="0.5" stop-color="#818c94"/>
+      <stop offset="0.75" stop-color="#373f4b"/>
+      <stop offset="1" stop-color="#0d141e"/>
+    </linearGradient>
+    <radialGradient id="kde-preferences-ice" cx=".36" cy=".23" r=".78">
+      <stop offset="0" stop-color="#7df4ff"/>
+      <stop offset="0.333" stop-color="#00b4f9"/>
+      <stop offset="0.667" stop-color="#0072dc"/>
+      <stop offset="1" stop-color="#032a75"/>
+    </radialGradient>
+    <g id="kde-preferences-vent">
+      <ellipse cx="110" cy="39" rx="6.3" ry="6.3" fill="#fff"/>
+      <ellipse cx="110" cy="38" rx="6.3" ry="6.3" fill="url(#kde-preferences-well)"/>
+      <ellipse cx="110" cy="38" rx="4.8" ry="4.8" fill="#101720"/>
+    </g>
+  </defs>
+  <g opacity="0.31" filter="url(#kde-preferences-blur3)">
+    <ellipse cx="111" cy="184" rx="58" ry="5" fill="#131625"/>
   </g>
- </defs>
- <!-- Deep teal backdrop -->
- <path fill="#0b6f86" d="M-460 0H680V200H-460Z"/>
- <circle cx="110" cy="100" r="94" fill="none" stroke="#3aa8bd" stroke-width="1" opacity=".4"/>
- <!-- Gear shadow -->
- <use href="#kde-gear" fill="#074c5e" transform="translate(4 6) rotate(12 110 100)"/>
- <!-- Crisp cream gear body -->
- <use href="#kde-gear" fill="#fff2d6" transform="rotate(12 110 100)"/>
- <circle cx="110" cy="100" r="53" fill="none" stroke="#d5c09b" stroke-width="2"/>
- <!-- Clipped Plasma mountain vista inside the gear aperture -->
- <g clip-path="url(#kde-aperture)">
-  <rect x="60" y="50" width="100" height="100" fill="#123459"/>
-  <circle cx="132" cy="76" r="13" fill="#ffd86b"/>
-  <!-- Distant ridge -->
-  <path fill="#2779a8" d="M58 118L84 90L106 112L134 86L164 114V152H58Z"/>
-  <!-- Foreground peak -->
-  <path fill="#5ecbe8" d="M62 152L103 78L148 152Z"/>
-  <!-- Shaded right slope -->
-  <path fill="#1d5f8d" d="M103 78L148 152H103Z"/>
-  <!-- Snow cap -->
-  <path fill="#fff7e2" d="M103 78L91 100L103 95L115 100Z"/>
-  <!-- Deep base -->
-  <path fill="#0b2440" d="M58 134L94 122L126 132L162 120V152H58Z"/>
- </g>
- <!-- Clean inner rim -->
- <circle cx="110" cy="100" r="46" fill="none" stroke="#0b2440" stroke-width="2.5"/>
- <!-- Small crisp desktop pointer at lower-right -->
- <path fill="#ffd86b" stroke="#0b2440" stroke-width="2.5" stroke-linejoin="round" d="M150 128L188 153L169 158L162 177Z"/>
+  <g opacity="0.46" filter="url(#kde-preferences-blur1)">
+    <ellipse cx="111" cy="184" rx="43.5" ry="2.6" fill="#151423"/>
+  </g>
+  <g transform="translate(0 8)">
+    <path d="M179.55 77.37 L181.11 84.74 L196.52 86.91 L196.52 105.09 L181.11 107.26 L179.55 114.63 L177.22 121.80 L189.48 131.39 L180.38 147.14 L165.95 141.31 L160.91 146.91 L155.31 151.95 L161.14 166.38 L145.39 175.48 L135.80 163.22 L128.63 165.55 L121.26 167.11 L119.09 182.52 L100.91 182.52 L98.74 167.11 L91.37 165.55 L84.20 163.22 L74.61 175.48 L58.86 166.38 L64.69 151.95 L59.09 146.91 L54.05 141.31 L39.62 147.14 L30.52 131.39 L42.78 121.80 L40.45 114.63 L38.89 107.26 L23.48 105.09 L23.48 86.91 L38.89 84.74 L40.45 77.37 L42.78 70.20 L30.52 60.61 L39.62 44.86 L54.05 50.69 L59.09 45.09 L64.69 40.05 L58.86 25.62 L74.61 16.52 L84.20 28.78 L91.37 26.45 L98.74 24.89 L100.91 9.48 L119.09 9.48 L121.26 24.89 L128.63 26.45 L135.80 28.78 L145.39 16.52 L161.14 25.62 L155.31 40.05 L160.91 45.09 L165.95 50.69 L180.38 44.86 L189.48 60.61 L177.22 70.20Z" fill="url(#kde-preferences-cut)" stroke="#282f39" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(0 3)">
+    <path d="M179.55 77.37 L181.11 84.74 L196.52 86.91 L196.52 105.09 L181.11 107.26 L179.55 114.63 L177.22 121.80 L189.48 131.39 L180.38 147.14 L165.95 141.31 L160.91 146.91 L155.31 151.95 L161.14 166.38 L145.39 175.48 L135.80 163.22 L128.63 165.55 L121.26 167.11 L119.09 182.52 L100.91 182.52 L98.74 167.11 L91.37 165.55 L84.20 163.22 L74.61 175.48 L58.86 166.38 L64.69 151.95 L59.09 146.91 L54.05 141.31 L39.62 147.14 L30.52 131.39 L42.78 121.80 L40.45 114.63 L38.89 107.26 L23.48 105.09 L23.48 86.91 L38.89 84.74 L40.45 77.37 L42.78 70.20 L30.52 60.61 L39.62 44.86 L54.05 50.69 L59.09 45.09 L64.69 40.05 L58.86 25.62 L74.61 16.52 L84.20 28.78 L91.37 26.45 L98.74 24.89 L100.91 9.48 L119.09 9.48 L121.26 24.89 L128.63 26.45 L135.80 28.78 L145.39 16.52 L161.14 25.62 L155.31 40.05 L160.91 45.09 L165.95 50.69 L180.38 44.86 L189.48 60.61 L177.22 70.20Z" fill="url(#kde-preferences-edge)" stroke="#76808a" stroke-width="1"/>
+  </g>
+  <path d="M179.55 77.37 L181.11 84.74 L196.52 86.91 L196.52 105.09 L181.11 107.26 L179.55 114.63 L177.22 121.80 L189.48 131.39 L180.38 147.14 L165.95 141.31 L160.91 146.91 L155.31 151.95 L161.14 166.38 L145.39 175.48 L135.80 163.22 L128.63 165.55 L121.26 167.11 L119.09 182.52 L100.91 182.52 L98.74 167.11 L91.37 165.55 L84.20 163.22 L74.61 175.48 L58.86 166.38 L64.69 151.95 L59.09 146.91 L54.05 141.31 L39.62 147.14 L30.52 131.39 L42.78 121.80 L40.45 114.63 L38.89 107.26 L23.48 105.09 L23.48 86.91 L38.89 84.74 L40.45 77.37 L42.78 70.20 L30.52 60.61 L39.62 44.86 L54.05 50.69 L59.09 45.09 L64.69 40.05 L58.86 25.62 L74.61 16.52 L84.20 28.78 L91.37 26.45 L98.74 24.89 L100.91 9.48 L119.09 9.48 L121.26 24.89 L128.63 26.45 L135.80 28.78 L145.39 16.52 L161.14 25.62 L155.31 40.05 L160.91 45.09 L165.95 50.69 L180.38 44.86 L189.48 60.61 L177.22 70.20Z" fill="url(#kde-preferences-machined)" stroke="#687483" stroke-width="0.8"/>
+  <g transform="translate(2.2 1.92) scale(.98)">
+    <path d="M179.55 77.37 L181.11 84.74 L196.52 86.91 L196.52 105.09 L181.11 107.26 L179.55 114.63 L177.22 121.80 L189.48 131.39 L180.38 147.14 L165.95 141.31 L160.91 146.91 L155.31 151.95 L161.14 166.38 L145.39 175.48 L135.80 163.22 L128.63 165.55 L121.26 167.11 L119.09 182.52 L100.91 182.52 L98.74 167.11 L91.37 165.55 L84.20 163.22 L74.61 175.48 L58.86 166.38 L64.69 151.95 L59.09 146.91 L54.05 141.31 L39.62 147.14 L30.52 131.39 L42.78 121.80 L40.45 114.63 L38.89 107.26 L23.48 105.09 L23.48 86.91 L38.89 84.74 L40.45 77.37 L42.78 70.20 L30.52 60.61 L39.62 44.86 L54.05 50.69 L59.09 45.09 L64.69 40.05 L58.86 25.62 L74.61 16.52 L84.20 28.78 L91.37 26.45 L98.74 24.89 L100.91 9.48 L119.09 9.48 L121.26 24.89 L128.63 26.45 L135.80 28.78 L145.39 16.52 L161.14 25.62 L155.31 40.05 L160.91 45.09 L165.95 50.69 L180.38 44.86 L189.48 60.61 L177.22 70.20Z" fill="none" stroke="#fff" stroke-width="1" opacity="0.94"/>
+  </g>
+  <ellipse cx="110" cy="96" rx="67" ry="67" fill="none" stroke="#fff" stroke-width="1.2"/>
+  <ellipse cx="110" cy="96" rx="66" ry="66" fill="none" stroke="#727d87" stroke-width="0.8"/>
+  <g transform="rotate(0 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(30 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(60 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(90 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(120 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(150 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(180 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(210 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(240 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(270 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(300 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <g transform="rotate(330 110 96)">
+    <use href="#kde-preferences-vent" x="0" y="0"/>
+  </g>
+  <ellipse cx="110" cy="96" rx="49" ry="49" fill="url(#kde-preferences-edge)" stroke="#fff" stroke-width="1.2"/>
+  <ellipse cx="110" cy="96" rx="46" ry="46" fill="url(#kde-preferences-satin)" stroke="#182333" stroke-width="1.2"/>
+  <ellipse cx="110" cy="96" rx="42" ry="42" fill="url(#kde-preferences-ice)" stroke="#435465" stroke-width="1"/>
+  <path d="M70 106l22 -25 12 12 19 -26 26 42q-11 28 -39 28 -30 0 -40 -31" fill="#ffffff"/>
+  <path d="M83 118l40 -51 -14 46 15 -18 6 11 7 -17 12 20Q122 163 83 118" fill="#a7dcfa"/>
+  <path d="M74 116l21 -9 11 9 30 -19 13 12q-32 55 -75 7" fill="#0a62ae"/>
+  <path d="M72 96A38 38 0 0 1 148 92Q132 75 72 96" fill="#fff" opacity="0.22"/>
 </svg>

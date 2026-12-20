@@ -1,10 +1,366 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#412668" d="M-460 0H680V200H-460Z"/>
- <g transform="rotate(13 110 100)">
-  <rect x="56" y="10" width="145" height="143" rx="8" fill="#9876d4"/>
-  <rect x="36" y="29" width="145" height="143" rx="8" fill="#ffcc4b"/>
-  <rect x="16" y="48" width="145" height="143" rx="8" fill="#fff1cf"/>
-  <path fill="#00878a" d="M91 48H138V148L115 126L91 148Z"/>
-  <path fill="none" stroke="#412668" stroke-width="5" d="M33 78H74M33 91H64M33 164H141M33 176H105"/>
- </g>
+  <defs>
+    <!-- Leather grain texture filter (subtle tactile morocco pebble grain) -->
+    <filter id="bm-leather-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.62 0.58" numOctaves="3" seed="14" result="noise"/>
+      <feColorMatrix type="matrix" in="noise" result="mono" values="0.33 0.33 0.33 0 0                 0.33 0.33 0.33 0 0                 0.33 0.33 0.33 0 0                 0    0    0    1 0"/>
+      <feDiffuseLighting in="mono" lighting-color="#fff4e8" surfaceScale="1.15" diffuseConstant="0.95" result="lit">
+        <feDistantLight azimuth="225" elevation="52"/>
+      </feDiffuseLighting>
+      <feComponentTransfer in="lit" result="soft">
+        <feFuncR type="linear" slope="0.55" intercept="0.22"/>
+        <feFuncG type="linear" slope="0.50" intercept="0.20"/>
+        <feFuncB type="linear" slope="0.48" intercept="0.20"/>
+        <feFuncA type="linear" slope="0" intercept="0.28"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="soft" result="textured"/>
+      <feComposite in="textured" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <!-- Soft drop & contact shadow filters -->
+    <filter id="bm-shadow-far" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="6.5"/>
+    </filter>
+    <filter id="bm-shadow-near" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="bm-ribbon-shadow" x="-35%" y="-15%" width="170%" height="135%">
+      <feGaussianBlur stdDeviation="2.1"/>
+    </filter>
+    <filter id="bm-page-overhang" x="-10%" y="-35%" width="120%" height="190%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="bm-emboss-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="0.9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Rich crimson / oxblood leather cover gradients -->
+    <linearGradient id="bm-cover-grad" x1="0.08" y1="0.04" x2="0.94" y2="0.96">
+      <stop offset="0" stop-color="#cc3835"/>
+      <stop offset="0.18" stop-color="#b42023"/>
+      <stop offset="0.52" stop-color="#8a1219"/>
+      <stop offset="0.82" stop-color="#5d0911"/>
+      <stop offset="1" stop-color="#3c050b"/>
+    </linearGradient>
+    <!-- Soft upper-left leather sheen -->
+    <radialGradient id="bm-cover-sheen" cx="0.22" cy="0.18" r="0.72">
+      <stop offset="0" stop-color="#ff8c76" stop-opacity="0.34"/>
+      <stop offset="0.38" stop-color="#e3473e" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#40040a" stop-opacity="0.0"/>
+    </radialGradient>
+    <!-- Back board leather -->
+    <linearGradient id="bm-back-grad" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0" stop-color="#5e0b12"/>
+      <stop offset="0.5" stop-color="#42070c"/>
+      <stop offset="1" stop-color="#2a0307"/>
+    </linearGradient>
+    <!-- Cover rim edge (thickness) -->
+    <linearGradient id="bm-cover-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c1017"/>
+      <stop offset="0.45" stop-color="#52080e"/>
+      <stop offset="1" stop-color="#2c0408"/>
+    </linearGradient>
+    <!-- Rounded leather spine lighting (curved cylinder wrapping around left) -->
+    <linearGradient id="bm-spine-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a050b"/>
+      <stop offset="0.14" stop-color="#7d131a"/>
+      <stop offset="0.36" stop-color="#c93936"/>
+      <stop offset="0.56" stop-color="#9e1920"/>
+      <stop offset="0.78" stop-color="#590a10"/>
+      <stop offset="0.91" stop-color="#2e0408"/>
+      <stop offset="1" stop-color="#6b0d14"/>
+    </linearGradient>
+    <!-- Spine raised band lighting -->
+    <linearGradient id="bm-band-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f06c62" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#b82428" stop-opacity="0.15"/>
+      <stop offset="0.72" stop-color="#2c0307" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#190104" stop-opacity="0.65"/>
+    </linearGradient>
+    <!-- French hinge crease -->
+    <linearGradient id="bm-hinge-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#260307" stop-opacity="0.68"/>
+      <stop offset="0.35" stop-color="#45070c" stop-opacity="0.38"/>
+      <stop offset="0.62" stop-color="#e3564c" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#9a1920" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Bottom curved page block gradient -->
+    <linearGradient id="bm-pages-bottom" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0" stop-color="#9f8967"/>
+      <stop offset="0.08" stop-color="#c9b492"/>
+      <stop offset="0.24" stop-color="#efe3ca"/>
+      <stop offset="0.52" stop-color="#fbf3e1"/>
+      <stop offset="0.80" stop-color="#e8d8b7"/>
+      <stop offset="0.96" stop-color="#cbb48e"/>
+      <stop offset="1" stop-color="#ad946e"/>
+    </linearGradient>
+    <!-- Vertical shading across page stack depth -->
+    <linearGradient id="bm-pages-depth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e5638" stop-opacity="0.62"/>
+      <stop offset="0.22" stop-color="#d8c39d" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="#fffdf4" stop-opacity="0.18"/>
+      <stop offset="0.88" stop-color="#8b704e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5a432a" stop-opacity="0.52"/>
+    </linearGradient>
+    <!-- Right-side page sliver gradient -->
+    <linearGradient id="bm-pages-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c6344"/>
+      <stop offset="0.35" stop-color="#efe0c2"/>
+      <stop offset="0.72" stop-color="#dcc7a2"/>
+      <stop offset="1" stop-color="#9b815b"/>
+    </linearGradient>
+    <!-- Metallic gold leaf gradients -->
+    <linearGradient id="bm-gold-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6be"/>
+      <stop offset="0.22" stop-color="#f7cf62"/>
+      <stop offset="0.48" stop-color="#d99a24"/>
+      <stop offset="0.72" stop-color="#f8d876"/>
+      <stop offset="1" stop-color="#9e6210"/>
+    </linearGradient>
+    <linearGradient id="bm-gold-band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a4607"/>
+      <stop offset="0.22" stop-color="#f5c955"/>
+      <stop offset="0.40" stop-color="#fff6bd"/>
+      <stop offset="0.62" stop-color="#c98416"/>
+      <stop offset="0.85" stop-color="#8f540a"/>
+      <stop offset="1" stop-color="#5c3305"/>
+    </linearGradient>
+    <!-- Luxurious silk gold ribbon gradient -->
+    <linearGradient id="bm-ribbon-main" x1="0" y1="0" x2="1" y2="0.1">
+      <stop offset="0" stop-color="#b87611"/>
+      <stop offset="0.14" stop-color="#ebba3d"/>
+      <stop offset="0.38" stop-color="#fff2a8"/>
+      <stop offset="0.56" stop-color="#f0be40"/>
+      <stop offset="0.82" stop-color="#c98615"/>
+      <stop offset="1" stop-color="#935908"/>
+    </linearGradient>
+    <!-- Silk ribbon vertical sheen / ripple -->
+    <linearGradient id="bm-ribbon-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe0" stop-opacity="0.78"/>
+      <stop offset="0.06" stop-color="#7a4805" stop-opacity="0.35"/>
+      <stop offset="0.14" stop-color="#fff7ca" stop-opacity="0.45"/>
+      <stop offset="0.44" stop-color="#d4911a" stop-opacity="0.05"/>
+      <stop offset="0.70" stop-color="#fff6c0" stop-opacity="0.32"/>
+      <stop offset="0.88" stop-color="#7e4a06" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#5e3403" stop-opacity="0.42"/>
+    </linearGradient>
+    <!-- Ribbon top wrap fold -->
+    <linearGradient id="bm-ribbon-top" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#a86a0c"/>
+      <stop offset="0.45" stop-color="#f9d86c"/>
+      <stop offset="0.8" stop-color="#fff8cc"/>
+      <stop offset="1" stop-color="#d49622"/>
+    </linearGradient>
+    <!-- Ribbon tail peeking beneath pages -->
+    <linearGradient id="bm-ribbon-tail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c610a"/>
+      <stop offset="0.35" stop-color="#f4c953"/>
+      <stop offset="0.58" stop-color="#fff0a2"/>
+      <stop offset="1" stop-color="#8b5207"/>
+    </linearGradient>
+    <!-- Saddle stitch thread gradient -->
+    <linearGradient id="bm-stitch-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b5"/>
+      <stop offset="0.5" stop-color="#e3b659"/>
+      <stop offset="1" stop-color="#a67222"/>
+    </linearGradient>
+    <!-- Striped woven tailband pattern -->
+    <linearGradient id="bm-tailband" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#701016"/>
+      <stop offset="0.16" stop-color="#f2d179"/>
+      <stop offset="0.32" stop-color="#8f1820"/>
+      <stop offset="0.48" stop-color="#f7de94"/>
+      <stop offset="0.64" stop-color="#8f1820"/>
+      <stop offset="0.80" stop-color="#e8be59"/>
+      <stop offset="1" stop-color="#610c11"/>
+    </linearGradient>
+    <!-- Front cover clip path -->
+    <clipPath id="bm-cover-clip">
+      <path d="M51 24 C51 18.5 55.5 15 61 15 L167 19 C171.5 19.2 174.5 22.8 174.5 27.5 L175.5 137 C175.5 142 171.8 145.6 167 145.6 L62 147 C55.5 147 51 142.8 51 136.5 Z"/>
+    </clipPath>
+    <!-- Page block clip path -->
+    <clipPath id="bm-pages-clip">
+      <path d="M56 144 C48 145 45 151.5 47 159.5 C48.8 166.5 53.5 170 61 170 L166.5 167.5 C169.5 167.4 170.5 164.8 170.5 162.5 L170 144 Z"/>
+    </clipPath>
+    <!-- Spine clip path -->
+    <clipPath id="bm-spine-clip">
+      <path d="M40 31 C40 21.5 47 15 58 15 L63 15 L63 147 C55.5 147.2 50 150.5 49 157.5 C48.5 161.5 50 166 53 168.8 C44.5 166 40 157.5 40 146 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Soft grounded contact shadows on transparent canvas -->
+  <g transform="translate(0 0)">
+    <ellipse cx="114" cy="176" rx="74" ry="11" fill="#0d080c" opacity="0.28" filter="url(#bm-shadow-far)"/>
+    <ellipse cx="111" cy="173" rx="64" ry="6.5" fill="#17080d" opacity="0.34" filter="url(#bm-shadow-near)"/>
+  </g>
+  <!-- Whole book tilted gracefully in classic OS X Dock perspective -->
+  <g transform="translate(110 100) rotate(-7.5) translate(-110 -96)">
+    <!-- Ribbon tail peeking out beneath the bottom page block (aligned with top ribbon) -->
+    <g>
+      <path d="M133 163 L147 163 L150 182.5 L141 176 L133.5 184 Z" fill="#140709" opacity="0.34" transform="translate(1.5 2)" filter="url(#bm-ribbon-shadow)"/>
+      <path d="M133 162 L147 162 L149.5 181.5 L141 175 L133 183 Z" fill="url(#bm-ribbon-tail)" stroke="#6d3d05" stroke-width="0.7"/>
+      <path d="M135.5 164 L135 179.5 M144.8 164 L146.5 178.5" stroke="#fff4be" stroke-width="0.55" opacity="0.7"/>
+      <path d="M133 162 L147 162 L147 169 L133 169 Z" fill="#4f2903" opacity="0.4"/>
+    </g>
+    <!-- Back cover board (thick leather bottom & right lip) -->
+    <path d="M40 144 C40 162 47.5 174 61 174 L169.5 171.5 C174.5 171.4 178 167.8 178 162.8 L177 27 C177 23 174 20.5 170 20.5 L164 20.5 L164 166 L56 166 Z" fill="url(#bm-back-grad)" stroke="#1d0205" stroke-width="0.9"/>
+    <!-- Subtle bottom back-board beveled highlight -->
+    <path d="M60 173.4 L169 170.9 C173.4 170.8 176.8 167.8 177.2 163.4" fill="none" stroke="#a63c3a" stroke-width="0.75" opacity="0.45"/>
+    <!-- Hollow-back spine cavity interior + woven striped headband/tailband -->
+    <path d="M46 151 C47.5 144 53 141.5 61 141.5 L61 169 C52 169 46.5 163 46 151 Z" fill="#22080a"/>
+    <path d="M48 154 C49 147.8 53.2 145 59 144.8 L59 149.2 C53.8 149.4 50.8 152 50.2 157 Z" fill="url(#bm-tailband)" stroke="#3d0b0e" stroke-width="0.5"/>
+    <!-- Real layered page block (bottom edge) -->
+    <g clip-path="url(#bm-pages-clip)">
+      <path d="M56 144 C48 145 45 151.5 47 159.5 C48.8 166.5 53.5 170 61 170 L166.5 167.5 C169.5 167.4 170.5 164.8 170.5 162.5 L170 144 Z" fill="url(#bm-pages-bottom)"/>
+      <!-- Fine realistic stacked paper signature lines with gentle organic curvature -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M47 147.8 C58 148.2 105 147.3 170 146.5" stroke="#a88c67" stroke-width="0.75" opacity="0.68"/>
+        <path d="M46.5 150.2 C62 150.7 110 149.6 170 148.8" stroke="#fffbf0" stroke-width="0.8" opacity="0.75"/>
+        <path d="M46.5 151.6 C66 151.9 116 150.9 170 150.1" stroke="#b99e78" stroke-width="0.6" opacity="0.58"/>
+        <path d="M46.5 153.6 C63 154.1 114 153 170 152.2" stroke="#997c56" stroke-width="0.75" opacity="0.55"/>
+        <path d="M46.8 155.1 C64 155.4 115 154.5 170 153.7" stroke="#fffaf0" stroke-width="0.85" opacity="0.78"/>
+        <path d="M47.2 157.0 C68 157.5 117 156.2 170 155.4" stroke="#b29671" stroke-width="0.65" opacity="0.62"/>
+        <path d="M47.8 159.1 C65 159.4 118 158.1 170 157.3" stroke="#9b7e57" stroke-width="0.7" opacity="0.52"/>
+        <path d="M48.5 160.8 C64 161.2 118 159.9 170 159.0" stroke="#fff9eb" stroke-width="0.8" opacity="0.72"/>
+        <path d="M49.5 162.8 C66 163.2 118 161.7 170 160.9" stroke="#aa8d66" stroke-width="0.72" opacity="0.62"/>
+        <path d="M51 164.8 C68 165.1 118 163.7 170 162.9" stroke="#8e714c" stroke-width="0.75" opacity="0.56"/>
+        <path d="M53 166.7 C70 167 118 165.5 170 164.7" stroke="#fff3da" stroke-width="0.7" opacity="0.55"/>
+        <path d="M56 168.4 C72 168.6 118 167.2 170 166.4" stroke="#7d613e" stroke-width="0.8" opacity="0.65"/>
+      </g>
+      <!-- Subtle vertical signature tone variations (gives real folio bundle look) -->
+      <g opacity="0.14">
+        <path d="M82 144 L82 169" stroke="#7c5e3a" stroke-width="1.4"/>
+        <path d="M107 144 L107 169" stroke="#6f5230" stroke-width="0.9"/>
+        <path d="M138 144 L138 168" stroke="#7c5e3a" stroke-width="1.2"/>
+        <path d="M155 144 L155 168" stroke="#5d4425" stroke-width="0.8"/>
+      </g>
+      <!-- Depth shading gradient + subtle gilt bottom sheen -->
+      <rect x="44" y="143" width="128" height="28" fill="url(#bm-pages-depth)"/>
+      <!-- Heavy cast shadow directly underneath front cover lip overhang -->
+      <path d="M50 143 L172 142.5 L172 149.2 L50 150.2 Z" fill="#321f0d" opacity="0.62" filter="url(#bm-page-overhang)"/>
+    </g>
+    <!-- Thin right-side page stack sliver visible along right fore-edge -->
+    <path d="M170.5 24 L174.8 26.5 L175.6 162.5 L170 166.5 Z" fill="url(#bm-pages-right)"/>
+    <g stroke="#9b815b" stroke-width="0.45" opacity="0.55">
+      <path d="M172.0 27 L172.6 164"/>
+      <path d="M173.4 28 L174.0 163"/>
+    </g>
+    <!-- Backside lip shadow along top-right corner of page block -->
+    <path d="M174.5 27.5 L177 27 L178 162.8 L175.2 162.5 Z" fill="#2d0408" opacity="0.72"/>
+    <!-- Front cover thickness (3D beveled bottom lip of crimson board) -->
+    <path d="M51 136 C51 142.8 55.5 147 62 147 L167 145.6 C171.8 145.6 175.5 142 175.5 137 L175.5 141 C175.5 146 171.8 149.2 167 149.2 L61 150.6 C54 150.6 49.5 146.5 49.5 140 Z" fill="url(#bm-cover-edge)" stroke="#230205" stroke-width="0.6"/>
+    <!-- Rounded sculpted leather spine (left) -->
+    <g clip-path="url(#bm-spine-clip)">
+      <path d="M40 31 C40 21.5 47 15 58 15 L63 15 L63 147 C55.5 147.2 50 150.5 49 157.5 C48.5 161.5 50 166 53 168.8 C44.5 166 40 157.5 40 146 Z" fill="url(#bm-spine-grad)"/>
+      <!-- Tactile leather grain on spine -->
+      <path d="M40 31 C40 21.5 47 15 58 15 L63 15 L63 147 C55.5 147.2 50 150.5 49 157.5 C48.5 161.5 50 166 53 168.8 C44.5 166 40 157.5 40 146 Z" fill="url(#bm-spine-grad)" filter="url(#bm-leather-grain)" opacity="0.65"/>
+      <!-- 4 Sculpted raised spine cords/bands with flanking gold-leaf fillets -->
+      <g>
+        <path d="M40 37 C46 34.5 55 34 62 34.5 L62 41 C55 40.5 46 41 40 43.5 Z" fill="url(#bm-band-grad)"/>
+        <path d="M40 36.2 C46 33.7 55 33.2 62 33.7" fill="none" stroke="url(#bm-gold-band)" stroke-width="1.05" opacity="0.9"/>
+        <path d="M40 44.2 C46 41.7 55 41.2 62 41.7" fill="none" stroke="url(#bm-gold-band)" stroke-width="0.9" opacity="0.72"/>
+        <path d="M40 68 C46 65.8 55 65.3 62 65.8 L62 72.3 C55 71.8 46 72.3 40 74.5 Z" fill="url(#bm-band-grad)"/>
+        <path d="M40 67.2 C46 65 55 64.5 62 65" fill="none" stroke="url(#bm-gold-band)" stroke-width="1.05" opacity="0.9"/>
+        <path d="M40 75.2 C46 73 55 72.5 62 73" fill="none" stroke="url(#bm-gold-band)" stroke-width="0.9" opacity="0.72"/>
+        <path d="M40 99 C46 97.2 55 96.7 62 97.2 L62 103.7 C55 103.2 46 103.7 40 105.5 Z" fill="url(#bm-band-grad)"/>
+        <path d="M40 98.2 C46 96.4 55 95.9 62 96.4" fill="none" stroke="url(#bm-gold-band)" stroke-width="1.05" opacity="0.9"/>
+        <path d="M40 106.2 C46 104.4 55 103.9 62 104.4" fill="none" stroke="url(#bm-gold-band)" stroke-width="0.9" opacity="0.72"/>
+        <path d="M40 130 C46 128.5 55 128 62 128.5 L62 135 C55 134.5 46 135 40 136.5 Z" fill="url(#bm-band-grad)"/>
+        <path d="M40 129.2 C46 127.7 55 127.2 62 127.7" fill="none" stroke="url(#bm-gold-band)" stroke-width="1.05" opacity="0.9"/>
+        <path d="M40 137.2 C46 135.7 55 135.2 62 135.7" fill="none" stroke="url(#bm-gold-band)" stroke-width="0.9" opacity="0.72"/>
+      </g>
+      <!-- Vertical glossy upper-left spine rim highlight (softened curved edge) -->
+      <path d="M46.5 25 L46.5 149" stroke="#ffa596" stroke-width="2.0" opacity="0.22" stroke-linecap="round"/>
+      <path d="M42.8 27 C42.8 21.5 47.2 16.8 55.2 16.2" fill="none" stroke="#ffd2c8" stroke-width="1.05" opacity="0.42" stroke-linecap="round"/>
+    </g>
+    <!-- Front crimson leather hardcover -->
+    <g clip-path="url(#bm-cover-clip)">
+      <!-- Base leather gradient -->
+      <path d="M51 24 C51 18.5 55.5 15 61 15 L167 19 C171.5 19.2 174.5 22.8 174.5 27.5 L175.5 137 C175.5 142 171.8 145.6 167 145.6 L62 147 C55.5 147 51 142.8 51 136.5 Z" fill="url(#bm-cover-grad)"/>
+      <!-- Pebble morocco texture overlay -->
+      <path d="M51 24 C51 18.5 55.5 15 61 15 L167 19 C171.5 19.2 174.5 22.8 174.5 27.5 L175.5 137 C175.5 142 171.8 145.6 167 145.6 L62 147 C55.5 147 51 142.8 51 136.5 Z" fill="url(#bm-cover-grad)" filter="url(#bm-leather-grain)" opacity="0.72"/>
+      <!-- Soft warm upper-left directional sheen -->
+      <path d="M51 24 C51 18.5 55.5 15 61 15 L167 19 C171.5 19.2 174.5 22.8 174.5 27.5 L175.5 137 C175.5 142 171.8 145.6 167 145.6 L62 147 C55.5 147 51 142.8 51 136.5 Z" fill="url(#bm-cover-sheen)"/>
+      <!-- French hinge groove crease -->
+      <rect x="61.5" y="14" width="6.5" height="135" fill="url(#bm-hinge-grad)"/>
+      <!-- Debossed stitch channel (subtle dark groove) -->
+      <path d="M72.5 21.8 L164.5 25 C167.2 25.1 169 27 169 29.5 L169.8 135.2 C169.8 137.8 168 139.6 165.4 139.7 L73.2 141 C70.8 141 69 139.2 69 136.8 L69 25.5 C69 23.2 70.4 21.7 72.5 21.8 Z" fill="none" stroke="#2d0307" stroke-width="2.1" opacity="0.58"/>
+      <!-- Fine warm cream-gold saddle stitching -->
+      <path d="M72.5 21.8 L164.5 25 C167.2 25.1 169 27 169 29.5 L169.8 135.2 C169.8 137.8 168 139.6 165.4 139.7 L73.2 141 C70.8 141 69 139.2 69 136.8 L69 25.5 C69 23.2 70.4 21.7 72.5 21.8 Z" fill="none" stroke="url(#bm-stitch-grad)" stroke-width="1.05" stroke-dasharray="3.2 2.4" stroke-linecap="round" opacity="0.92"/>
+      <!-- Blind-tooled recessed inner gold double frame -->
+      <path d="M79 30.2 L159 32.8 C160.8 32.9 162 34.2 162 36 L162.7 128.5 C162.7 130.3 161.4 131.6 159.6 131.6 L79.8 132.8 C78 132.8 76.8 131.6 76.8 129.8 L76.8 33.2 C76.8 31.4 77.6 30.2 79 30.2 Z" fill="none" stroke="#2b0306" stroke-width="1.7" opacity="0.65" transform="translate(0 0.7)"/>
+      <path d="M79 30.2 L159 32.8 C160.8 32.9 162 34.2 162 36 L162.7 128.5 C162.7 130.3 161.4 131.6 159.6 131.6 L79.8 132.8 C78 132.8 76.8 131.6 76.8 129.8 L76.8 33.2 C76.8 31.4 77.6 30.2 79 30.2 Z" fill="none" stroke="url(#bm-gold-foil)" stroke-width="1.15" opacity="0.9"/>
+      <!-- Delicate gold-foil corner fleurons -->
+      <g fill="url(#bm-gold-foil)" opacity="0.88">
+        <!-- top-left -->
+        <path d="M80 39 L80 33.5 L85.5 33.7 C83 34.8 81.2 36.6 80 39 Z"/>
+        <circle cx="84.5" cy="38" r="1.05"/>
+        <!-- top-right -->
+        <path d="M159 41.5 L159 36 L153.5 35.8 C156 36.9 157.8 38.8 159 41.5 Z"/>
+        <circle cx="154.5" cy="40.2" r="1.05"/>
+        <!-- bottom-left -->
+        <path d="M80 124 L80 129.5 L85.5 129.4 C83 128.2 81.2 126.4 80 124 Z"/>
+        <circle cx="84.5" cy="125" r="1.05"/>
+        <!-- bottom-right -->
+        <path d="M159.5 122.8 L159.5 128.3 L154 128.4 C156.5 127.2 158.3 125.4 159.5 122.8 Z"/>
+        <circle cx="155" cy="124" r="1.05"/>
+      </g>
+      <!-- Embossed gold-leaf medallion emblem cleanly positioned left of the silk ribbon -->
+      <g transform="translate(103.5 82)">
+        <!-- Debossed dark shadow impression in leather -->
+        <g transform="translate(0.4 1.15)" opacity="0.62">
+          <circle cx="0" cy="0" r="19.5" fill="none" stroke="#230205" stroke-width="2.3"/>
+          <circle cx="0" cy="0" r="15.8" fill="none" stroke="#230205" stroke-width="1"/>
+          <path d="M0 -11.2 L3 -3.7 L11 -3.1 L4.8 2.1 L6.7 9.9 L0 5.6 L-6.7 9.9 L-4.8 2.1 L-11 -3.1 L-3 -3.7 Z" fill="#230205"/>
+        </g>
+        <!-- Foil-stamped metallic gold emblem -->
+        <circle cx="0" cy="0" r="19.5" fill="none" stroke="url(#bm-gold-foil)" stroke-width="1.75" filter="url(#bm-emboss-glow)"/>
+        <circle cx="0" cy="0" r="15.8" fill="none" stroke="url(#bm-gold-foil)" stroke-width="0.9" opacity="0.9"/>
+        <!-- Cardinal dots -->
+        <circle cx="0" cy="-19.5" r="1.45" fill="#fff3b5"/>
+        <circle cx="19.5" cy="0" r="1.45" fill="#f3c556"/>
+        <circle cx="0" cy="19.5" r="1.45" fill="#b87611"/>
+        <circle cx="-19.5" cy="0" r="1.45" fill="#f7d571"/>
+        <!-- Center faceted embossed star -->
+        <path d="M0 -11.2 L3 -3.7 L11 -3.1 L4.8 2.1 L6.7 9.9 L0 5.6 L-6.7 9.9 L-4.8 2.1 L-11 -3.1 L-3 -3.7 Z" fill="url(#bm-gold-foil)" stroke="#7a4607" stroke-width="0.55"/>
+        <path d="M0 -11.2 L0 5.6 L-6.7 9.9 L-4.8 2.1 L-11 -3.1 L-3 -3.7 Z" fill="#fff7ca" opacity="0.34"/>
+      </g>
+      <!-- Subtle decorative horizontal gold rules under medallion -->
+      <g opacity="0.86">
+        <path d="M87 112.5 L120 112.2" stroke="#2c0306" stroke-width="1.35" opacity="0.65" transform="translate(0 0.85)"/>
+        <path d="M87 112.5 L120 112.2" stroke="url(#bm-gold-foil)" stroke-width="1.15"/>
+        <path d="M93.5 117.5 L113.5 117.3" stroke="#2c0306" stroke-width="1.05" opacity="0.65" transform="translate(0 0.8)"/>
+        <path d="M93.5 117.5 L113.5 117.3" stroke="url(#bm-gold-foil)" stroke-width="0.85"/>
+      </g>
+      <!-- Soft diagonal specular sheen over cover edge -->
+      <path d="M51 24 C51 18.5 55.5 15 61 15 L167 19 C171.5 19.2 174.5 22.8 174.5 27.5 L175.5 137 C175.5 142 171.8 145.6 167 145.6 L62 147 C55.5 147 51 142.8 51 136.5 Z" fill="none" stroke="#ffaea0" stroke-width="1.4" opacity="0.36"/>
+      <path d="M52 24 C52 19.2 55.8 15.9 61 15.9 L166.5 19.9" fill="none" stroke="#ffd8cc" stroke-width="1.2" opacity="0.58"/>
+    </g>
+    <!-- Front cover outer crisp dark bevel stroke -->
+    <path d="M40 31 C40 21.5 47 15 58 15 L167 19 C171.5 19.2 174.5 22.8 174.5 27.5 L175.5 137 C175.5 142 171.8 145.6 167 145.6 L62 147 C55.5 147 51 142.8 51 136.5" fill="none" stroke="#2f0307" stroke-width="0.95" opacity="0.82"/>
+    <!-- Hero woven silk gold bookmark ribbon draping over top cover edge (right third, clean breathing gap from medallion) -->
+    <g>
+      <!-- Soft cast shadow from ribbon onto leather cover -->
+      <path d="M130.5 16.5 L154 17.5 L154.8 103 L142.2 90.5 L130 103.5 Z" fill="#1e0205" opacity="0.52" transform="translate(2.4 4.0)" filter="url(#bm-ribbon-shadow)"/>
+      <!-- Ribbon top folded lip wrapping over top cover edge -->
+      <path d="M130 18.2 C130 14.0 132.2 12.2 135.4 12.4 L149.8 13.1 C152.5 13.3 154 15.2 154 19.2 Z" fill="url(#bm-ribbon-top)" stroke="#7c4607" stroke-width="0.7"/>
+      <path d="M132.6 14.0 L150.4 14.7" stroke="#fffce2" stroke-width="0.85" opacity="0.85"/>
+      <!-- Main draping woven silk ribbon body -->
+      <path d="M130 17.6 L154 18.6 C154.5 42 153.3 68 154.1 99.2 L141.8 86.8 L129.6 99.6 C130.2 69 129.4 44 130 17.6 Z" fill="url(#bm-ribbon-main)" stroke="#7b4506" stroke-width="0.75"/>
+      <!-- Soft satin vertical ripple overlay -->
+      <path d="M130 17.6 L154 18.6 C154.5 42 153.3 68 154.1 99.2 L141.8 86.8 L129.6 99.6 C130.2 69 129.4 44 130 17.6 Z" fill="url(#bm-ribbon-sheen)"/>
+      <!-- Subtle woven grosgrain selvage borders -->
+      <path d="M132.2 18.6 C131.8 45 132.3 69 131.9 95.4" fill="none" stroke="#fff5be" stroke-width="0.8" opacity="0.72"/>
+      <path d="M151.6 19.5 C152.0 45 151.2 69 151.7 95.1" fill="none" stroke="#fff2ab" stroke-width="0.65" opacity="0.48"/>
+      <!-- Fine dashed woven edge stitching on ribbon -->
+      <path d="M133.9 21 L133.6 93 M149.9 21.8 L150.1 92.8" fill="none" stroke="#915609" stroke-width="0.55" stroke-dasharray="1.8 1.8" opacity="0.45"/>
+      <!-- Crisp bright top-left highlight crease right below top fold -->
+      <path d="M130.8 19.3 L153.1 20.2" stroke="#fff8d6" stroke-width="0.8" opacity="0.74"/>
+      <!-- Subtle shadow inside swallowtail V-cut -->
+      <path d="M129.6 99.6 L141.8 86.8 L154.1 99.2" fill="none" stroke="#6c3c05" stroke-width="0.75" opacity="0.75"/>
+    </g>
+    <!-- Very soft spine-to-front crease polish -->
+    <path d="M62 16 L62 146" stroke="#2a0306" stroke-width="0.9" opacity="0.32"/>
+  </g>
 </svg>

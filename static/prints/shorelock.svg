@@ -1,23 +1,269 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#0c84c6" d="M-460 0H680V200H-460Z"/>
- <path fill="#075985" d="M-460 174Q-180 174 0 160Q90 148 134 72Q160 28 220 0H680V200H-460Z"/>
- <!-- Database cylinder (left-back) -->
- <g transform="translate(-14 6)">
-  <ellipse cx="86" cy="146" rx="44" ry="15" fill="#06314c"/>
-  <rect x="42" y="66" width="88" height="80" fill="#dbeafe"/>
-  <ellipse cx="86" cy="146" rx="44" ry="15" fill="#bfdbfe"/>
-  <path fill="none" stroke="#075985" stroke-width="3.5" d="M42 93A44 15 0 0 0 130 93M42 120A44 15 0 0 0 130 120"/>
-  <ellipse cx="86" cy="66" rx="44" ry="15" fill="#fff1cf" stroke="#075985" stroke-width="3"/>
- </g>
- <!-- Unlocked padlock (right-front) -->
- <!-- Open shackle -->
- <path fill="none" stroke="#06314c" stroke-width="11" stroke-linecap="round" d="M126 98V66A24 24 0 0 1 174 66V74" transform="translate(5 6)"/>
- <path fill="none" stroke="#fff1cf" stroke-width="11" stroke-linecap="round" d="M126 98V66A24 24 0 0 1 174 66V74"/>
- <!-- Lock body shadow -->
- <rect x="108" y="98" width="84" height="70" rx="11" fill="#06314c" transform="translate(6 6)"/>
- <!-- Lock body -->
- <rect x="108" y="98" width="84" height="70" rx="11" fill="#fbbf24"/>
- <!-- Keyhole -->
- <circle cx="150" cy="126" r="10" fill="#0c243c"/>
- <path fill="#0c243c" d="M145 131H155L159 152H141Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <!-- Anodized sapphire/cobalt blue database cylinder gradients -->
+    <linearGradient id="shorelock-db-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d2a5c"/>
+      <stop offset="0.11" stop-color="#1c549e"/>
+      <stop offset="0.24" stop-color="#69c6ff"/>
+      <stop offset="0.33" stop-color="#bfeaff"/>
+      <stop offset="0.44" stop-color="#2c84d6"/>
+      <stop offset="0.68" stop-color="#124a94"/>
+      <stop offset="0.88" stop-color="#0a2b61"/>
+      <stop offset="0.96" stop-color="#286cb8"/>
+      <stop offset="1" stop-color="#163e78"/>
+    </linearGradient>
+    <linearGradient id="shorelock-db-neck" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#040d21"/>
+      <stop offset="0.28" stop-color="#0d2854"/>
+      <stop offset="0.58" stop-color="#061736"/>
+      <stop offset="1" stop-color="#020814"/>
+    </linearGradient>
+    <radialGradient id="shorelock-db-top" cx="0.34" cy="0.28" r="0.72">
+      <stop offset="0" stop-color="#aee7ff"/>
+      <stop offset="0.28" stop-color="#48a8f0"/>
+      <stop offset="0.62" stop-color="#1966bd"/>
+      <stop offset="1" stop-color="#0b3675"/>
+    </radialGradient>
+    <linearGradient id="shorelock-db-rim" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#4a8bc7"/>
+      <stop offset="0.22" stop-color="#e3f7ff"/>
+      <stop offset="0.50" stop-color="#7ec7f5"/>
+      <stop offset="0.80" stop-color="#2869ad"/>
+      <stop offset="1" stop-color="#6eb4e6"/>
+    </linearGradient>
+    <linearGradient id="shorelock-db-inner-top" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#7ed4ff"/>
+      <stop offset="0.4" stop-color="#237ad1"/>
+      <stop offset="0.82" stop-color="#0e4591"/>
+      <stop offset="1" stop-color="#1f6bb8"/>
+    </linearGradient>
+    <radialGradient id="shorelock-led-green" cx="0.36" cy="0.30" r="0.68">
+      <stop offset="0" stop-color="#e8ffe0"/>
+      <stop offset="0.35" stop-color="#6df77b"/>
+      <stop offset="0.78" stop-color="#16ad39"/>
+      <stop offset="1" stop-color="#0a541c"/>
+    </radialGradient>
+    <radialGradient id="shorelock-led-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#69ff94" stop-opacity="0.70"/>
+      <stop offset="0.5" stop-color="#2ce060" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#1ca844" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Hardened brushed steel open shackle -->
+    <linearGradient id="shorelock-shackle-outer" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#5d6673"/>
+      <stop offset="0.18" stop-color="#eef4fa"/>
+      <stop offset="0.38" stop-color="#9ca6b3"/>
+      <stop offset="0.62" stop-color="#f7fbff"/>
+      <stop offset="0.82" stop-color="#6c7685"/>
+      <stop offset="1" stop-color="#3c434f"/>
+    </linearGradient>
+    <linearGradient id="shorelock-shackle-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f7fc"/>
+      <stop offset="0.45" stop-color="#b4bec9"/>
+      <stop offset="1" stop-color="#515a66"/>
+    </linearGradient>
+    <!-- Solid machined satin brass padlock body -->
+    <linearGradient id="shorelock-brass-top" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#fff8d4"/>
+      <stop offset="0.28" stop-color="#f2cf68"/>
+      <stop offset="0.68" stop-color="#c9932c"/>
+      <stop offset="1" stop-color="#8c5a10"/>
+    </linearGradient>
+    <linearGradient id="shorelock-brass-front" x1="0.06" y1="0" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#fff5c4"/>
+      <stop offset="0.14" stop-color="#f7d56f"/>
+      <stop offset="0.42" stop-color="#d9a132"/>
+      <stop offset="0.72" stop-color="#b0761b"/>
+      <stop offset="0.90" stop-color="#cf962e"/>
+      <stop offset="1" stop-color="#87540d"/>
+    </linearGradient>
+    <linearGradient id="shorelock-brass-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a87018"/>
+      <stop offset="0.38" stop-color="#7c4e0c"/>
+      <stop offset="0.76" stop-color="#5e3807"/>
+      <stop offset="1" stop-color="#8a5a12"/>
+    </linearGradient>
+    <linearGradient id="shorelock-brass-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#75c4ff" stop-opacity="0.28"/>
+      <stop offset="0.12" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="0.32" stop-color="#fff8d1" stop-opacity="0.06"/>
+      <stop offset="0.72" stop-color="#4d2c05" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffe085" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="shorelock-brass-collar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d4f0e"/>
+      <stop offset="0.28" stop-color="#ffe89c"/>
+      <stop offset="0.65" stop-color="#b87c1c"/>
+      <stop offset="1" stop-color="#5c3607"/>
+    </linearGradient>
+    <radialGradient id="shorelock-plug" cx="0.38" cy="0.32" r="0.68">
+      <stop offset="0" stop-color="#59452a"/>
+      <stop offset="0.48" stop-color="#2c2011"/>
+      <stop offset="1" stop-color="#140d06"/>
+    </radialGradient>
+    <!-- Soft ground shadows -->
+    <radialGradient id="shorelock-shadow-db" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#07152e" stop-opacity="0.52"/>
+      <stop offset="0.55" stop-color="#0b1f40" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0b1f40" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shorelock-shadow-lock" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1a1206" stop-opacity="0.56"/>
+      <stop offset="0.55" stop-color="#1e1508" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#1e1508" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shorelock-blur-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
+    <filter id="shorelock-blur-tight" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <clipPath id="shorelock-db-clip">
+      <path d="M26,38v110a56,17.5 0 0 0 112,0v-110z"/>
+    </clipPath>
+    <clipPath id="shorelock-body-clip">
+      <rect x="108" y="107.8" width="76" height="66.2" rx="9"/>
+    </clipPath>
+  </defs>
+  <!-- Layered soft studio cast shadows -->
+  <g>
+    <ellipse cx="84" cy="168" rx="64" ry="13.5" fill="url(#shorelock-shadow-db)" filter="url(#shorelock-blur-soft)"/>
+    <ellipse cx="82" cy="165" rx="46" ry="9" fill="#06142c" opacity="0.30" filter="url(#shorelock-blur-tight)"/>
+    <ellipse cx="156" cy="176" rx="46" ry="9.5" fill="url(#shorelock-shadow-lock)" filter="url(#shorelock-blur-soft)"/>
+    <ellipse cx="150" cy="174" rx="34" ry="5.5" fill="#170f05" opacity="0.38" filter="url(#shorelock-blur-tight)"/>
+  </g>
+  <!-- 3-Tier Anodized Sapphire-Blue Database Cylinder Stack -->
+  <g>
+    <!-- Bottom Platter -->
+    <path d="M26,115v32a56,17.5 0 0 0 112,0v-32Z" fill="url(#shorelock-db-side)"/>
+    <path d="M26,147a56,17.5 0 0 0 112,0" fill="none" stroke="#081c42" stroke-width="0.9" opacity="0.72"/>
+    <path d="M27.5,144.5a54.5,16.5 0 0 0 109,0" fill="none" stroke="#6cc8ff" stroke-width="0.75" opacity="0.28"/>
+    <!-- Subtle brushed-metal curved trim groove -->
+    <path d="M26.5,131a55.5,17 0 0 0 111,0" fill="none" stroke="#071e45" stroke-width="1.0" opacity="0.38"/>
+    <path d="M26.5,132.1a55.5,17 0 0 0 111,0" fill="none" stroke="#8ad8ff" stroke-width="0.55" opacity="0.24"/>
+    <!-- Recessed neck joint beneath middle platter -->
+    <ellipse cx="82" cy="115" rx="56" ry="17.5" fill="url(#shorelock-db-rim)"/>
+    <ellipse cx="82" cy="115" rx="54.2" ry="16.4" fill="url(#shorelock-db-top)"/>
+    <path d="M31,106v10a51,15.2 0 0 0 102,0v-10Z" fill="url(#shorelock-db-neck)"/>
+    <!-- Status LED (Bottom tier) -->
+    <circle cx="48" cy="143" r="6.8" fill="url(#shorelock-led-halo)"/>
+    <circle cx="48" cy="143" r="4.0" fill="#072247"/>
+    <circle cx="48" cy="143" r="3.1" fill="url(#shorelock-led-green)"/>
+    <ellipse cx="47.2" cy="141.8" rx="1.4" ry="0.9" fill="#ffffff" opacity="0.82"/>
+    <!-- Middle Platter -->
+    <path d="M26,77v31a56,17.5 0 0 0 112,0v-31Z" fill="url(#shorelock-db-side)"/>
+    <path d="M26,108a56,17.5 0 0 0 112,0" fill="none" stroke="#081c42" stroke-width="0.9" opacity="0.72"/>
+    <path d="M27.5,105.8a54.5,16.5 0 0 0 109,0" fill="none" stroke="#6cc8ff" stroke-width="0.75" opacity="0.30"/>
+    <path d="M26.5,93a55.5,17 0 0 0 111,0" fill="none" stroke="#071e45" stroke-width="1.0" opacity="0.38"/>
+    <path d="M26.5,94.1a55.5,17 0 0 0 111,0" fill="none" stroke="#8ad8ff" stroke-width="0.55" opacity="0.24"/>
+    <!-- Recessed neck joint beneath top platter -->
+    <ellipse cx="82" cy="77" rx="56" ry="17.5" fill="url(#shorelock-db-rim)"/>
+    <ellipse cx="82" cy="77" rx="54.2" ry="16.4" fill="url(#shorelock-db-top)"/>
+    <path d="M31,68v10a51,15.2 0 0 0 102,0v-10Z" fill="url(#shorelock-db-neck)"/>
+    <!-- Status LED (Middle tier) -->
+    <circle cx="48" cy="104" r="6.8" fill="url(#shorelock-led-halo)"/>
+    <circle cx="48" cy="104" r="4.0" fill="#072247"/>
+    <circle cx="48" cy="104" r="3.1" fill="url(#shorelock-led-green)"/>
+    <ellipse cx="47.2" cy="102.8" rx="1.4" ry="0.9" fill="#ffffff" opacity="0.82"/>
+    <!-- Top Platter -->
+    <path d="M26,38v32a56,17.5 0 0 0 112,0v-32Z" fill="url(#shorelock-db-side)"/>
+    <path d="M26,70a56,17.5 0 0 0 112,0" fill="none" stroke="#081c42" stroke-width="0.9" opacity="0.72"/>
+    <path d="M27.5,67.8a54.5,16.5 0 0 0 109,0" fill="none" stroke="#6cc8ff" stroke-width="0.75" opacity="0.32"/>
+    <path d="M26.5,54a55.5,17 0 0 0 111,0" fill="none" stroke="#071e45" stroke-width="1.0" opacity="0.38"/>
+    <path d="M26.5,55.1a55.5,17 0 0 0 111,0" fill="none" stroke="#8ad8ff" stroke-width="0.55" opacity="0.24"/>
+    <!-- Status LED (Top tier) -->
+    <circle cx="48" cy="65" r="6.8" fill="url(#shorelock-led-halo)"/>
+    <circle cx="48" cy="65" r="4.0" fill="#072247"/>
+    <circle cx="48" cy="65" r="3.1" fill="url(#shorelock-led-green)"/>
+    <ellipse cx="47.2" cy="63.8" rx="1.4" ry="0.9" fill="#ffffff" opacity="0.82"/>
+    <!-- Top Lid Beveled Deck & Concentric Machined Platter Groove -->
+    <ellipse cx="82" cy="38" rx="56" ry="17.5" fill="url(#shorelock-db-rim)"/>
+    <ellipse cx="82" cy="38" rx="54.2" ry="16.4" fill="url(#shorelock-db-top)"/>
+    <!-- Recessed machined platter ring on top lid -->
+    <ellipse cx="82" cy="38" rx="44.5" ry="12.8" fill="none" stroke="#0c3c7d" stroke-width="1.2" opacity="0.55"/>
+    <ellipse cx="82" cy="38" rx="43.5" ry="12.3" fill="url(#shorelock-db-inner-top)"/>
+    <ellipse cx="82" cy="37.4" rx="43.2" ry="11.9" fill="none" stroke="#a6e6ff" stroke-width="0.8" opacity="0.48"/>
+    <!-- Crisp glass-like upper-left specular reflection arc on top platter -->
+    <path d="M35,34A49,14 0 0 1 116,28Q74,36 35,34Z" fill="#ffffff" opacity="0.24"/>
+    <!-- Soft under-lip occlusion arcs beneath top & middle platters (clipped flush to cylinder wall) -->
+    <g clip-path="url(#shorelock-db-clip)">
+      <path d="M26,71a56,17.5 0 0 0 112,0" fill="none" stroke="#031026" stroke-width="2.2" opacity="0.34"/>
+      <path d="M26,109a56,17.5 0 0 0 112,0" fill="none" stroke="#031026" stroke-width="2.2" opacity="0.34"/>
+    </g>
+    <!-- Tiny warm gold bounce glint on far-right cylinders facing the brass padlock -->
+    <g clip-path="url(#shorelock-db-clip)">
+      <ellipse cx="128" cy="138" rx="22" ry="44" fill="#ffc959" opacity="0.16" filter="url(#shorelock-blur-soft)"/>
+      <!-- Soft shadow cast by foreground padlock onto lower-right of database stack -->
+      <rect x="98" y="102" width="48" height="68" rx="10" fill="#041028" opacity="0.52" filter="url(#shorelock-blur-tight)"/>
+    </g>
+  </g>
+  <!-- Open Brass Padlock with Brushed-Steel Shackle -->
+  <g>
+    <!-- Open Hardened Steel Shackle (raised generously with clear open air gap on right!) -->
+    <!-- Subtle dark core under-layer for cylindrical depth -->
+    <path d="M126,105 V66 A24,23.5 0 0 1 174,66 V77" fill="none" stroke="#363d47" stroke-width="14.5" stroke-linecap="butt"/>
+    <path d="M126,105 V66 A24,23.5 0 0 1 174,66 V77" fill="none" stroke="url(#shorelock-shackle-outer)" stroke-width="12.2" stroke-linecap="butt"/>
+    <!-- Bright curved studio highlight tracing upper-left arch of steel shackle -->
+    <path d="M122.4,100 V66 A27.2,26.5 0 0 1 163,45" fill="none" stroke="#ffffff" stroke-width="2.1" opacity="0.80"/>
+    <!-- Crisp machined inner shadow along right-inside bend -->
+    <path d="M131.5,98 V66 A18.5,18 0 0 1 168.5,66 V75" fill="none" stroke="#3c4452" stroke-width="1.35" opacity="0.58"/>
+    <!-- Machined chamfered end cap & locking notch on free right tip of open shackle -->
+    <rect x="167.9" y="75.2" width="12.2" height="5.0" rx="1.2" fill="url(#shorelock-shackle-shade)"/>
+    <ellipse cx="174" cy="80.1" rx="6.0" ry="1.8" fill="#4f5866"/>
+    <ellipse cx="174" cy="79.8" rx="4.4" ry="1.1" fill="#8b96a6" opacity="0.6"/>
+    <!-- Locking notch cut into inner left edge of the free right toe -->
+    <path d="M167.8,69.5 h4.2 v4.2 h-4.2 z" fill="#323945"/>
+    <line x1="168.2" y1="73.8" x2="172.0" y2="73.8" stroke="#e8eff7" stroke-width="0.7" opacity="0.7"/>
+    <!-- Solid 3D Machined Brass Padlock Body (subtle 3/4 thickness perspective!) -->
+    <!-- Right/bottom 3D dark bronze thickness extrusion -->
+    <path d="M116,101 L183,101 C188.5,101 192,105 192,110.5 L192,163 C192,168.5 188.5,172.5 182.5,172.5 L117,174 L117,106 Z" fill="url(#shorelock-brass-side)"/>
+    <!-- Pin-tumbler brass plug rivets visible along dark bronze right edge -->
+    <circle cx="187.5" cy="124" r="1.4" fill="#d9a441" opacity="0.62"/>
+    <circle cx="187.5" cy="133" r="1.4" fill="#d9a441" opacity="0.62"/>
+    <circle cx="187.5" cy="142" r="1.4" fill="#d9a441" opacity="0.62"/>
+    <circle cx="187.5" cy="151" r="1.4" fill="#d9a441" opacity="0.62"/>
+    <!-- Sloped top brass deck plane showing BOTH left shackle collar & empty right hole! -->
+    <path d="M108,113 C108,105.5 112.5,99.5 118.5,99.5 L181.5,99.5 C187.5,99.5 191.5,104 190.5,109.5 L182,113 Z" fill="url(#shorelock-brass-top)"/>
+    <!-- Crisp top-front bevel edge catching studio light -->
+    <line x1="115" y1="100.3" x2="182" y2="100.3" stroke="#fffce0" stroke-width="1.2" opacity="0.80"/>
+    <!-- Left shackle socket collar BACK rim + steel leg seated firmly inside -->
+    <ellipse cx="126" cy="103.8" rx="9.0" ry="3.2" fill="#593608" opacity="0.85"/>
+    <ellipse cx="126" cy="103.3" rx="7.6" ry="2.5" fill="url(#shorelock-brass-collar)"/>
+    <path d="M119.9,99 V103.3 A6.1,1.9 0 0 0 132.1,103.3 V99 Z" fill="url(#shorelock-shackle-outer)"/>
+    <!-- Front half of left brass socket lip -->
+    <path d="M118.4,103.3 A7.6,2.5 0 0 0 133.6,103.3" fill="none" stroke="#f5d170" stroke-width="1.2" opacity="0.82"/>
+    <!-- Empty RIGHT shackle socket hole (completely visible &#8212; unmistakable OPEN state!) -->
+    <ellipse cx="174" cy="103.8" rx="8.3" ry="3.2" fill="#fff3b8" opacity="0.58"/>
+    <ellipse cx="174" cy="103.3" rx="7.2" ry="2.8" fill="#211303"/>
+    <ellipse cx="174" cy="103.9" rx="5.8" ry="2.1" fill="#0b0601"/>
+    <!-- Main satin-brushed brass front face -->
+    <rect x="108" y="107.8" width="76" height="66.2" rx="9" fill="url(#shorelock-brass-front)"/>
+    <!-- Subtle brushed-brass vertical/horizontal grain & cool-blue GI bounce on left edge -->
+    <g clip-path="url(#shorelock-body-clip)">
+      <rect x="108" y="107.8" width="76" height="66.2" fill="url(#shorelock-brass-sheen)"/>
+      <line x1="108" y1="119" x2="184" y2="119" stroke="#ffffff" stroke-width="0.6" opacity="0.14"/>
+      <line x1="108" y1="130" x2="184" y2="130" stroke="#663c06" stroke-width="0.5" opacity="0.10"/>
+      <line x1="108" y1="148" x2="184" y2="148" stroke="#ffffff" stroke-width="0.5" opacity="0.10"/>
+      <line x1="108" y1="161" x2="184" y2="161" stroke="#4f2d04" stroke-width="0.6" opacity="0.14"/>
+      <!-- Soft diffused upper-left studio reflection -->
+      <ellipse cx="122" cy="120" rx="34" ry="26" fill="#fff9d6" opacity="0.22" filter="url(#shorelock-blur-soft)"/>
+    </g>
+    <!-- Crisp machined inner bevel rim (NO heavy dark outline!) -->
+    <rect x="108.7" y="108.5" width="74.6" height="64.8" rx="8.4" fill="none" stroke="#fff7cf" stroke-width="1.15" opacity="0.56"/>
+    <rect x="108" y="107.8" width="76" height="66.2" rx="9" fill="none" stroke="#6b4209" stroke-width="0.65" opacity="0.42"/>
+    <!-- Recessed Keyhole Cylinder Plug & Classic Keyhole Slot -->
+    <circle cx="146" cy="141.4" r="14.6" fill="#fff2b5" opacity="0.42"/>
+    <circle cx="146" cy="140.4" r="13.8" fill="#593506" opacity="0.78"/>
+    <circle cx="146" cy="140.4" r="12.2" fill="url(#shorelock-plug)"/>
+    <circle cx="146" cy="140.4" r="12.2" fill="none" stroke="#805820" stroke-width="0.7" opacity="0.45"/>
+    <!-- Bold unmistakable keyhole silhouette -->
+    <path d="M142.0,139.0 a6.1,6.1 0 1 1 8.0,0 l3.3,10.8 h-14.6 z" fill="#ffe699" opacity="0.28" transform="translate(0.5 0.6)"/>
+    <path d="M142.0,139.0 a6.1,6.1 0 1 1 8.0,0 l3.3,10.8 h-14.6 z" fill="#080502"/>
+    <!-- Subtle crisp bottom rim highlight on keyhole -->
+    <path d="M139.6,149.8 h12.8" fill="none" stroke="#f0c45d" stroke-width="0.65" opacity="0.38"/>
+    <!-- Small pinpoint studio glint on top-left chamfer corner of padlock body -->
+    <g transform="translate(113 111.5)">
+      <path d="M0 -3.5Q0.4 -0.4 3.5 0Q0.4 0.4 0 3.5Q-0.4 0.4 -3.5 0Q-0.4 -0.4 0 -3.5Z" fill="#fffdf0" opacity="0.86"/>
+    </g>
+  </g>
 </svg>

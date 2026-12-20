@@ -588,8 +588,6 @@ body {
 .entry-grid img {
   display: block;
   flex: none;
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--rule));
-  border-radius: 5px;
 }
 
 .entry-grid a:hover {
@@ -819,9 +817,7 @@ body {
   padding: 0;
   width: 154px;
   height: 140px;
-  border: 1px solid var(--rule);
   line-height: 0;
-  background: var(--surface);
   overflow: hidden;
 }
 
@@ -866,8 +862,6 @@ body {
 
 .index-thumb {
   flex: 0 0 auto;
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--rule));
-  border-radius: 5px;
   overflow: hidden;
   line-height: 0;
 }
@@ -1391,7 +1385,7 @@ body {
     gap: 4px;
   }
 
-  /* Flush full-bleed header banner right under the breadcrumb bar; SVG wings bleed edge-to-edge while preserving 11:10 art */
+  /* Center the icon above the title on narrow screens. */
   .stage .page-head--art {
     grid-template-columns: 1fr;
     gap: 0;
@@ -1400,10 +1394,8 @@ body {
 
   .stage .page-head--art .page-art {
     order: -1;
-    width: calc(100% + 2 * clamp(16px, 4vw, 44px));
+    width: 132px;
     height: 120px;
-    margin: calc(-1 * clamp(22px, 3.5vw, 38px)) calc(-1 * clamp(16px, 4vw, 44px)) 18px;
-    border: 0;
-    border-bottom: 1px solid var(--rule);
+    margin: 0 auto 18px;
   }
 }

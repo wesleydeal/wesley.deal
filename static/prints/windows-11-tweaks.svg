@@ -1,25 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#1b75d0" d="M-460 0H680V200H-460Z"/>
- <path fill="#0f4c92" d="M-460 170Q-180 170 0 155Q90 140 135 65Q160 22 220 0H680V200H-460Z"/>
- <!-- Window 4-pane grid shadow -->
- <g fill="#092952" transform="translate(6 7)">
-  <rect x="38" y="34" width="66" height="60" rx="6"/>
-  <rect x="114" y="34" width="66" height="60" rx="6"/>
-  <rect x="38" y="104" width="66" height="60" rx="6"/>
-  <rect x="114" y="104" width="66" height="60" rx="6"/>
- </g>
- <!-- Top-left, top-right, bottom-left panes -->
- <rect x="38" y="34" width="66" height="60" rx="6" fill="#fff1cf"/>
- <rect x="114" y="34" width="66" height="60" rx="6" fill="#fff1cf"/>
- <rect x="38" y="104" width="66" height="60" rx="6" fill="#fff1cf"/>
- <!-- Bottom-right pane: active tweak/toggle accent -->
- <rect x="114" y="104" width="66" height="60" rx="6" fill="#ffcc4b"/>
- <!-- Crisp slider controls overlaid across panes -->
- <rect x="52" y="57" width="38" height="14" rx="7" fill="#0f4c92"/>
- <circle cx="79" cy="64" r="5" fill="#fff1cf"/>
- <rect x="128" y="57" width="38" height="14" rx="7" fill="#1b75d0"/>
- <circle cx="139" cy="64" r="5" fill="#fff1cf"/>
- <path fill="none" stroke="#0f4c92" stroke-width="5" stroke-linecap="round" d="M54 126H88M54 142H76"/>
- <!-- Checkmark in golden tweaked pane -->
- <path fill="none" stroke="#092952" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M132 135L144 147L164 122"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="windows-11-tweaks-steel" x2="1" y2="0">
+      <stop offset="0" stop-color="#626e80"/>
+      <stop offset="0.167" stop-color="#ffffff"/>
+      <stop offset="0.333" stop-color="#bec8d2"/>
+      <stop offset="0.5" stop-color="#657080"/>
+      <stop offset="0.667" stop-color="#f9fdff"/>
+      <stop offset="0.833" stop-color="#8a96a4"/>
+      <stop offset="1" stop-color="#465264"/>
+    </linearGradient>
+    <linearGradient id="windows-11-tweaks-satin" x2="1" y2="0">
+      <stop offset="0" stop-color="#a1a8b1"/>
+      <stop offset="0.2" stop-color="#f1f6fb"/>
+      <stop offset="0.4" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#d9dfe5"/>
+      <stop offset="0.8" stop-color="#bfc7cf"/>
+      <stop offset="1" stop-color="#7d868f"/>
+    </linearGradient>
+    <linearGradient id="windows-11-tweaks-blued" x2=".85" y2="1">
+      <stop offset="0" stop-color="#93deff"/>
+      <stop offset="0.333" stop-color="#339bec"/>
+      <stop offset="0.667" stop-color="#1471c7"/>
+      <stop offset="1" stop-color="#04347f"/>
+    </linearGradient>
+    <filter id="windows-11-tweaks-blur3" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="windows-11-tweaks-blur5" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="windows-11-tweaks-azure" x2=".85" y2="1">
+      <stop offset="0" stop-color="#b4faff"/>
+      <stop offset="0.333" stop-color="#42cbff"/>
+      <stop offset="0.667" stop-color="#088aea"/>
+      <stop offset="1" stop-color="#0052bb"/>
+    </linearGradient>
+    <linearGradient id="windows-11-tweaks-ocean" x2=".85" y2="1">
+      <stop offset="0" stop-color="#53ceff"/>
+      <stop offset="0.333" stop-color="#0785f3"/>
+      <stop offset="0.667" stop-color="#0153cc"/>
+      <stop offset="1" stop-color="#002378"/>
+    </linearGradient>
+    <linearGradient id="windows-11-tweaks-handle" x2="1" y2="0">
+      <stop offset="0" stop-color="#530308"/>
+      <stop offset="0.143" stop-color="#ab0714"/>
+      <stop offset="0.286" stop-color="#e9271e"/>
+      <stop offset="0.429" stop-color="#ff5640"/>
+      <stop offset="0.571" stop-color="#ff9384"/>
+      <stop offset="0.714" stop-color="#dc160f"/>
+      <stop offset="0.857" stop-color="#94061a"/>
+      <stop offset="1" stop-color="#530008"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(110 98) scale(0.96) translate(-110 -100)">
+    <g transform="translate(3 2) rotate(-9 100 100)">
+      <g opacity="0.5" filter="url(#windows-11-tweaks-blur5)">
+        <rect x="28" y="35" width="144" height="145" rx="5" fill="#061636"/>
+      </g>
+      <rect x="26" y="32" width="69" height="69" rx="4" fill="#04255d"/>
+      <rect x="26" y="29" width="69" height="69" rx="4" fill="#0054a5"/>
+      <rect x="26" y="26" width="69" height="69" rx="4" fill="url(#windows-11-tweaks-azure)" stroke="#1c5fac" stroke-width="0.8"/>
+      <rect x="27" y="27" width="67" height="67" rx="3" fill="none" stroke="#fff" stroke-width="1" opacity="0.72"/>
+      <path d="M28 29h65v19l-65 25Z" fill="#fff" opacity="0.12"/>
+      <rect x="100" y="32" width="69" height="69" rx="4" fill="#04255d"/>
+      <rect x="100" y="29" width="69" height="69" rx="4" fill="#0054a5"/>
+      <rect x="100" y="26" width="69" height="69" rx="4" fill="url(#windows-11-tweaks-blued)" stroke="#1c5fac" stroke-width="0.8"/>
+      <rect x="101" y="27" width="67" height="67" rx="3" fill="none" stroke="#fff" stroke-width="1" opacity="0.72"/>
+      <path d="M102 29h65v19l-65 25Z" fill="#fff" opacity="0.12"/>
+      <rect x="26" y="106" width="69" height="69" rx="4" fill="#04255d"/>
+      <rect x="26" y="103" width="69" height="69" rx="4" fill="#0054a5"/>
+      <rect x="26" y="100" width="69" height="69" rx="4" fill="url(#windows-11-tweaks-blued)" stroke="#1c5fac" stroke-width="0.8"/>
+      <rect x="27" y="101" width="67" height="67" rx="3" fill="none" stroke="#fff" stroke-width="1" opacity="0.72"/>
+      <path d="M28 103h65v19l-65 25Z" fill="#fff" opacity="0.12"/>
+      <rect x="100" y="106" width="69" height="69" rx="4" fill="#04255d"/>
+      <rect x="100" y="103" width="69" height="69" rx="4" fill="#0054a5"/>
+      <rect x="100" y="100" width="69" height="69" rx="4" fill="url(#windows-11-tweaks-ocean)" stroke="#1c5fac" stroke-width="0.8"/>
+      <rect x="101" y="101" width="67" height="67" rx="3" fill="none" stroke="#fff" stroke-width="1" opacity="0.72"/>
+      <path d="M102 103h65v19l-65 25Z" fill="#fff" opacity="0.12"/>
+    </g>
+    <g transform="translate(28 7) rotate(32 110 100)">
+      <g opacity="0.5" filter="url(#windows-11-tweaks-blur3)">
+        <rect x="90" y="16" width="48" height="95" rx="15" fill="#0c1121"/>
+        <rect x="106" y="99" width="16" height="92" rx="3" fill="#071029"/>
+      </g>
+      <path d="M103 92h14v66l3 14 -3 16h-14l-3 -16 3 -14Z" fill="url(#windows-11-tweaks-steel)" stroke="#354352" stroke-width="0.8"/>
+      <rect x="86" y="12" width="48" height="88" rx="16" fill="url(#windows-11-tweaks-handle)" stroke="#7c0c09" stroke-width="1"/>
+      <rect x="83" y="90" width="54" height="13" rx="6" fill="url(#windows-11-tweaks-handle)" stroke="#580913" stroke-width="1"/>
+      <rect x="94" y="102" width="32" height="9" rx="3" fill="url(#windows-11-tweaks-satin)" stroke="#4a5060" stroke-width="1"/>
+      <path d="M90 28Q90 15 109 15" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/>
+      <rect x="98" y="29" width="9" height="52" rx="5" fill="#830000" stroke="#ff8c74" stroke-width="0.8" opacity="0.67"/>
+      <rect x="117" y="29" width="9" height="52" rx="5" fill="#750304" stroke="#fa756e" stroke-width="0.8" opacity="0.7"/>
+      <path d="M96 33v43" fill="none" stroke="#fff" stroke-width="2" opacity="0.52"/>
+      <path d="M115 33v43" fill="none" stroke="#fff" stroke-width="1" opacity="0.37"/>
+    </g>
+  </g>
 </svg>

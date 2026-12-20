@@ -1,15 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#101233" d="M-460 0H680V200H-460Z"/>
- <g transform="rotate(-13 110 100)">
-  <path fill="none" stroke="#31dcc7" stroke-width="7" d="M-64 100Q-35 196 0 100C38 4 72 4 110 100S182 196 220 100Q255 4 284 100"/>
-  <path fill="none" stroke="#40b6cf" stroke-width="4" d="M-64 100Q-35 172 0 100C38 28 72 28 110 100S182 172 220 100Q255 28 284 100"/>
-  <path fill="none" stroke="#6674ee" stroke-width="4" d="M-64 100Q-35 148 0 100C38 52 72 52 110 100S182 148 220 100Q255 52 284 100"/>
-  <path fill="none" stroke="#ae67fb" stroke-width="5" d="M-64 100Q-35 124 0 100C38 76 72 76 110 100S182 124 220 100Q255 76 284 100"/>
-  <path fill="none" stroke="#f29aff" stroke-width="3" d="M-64 100Q-35 100 0 100C38 100 72 100 110 100S182 100 220 100Q255 100 284 100"/>
-  <path fill="none" stroke="#ae67fb" stroke-width="5" d="M-64 100Q-35 76 0 100C38 124 72 124 110 100S182 76 220 100Q255 124 284 100"/>
-  <path fill="none" stroke="#6674ee" stroke-width="4" d="M-64 100Q-35 52 0 100C38 148 72 148 110 100S182 52 220 100Q255 148 284 100"/>
-  <path fill="none" stroke="#40b6cf" stroke-width="4" d="M-64 100Q-35 28 0 100C38 172 72 172 110 100S182 28 220 100Q255 172 284 100"/>
-  <path fill="none" stroke="#31dcc7" stroke-width="7" d="M-64 100Q-35 4 0 100C38 196 72 196 110 100S182 4 220 100Q255 196 284 100"/>
-  <circle cx="110" cy="100" r="8" fill="#fff1cf"/>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="resonance-red" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9e82"/>
+      <stop offset="0.5" stop-color="#ff3926"/>
+      <stop offset="1" stop-color="#b00710"/>
+    </linearGradient>
+    <linearGradient id="resonance-edge" x2="0" y2="1">
+      <stop offset="0" stop-color="#838c94"/>
+      <stop offset="0.25" stop-color="#d6dce1"/>
+      <stop offset="0.5" stop-color="#78818a"/>
+      <stop offset="0.75" stop-color="#303740"/>
+      <stop offset="1" stop-color="#171a22"/>
+    </linearGradient>
+    <linearGradient id="resonance-graphite" x2=".85" y2="1">
+      <stop offset="0" stop-color="#626975"/>
+      <stop offset="0.333" stop-color="#343b44"/>
+      <stop offset="0.667" stop-color="#222630"/>
+      <stop offset="1" stop-color="#151720"/>
+    </linearGradient>
+    <linearGradient id="resonance-well" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="0.5" stop-color="#151820"/>
+      <stop offset="1" stop-color="#60616a"/>
+    </linearGradient>
+    <radialGradient id="resonance-teal" cx=".36" cy=".23" r=".78">
+      <stop offset="0" stop-color="#116e77"/>
+      <stop offset="0.333" stop-color="#0d4851"/>
+      <stop offset="0.667" stop-color="#071c25"/>
+      <stop offset="1" stop-color="#010917"/>
+    </radialGradient>
+    <linearGradient id="resonance-black" x2="1" y2="0">
+      <stop offset="0" stop-color="#30343a"/>
+      <stop offset="0.333" stop-color="#141619"/>
+      <stop offset="0.667" stop-color="#000000"/>
+      <stop offset="1" stop-color="#11141a"/>
+    </linearGradient>
+    <radialGradient id="resonance-led" cx=".36" cy=".23" r=".78">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.333" stop-color="#eaffb0"/>
+      <stop offset="0.667" stop-color="#7ef707"/>
+      <stop offset="1" stop-color="#148408"/>
+    </radialGradient>
+    <filter id="resonance-blur1" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+    <filter id="resonance-blur3" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <linearGradient id="resonance-case" x2=".85" y2="1">
+      <stop offset="0" stop-color="#eef0e9"/>
+      <stop offset="0.333" stop-color="#ccd2d0"/>
+      <stop offset="0.667" stop-color="#aab3af"/>
+      <stop offset="1" stop-color="#717e80"/>
+    </linearGradient>
+    <linearGradient id="resonance-bakelite" x2="0" y2="1">
+      <stop offset="0" stop-color="#585f60"/>
+      <stop offset="0.333" stop-color="#252b30"/>
+      <stop offset="0.667" stop-color="#161c21"/>
+      <stop offset="1" stop-color="#090a0c"/>
+    </linearGradient>
+  </defs>
+  <g opacity="0.31" filter="url(#resonance-blur3)">
+    <ellipse cx="105" cy="177" rx="92" ry="6" fill="#131625"/>
+  </g>
+  <g opacity="0.46" filter="url(#resonance-blur1)">
+    <ellipse cx="105" cy="177" rx="69.0" ry="3.12" fill="#151423"/>
+  </g>
+  <path d="M9 56L34 28Q37 25 44 25H199Q209 25 209 35V145L189 169L170 146Z" fill="url(#resonance-edge)"/>
+  <path d="M10 55L35 28Q39 25 44 25H199L184 52Z" fill="url(#resonance-case)"/>
+  <path d="M69 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M75 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M81 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M87 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M93 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M99 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M105 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M111 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M117 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M123 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M129 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M135 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M141 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M147 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M153 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <path d="M159 30l-10 14" fill="none" stroke="#79817f" stroke-width="2"/>
+  <rect x="19" y="161" width="31" height="17" rx="5" fill="url(#resonance-black)"/>
+  <rect x="150" y="161" width="31" height="17" rx="5" fill="url(#resonance-black)"/>
+  <rect x="9" y="49" width="183" height="122" rx="8" fill="url(#resonance-case)" stroke="#555d5d" stroke-width="1"/>
+  <rect x="11" y="50" width="179" height="119" rx="7" fill="none" stroke="#fff" stroke-width="1"/>
+  <rect x="17" y="57" width="129" height="106" rx="12" fill="url(#resonance-well)"/>
+  <rect x="22" y="62" width="119" height="95" rx="16" fill="url(#resonance-teal)" stroke="#445859" stroke-width="2"/>
+  <path d="M32 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M42 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M52 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M62 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M72 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M82 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M92 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M102 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M112 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M122 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M132 68v83" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 70h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 80h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 90h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 100h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 110h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 120h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 130h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 140h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <path d="M26 150h110" fill="none" stroke="#83c7ab" stroke-width="0.65" opacity="0.48"/>
+  <g opacity="0.85" filter="url(#resonance-blur3)">
+    <path d="M26 110q14 -68 28 0t28 0 28 0 27 0" fill="none" stroke="#00ff93" stroke-width="6"/>
+  </g>
+  <path d="M26 110q14 -68 28 0t28 0 28 0 27 0" fill="none" stroke="#4dff95" stroke-width="3"/>
+  <path d="M26 110q14 -68 28 0t28 0 28 0 27 0" fill="none" stroke="#e3ffb7" stroke-width="1.25"/>
+  <path d="M24 110V80q0 -16 17 -16h83q14 0 14 14Q69 85 24 110" fill="#fff" opacity="0.1"/>
+  <g transform="rotate(-135 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-108 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-81 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-54 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-27 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(0 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(27 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(54 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(81 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(108 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(135 168 81)">
+    <path d="M168 65v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <ellipse cx="169" cy="84" rx="12" ry="12" fill="#313835"/>
+  <ellipse cx="168" cy="81" rx="11" ry="11" fill="url(#resonance-bakelite)" stroke="#202527" stroke-width="0.7"/>
+  <ellipse cx="167" cy="80" rx="8.8" ry="8.8" fill="url(#resonance-graphite)" stroke="#737779" stroke-width="0.8"/>
+  <path d="M167 80l-3 -7.15" fill="none" stroke="#fdfceb" stroke-width="1.8"/>
+  <g transform="rotate(-135 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-108 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-81 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-54 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(-27 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(0 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(27 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(54 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(81 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(108 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <g transform="rotate(135 168 122)">
+    <path d="M168 106v2" fill="none" stroke="#25272a" stroke-width="1"/>
+  </g>
+  <ellipse cx="169" cy="125" rx="12" ry="12" fill="#313835"/>
+  <ellipse cx="168" cy="122" rx="11" ry="11" fill="url(#resonance-bakelite)" stroke="#202527" stroke-width="0.7"/>
+  <ellipse cx="167" cy="121" rx="8.8" ry="8.8" fill="url(#resonance-graphite)" stroke="#737779" stroke-width="0.8"/>
+  <path d="M167 121l-3 -7.15" fill="none" stroke="#fdfceb" stroke-width="1.8"/>
+  <rect x="154" y="147" width="29" height="12" rx="3" fill="url(#resonance-well)"/>
+  <ellipse cx="161" cy="153" rx="3" ry="3" fill="url(#resonance-led)"/>
+  <rect x="168" y="149" width="11" height="8" rx="1" fill="url(#resonance-red)"/>
 </svg>
