@@ -60,6 +60,7 @@
       <stop offset="1" stop-color="#090a0c"/>
     </linearGradient>
   </defs>
+  <g transform="translate(110 100) scale(0.93) translate(-110 -100)">
   <g opacity="0.31" filter="url(#resonance-blur3)">
     <ellipse cx="105" cy="177" rx="92" ry="6" fill="#131625"/>
   </g>
@@ -193,4 +194,5 @@
   <rect x="154" y="147" width="29" height="12" rx="3" fill="url(#resonance-well)"/>
   <ellipse cx="161" cy="153" rx="3" ry="3" fill="url(#resonance-led)"/>
   <rect x="168" y="149" width="11" height="8" rx="1" fill="url(#resonance-red)"/>
+  </g>
 </svg>

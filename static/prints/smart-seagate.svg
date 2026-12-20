@@ -82,7 +82,7 @@
       <stop offset="1" stop-color="#fefbdb" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <g transform="translate(110 98) scale(0.94) translate(-110 -100)">
+  <g transform="translate(110 100) scale(1.01) translate(-110 -100)">
     <g transform="translate(0 11) rotate(16 110 100) scale(1 .89)">
       <g opacity="0.5" filter="url(#smart-seagate-blur5)">
         <rect x="45" y="27" width="133" height="163" rx="10" fill="#121824"/>

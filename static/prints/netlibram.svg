@@ -100,6 +100,7 @@
       <stop offset="1" stop-color="#3e0b73"/>
     </linearGradient>
   </defs>
+  <g transform="translate(110 95) scale(1.09) translate(-110 -96)">
   <g>
     <!-- Soft studio ground shadow + translucent amethyst caustic glow -->
     <ellipse cx="115" cy="178" rx="64" ry="11.0" fill="url(#netlibram-shadow-main)" filter="url(#netlibram-blur-soft)"/>
@@ -175,5 +176,6 @@
       <circle r="3.6" fill="#f7e3ff" opacity="0.32" filter="url(#netlibram-sparkle-blur)"/>
       <path d="M0 -4.2Q0.45 -0.45 4.2 0Q0.45 0.45 0 4.2Q-0.45 0.45 -4.2 0Q-0.45 -0.45 0 -4.2Z" fill="#ffffff" opacity="0.88"/>
     </g>
+  </g>
   </g>
 </svg>

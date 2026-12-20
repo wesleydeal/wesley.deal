@@ -55,14 +55,14 @@
       <stop offset="1" stop-color="#8d99aa"/>
     </linearGradient>
   </defs>
-  <g transform="translate(110 94) scale(0.91) translate(-110 -100)">
+  <g transform="translate(108 99) scale(0.99) translate(-110 -100)">
     <g transform="translate(0 1) rotate(39 110 100) scale(1 .96)">
       <g opacity="0.5" filter="url(#pc-setup-blur5)">
         <rect x="72" y="60" width="86" height="141" rx="19" fill="#111326"/>
         <rect x="82" y="12" width="66" height="58" rx="2" fill="#111326"/>
       </g>
-      <rect x="77" y="6" width="66" height="58" rx="2" fill="url(#pc-setup-edge)" stroke="#434958" stroke-width="1"/>
-      <rect x="77" y="5" width="65" height="54" rx="1" fill="url(#pc-setup-usb)" stroke="#fff" stroke-width="0.7"/>
+      <rect x="77" y="6" width="66" height="58" rx="2" fill="url(#pc-setup-edge)" stroke="#2c3340" stroke-width="1.4"/>
+      <rect x="77" y="5" width="65" height="54" rx="1" fill="url(#pc-setup-usb)" stroke="#7a8594" stroke-width="0.9"/>
       <path d="M140 6v48" fill="none" stroke="#74818e" stroke-width="1"/>
       <path d="M110 6v9h-3v6h6v7h-3v19" fill="none" stroke="#7d848d" stroke-width="0.8"/>
       <rect x="86" y="15" width="15" height="13" rx="1" fill="#fff"/>

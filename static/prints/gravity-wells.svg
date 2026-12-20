@@ -69,8 +69,9 @@
     </linearGradient>
   </defs>
   <!-- Grounded soft contact shadow + warm amber reflection -->
-  <ellipse cx="110" cy="180" rx="66" ry="7" fill="#170b06" opacity="0.28" filter="url(#gravity-wells-shadow)"/>
-  <ellipse cx="108" cy="179" rx="42" ry="4.5" fill="#e05c0e" opacity="0.24" filter="url(#gravity-wells-soft)"/>
+  <ellipse cx="110" cy="182" rx="70" ry="7.5" fill="#170b06" opacity="0.30" filter="url(#gravity-wells-shadow)"/>
+  <ellipse cx="108" cy="181" rx="46" ry="4.5" fill="#e05c0e" opacity="0.26" filter="url(#gravity-wells-soft)"/>
+  <g transform="translate(110 95) scale(1.13) translate(-110 -96)">
   <!-- Clean warm corona halo (softly blurred so zero circular boundary is visible) -->
   <circle cx="110" cy="96" r="76" fill="url(#gravity-wells-corona)" filter="url(#gravity-wells-bloom)"/>
   <!-- Delicate tilted orbital particle trails -->
@@ -155,4 +156,5 @@
   <circle cx="146" cy="134" r="1.05" fill="#ff8b38" opacity="0.78"/>
   <circle cx="92" cy="39" r="0.95" fill="#fff0bd" opacity="0.84"/>
   <circle cx="186" cy="86" r="1" fill="#ff7224" opacity="0.76"/>
+  </g>
 </svg>

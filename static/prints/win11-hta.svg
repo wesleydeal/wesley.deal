@@ -1,100 +1,134 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" stroke-linejoin="round" stroke-linecap="round">
   <defs>
-    <linearGradient id="win11-hta-aqua" x2="0" y2="1">
-      <stop offset="0" stop-color="#3087f5"/>
-      <stop offset="0.5" stop-color="#005ae3"/>
-      <stop offset="1" stop-color="#49cbff"/>
-    </linearGradient>
-    <radialGradient id="win11-hta-ruby" cx=".36" cy=".23" r=".78">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.333" stop-color="#ff7052"/>
-      <stop offset="0.667" stop-color="#e71010"/>
-      <stop offset="1" stop-color="#8b0310"/>
-    </radialGradient>
-    <linearGradient id="win11-hta-edge" x2="0" y2="1">
-      <stop offset="0" stop-color="#838c94"/>
-      <stop offset="0.25" stop-color="#d6dce1"/>
-      <stop offset="0.5" stop-color="#78818a"/>
-      <stop offset="0.75" stop-color="#303740"/>
-      <stop offset="1" stop-color="#171a22"/>
-    </linearGradient>
-    <linearGradient id="win11-hta-graphite" x2=".85" y2="1">
-      <stop offset="0" stop-color="#626975"/>
-      <stop offset="0.333" stop-color="#343b44"/>
-      <stop offset="0.667" stop-color="#222630"/>
-      <stop offset="1" stop-color="#151720"/>
-    </linearGradient>
-    <filter id="win11-hta-blur3" x="-60%" y="-100%" width="220%" height="300%">
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
-    <filter id="win11-hta-blur5" x="-60%" y="-100%" width="220%" height="300%">
+    <filter id="win11-hta-shadow" x="-30%" y="-30%" width="160%" height="180%">
       <feGaussianBlur stdDeviation="5"/>
     </filter>
-    <radialGradient id="win11-hta-ice" cx=".36" cy=".23" r=".78">
-      <stop offset="0" stop-color="#7df4ff"/>
-      <stop offset="0.333" stop-color="#00b4f9"/>
-      <stop offset="0.667" stop-color="#0072dc"/>
-      <stop offset="1" stop-color="#032a75"/>
-    </radialGradient>
-    <linearGradient id="win11-hta-title" x2="0" y2="1">
-      <stop offset="0" stop-color="#fafafa"/>
-      <stop offset="0.5" stop-color="#d7d7d7"/>
-      <stop offset="1" stop-color="#b2b3b3"/>
+    <filter id="win11-hta-cursor-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <!-- Frosted Mica window frame & title bar -->
+    <linearGradient id="win11-hta-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b99ab"/>
+      <stop offset="0.5" stop-color="#5d6b7d"/>
+      <stop offset="1" stop-color="#364252"/>
     </linearGradient>
-    <linearGradient id="win11-hta-dialog" x2="0" y2="1">
-      <stop offset="0" stop-color="#f6f6f6"/>
-      <stop offset="1" stop-color="#e1e1e1"/>
+    <linearGradient id="win11-hta-titlebar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef4fc"/>
+      <stop offset="0.55" stop-color="#dde8f6"/>
+      <stop offset="1" stop-color="#cddced"/>
     </linearGradient>
-    <linearGradient id="win11-hta-button" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset="0.333" stop-color="#e5e5e5"/>
-      <stop offset="0.667" stop-color="#bbb"/>
-      <stop offset="1" stop-color="#ccc"/>
+    <linearGradient id="win11-hta-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcfdff"/>
+      <stop offset="0.6" stop-color="#f3f6fb"/>
+      <stop offset="1" stop-color="#e7edf5"/>
     </linearGradient>
-    <radialGradient id="win11-hta-traffic" cx=".36" cy=".23" r=".78">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset="0.333" stop-color="#c9ff6b"/>
-      <stop offset="0.667" stop-color="#60d72d"/>
-      <stop offset="1" stop-color="#1e8f0f"/>
+    <linearGradient id="win11-hta-footer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3eaf3"/>
+      <stop offset="1" stop-color="#d5dfec"/>
+    </linearGradient>
+    <!-- Windows 11 close button subtle crimson hover/gloss -->
+    <linearGradient id="win11-hta-close" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef6b68"/>
+      <stop offset="0.5" stop-color="#d9383a"/>
+      <stop offset="1" stop-color="#b02226"/>
+    </linearGradient>
+    <!-- Windows 11 Fluent accent blue -->
+    <radialGradient id="win11-hta-info" cx="0.34" cy="0.24" r="0.78">
+      <stop offset="0" stop-color="#6dd5ff"/>
+      <stop offset="0.32" stop-color="#1a98f0"/>
+      <stop offset="0.72" stop-color="#0067c0"/>
+      <stop offset="1" stop-color="#003b7a"/>
     </radialGradient>
-    <radialGradient id="win11-hta-amber" cx=".36" cy=".23" r=".78">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset="0.333" stop-color="#ffea70"/>
-      <stop offset="0.667" stop-color="#ffb808"/>
-      <stop offset="1" stop-color="#c06300"/>
-    </radialGradient>
+    <linearGradient id="win11-hta-primary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3ca4f5"/>
+      <stop offset="0.45" stop-color="#0078d4"/>
+      <stop offset="1" stop-color="#00539e"/>
+    </linearGradient>
+    <linearGradient id="win11-hta-secondary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#eef2f7"/>
+      <stop offset="1" stop-color="#d7dfe9"/>
+    </linearGradient>
+    <linearGradient id="win11-hta-cursor" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#525b68"/>
+      <stop offset="0.4" stop-color="#282f3a"/>
+      <stop offset="1" stop-color="#11151d"/>
+    </linearGradient>
+    <clipPath id="win11-hta-winclip">
+      <rect x="16" y="26" width="184" height="134" rx="11"/>
+    </clipPath>
   </defs>
-  <g opacity="0.4" filter="url(#win11-hta-blur5)">
-    <rect x="15" y="39" width="185" height="129" rx="9" fill="#0f1420"/>
-  </g>
-  <rect x="14" y="32" width="185" height="130" rx="9" fill="url(#win11-hta-edge)" stroke="#474e5b" stroke-width="1"/>
-  <rect x="14" y="31" width="185" height="129" rx="9" fill="url(#win11-hta-title)" stroke="#7c8189" stroke-width="1"/>
-  <rect x="15" y="32" width="183" height="126" rx="8" fill="none" stroke="#fff" stroke-width="1"/>
-  <path d="M15 54h183v97q0 8 -8 8H23q-8 0 -8 -8Z" fill="url(#win11-hta-dialog)"/>
-  <path d="M15 53h183" fill="none" stroke="#858585" stroke-width="1"/>
-  <path d="M15 54h183" fill="none" stroke="#fff" stroke-width="1"/>
-  <ellipse cx="27" cy="43" rx="5.8" ry="5.8" fill="url(#win11-hta-ruby)" stroke="#696864" stroke-width="0.75"/>
-  <ellipse cx="26" cy="40" rx="2.8" ry="1.3" fill="#fff" opacity="0.64"/>
-  <ellipse cx="43" cy="43" rx="5.8" ry="5.8" fill="url(#win11-hta-amber)" stroke="#696864" stroke-width="0.75"/>
-  <ellipse cx="42" cy="40" rx="2.8" ry="1.3" fill="#fff" opacity="0.64"/>
-  <ellipse cx="59" cy="43" rx="5.8" ry="5.8" fill="url(#win11-hta-traffic)" stroke="#696864" stroke-width="0.75"/>
-  <ellipse cx="58" cy="40" rx="2.8" ry="1.3" fill="#fff" opacity="0.64"/>
-  <rect x="25" y="64" width="48" height="48" rx="10" fill="url(#win11-hta-ice)" stroke="#1d4771" stroke-width="1"/>
-  <path d="M28 84V75Q28 66 37 66H62Q71 66 71 75V80Z" fill="#fff" opacity="0.35"/>
-  <ellipse cx="49" cy="77" rx="4" ry="4" fill="#fff"/>
-  <path d="M42 85h11v16h4v3H42v-3h4V88h-4Z" fill="#fff"/>
-  <path d="M85 71h76" fill="none" stroke="#32353b" stroke-width="5"/>
-  <path d="M84 83h97M84 90h90M84 97h72M84 104h81" fill="none" stroke="#868789" stroke-width="2"/>
-  <path d="M24 120h164" fill="none" stroke="#bfc2c6" stroke-width="1"/>
-  <path d="M24 121h164" fill="none" stroke="#fff" stroke-width="1"/>
-  <rect x="70" y="130" width="54" height="20" rx="10" fill="url(#win11-hta-button)" stroke="#747985" stroke-width="0.85"/>
-  <rect x="73" y="131" width="48" height="8" rx="4" fill="#fff" opacity="0.51"/>
-  <rect x="131" y="130" width="54" height="20" rx="10" fill="url(#win11-hta-aqua)" stroke="#747985" stroke-width="0.85"/>
-  <rect x="134" y="131" width="48" height="8" rx="4" fill="#fff" opacity="0.51"/>
-  <g opacity="0.5" filter="url(#win11-hta-blur3)">
-    <g transform="translate(2 5)">
-      <path d="M149 106l56 34 -23 5 15 29 -15 8 -15 -30 -17 18Z" fill="#081329"/>
+
+  <!-- Grounded drop shadow -->
+  <rect x="18" y="34" width="184" height="134" rx="11" fill="#0d1726" opacity="0.34" filter="url(#win11-hta-shadow)"/>
+
+  <!-- Window outer bevel / chassis -->
+  <rect x="15" y="25" width="186" height="136" rx="12" fill="url(#win11-hta-frame)"/>
+
+  <!-- Clipped window interior -->
+  <g clip-path="url(#win11-hta-winclip)">
+    <!-- Main body -->
+    <rect x="16" y="26" width="184" height="134" fill="url(#win11-hta-body)"/>
+
+    <!-- Windows 11 Mica title bar -->
+    <rect x="16" y="26" width="184" height="28" fill="url(#win11-hta-titlebar)"/>
+    <line x1="16" y1="54" x2="200" y2="54" stroke="#b9c9dd" stroke-width="1"/>
+    <line x1="16" y1="55" x2="200" y2="55" stroke="#ffffff" stroke-width="1" opacity="0.85"/>
+
+    <!-- Mini Windows 11 4-pane emblem on left of title bar -->
+    <g transform="translate(26 33)">
+      <rect x="0" y="0" width="6.2" height="6.2" rx="1" fill="#1890e8"/>
+      <rect x="7.4" y="0" width="6.2" height="6.2" rx="1" fill="#28a0f5"/>
+      <rect x="0" y="7.4" width="6.2" height="6.2" rx="1" fill="#006ec4"/>
+      <rect x="7.4" y="7.4" width="6.2" height="6.2" rx="1" fill="#0c7fd8"/>
     </g>
+    <!-- Subtle title bar text line -->
+    <line x1="47" y1="40" x2="94" y2="40" stroke="#536377" stroke-width="3.2"/>
+
+    <!-- Windows 11 right-aligned caption controls: minimize, maximize, close -->
+    <!-- Minimize -->
+    <line x1="130" y1="41" x2="140" y2="41" stroke="#475569" stroke-width="1.8"/>
+    <!-- Maximize -->
+    <rect x="151" y="35.5" width="9" height="9" rx="1.4" fill="none" stroke="#475569" stroke-width="1.6"/>
+    <!-- Close button (classic Windows red top-right cap) -->
+    <rect x="171" y="26" width="29" height="28" fill="url(#win11-hta-close)"/>
+    <rect x="171" y="26" width="29" height="12" fill="#ffffff" opacity="0.16"/>
+    <path d="M181 36l9 9M190 36l-9 9" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+
+    <!-- Windows 11 ContentDialog footer strip -->
+    <rect x="16" y="118" width="184" height="42" fill="url(#win11-hta-footer)"/>
+    <line x1="16" y1="118" x2="200" y2="118" stroke="#c3cfdf" stroke-width="1"/>
+    <line x1="16" y1="119" x2="200" y2="119" stroke="#ffffff" stroke-width="1" opacity="0.8"/>
+
+    <!-- Glossy Fluent Info Badge -->
+    <circle cx="51" cy="87" r="22.5" fill="#003670" opacity="0.22" transform="translate(0 2)"/>
+    <circle cx="51" cy="86" r="22" fill="url(#win11-hta-info)" stroke="#004a8f" stroke-width="1.2"/>
+    <path d="M33 83a19 19 0 0 1 36 -2q-18 6 -36 2Z" fill="#ffffff" opacity="0.32"/>
+    <circle cx="51" cy="76.5" r="3.4" fill="#ffffff"/>
+    <rect x="47.8" y="83" width="6.4" height="15" rx="2.4" fill="#ffffff"/>
+
+    <!-- Dialog heading & body copy lines -->
+    <line x1="86" y1="72" x2="160" y2="72" stroke="#1e293b" stroke-width="5.5"/>
+    <line x1="86" y1="85" x2="182" y2="85" stroke="#768599" stroke-width="3.2"/>
+    <line x1="86" y1="94" x2="174" y2="94" stroke="#768599" stroke-width="3.2"/>
+    <line x1="86" y1="103" x2="148" y2="103" stroke="#909eb0" stroke-width="3.2"/>
+
+    <!-- Windows 11 rounded-rect action buttons (Primary Accent + Secondary) -->
+    <!-- Primary OK button (Windows 11 puts primary on left or right; right-prominent reads clearly with cursor) -->
+    <rect x="68" y="128" width="56" height="22" rx="5" fill="url(#win11-hta-secondary)" stroke="#9aa8ba" stroke-width="1"/>
+    <line x1="84" y1="139" x2="108" y2="139" stroke="#5b6a7d" stroke-width="2.6"/>
+
+    <rect x="131" y="128" width="56" height="22" rx="5" fill="url(#win11-hta-primary)" stroke="#004a8c" stroke-width="1"/>
+    <rect x="133" y="129.5" width="52" height="8.5" rx="3.5" fill="#ffffff" opacity="0.26"/>
+    <line x1="147" y1="139" x2="171" y2="139" stroke="#ffffff" stroke-width="2.8"/>
   </g>
-  <path d="M149 106l56 34 -23 5 15 29 -15 8 -15 -30 -17 18Z" fill="url(#win11-hta-graphite)" stroke="#fff" stroke-width="2.5"/>
+
+  <!-- Crisp inner specular rim -->
+  <rect x="16.5" y="26.5" width="183" height="133" rx="10.5" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.72"/>
+
+  <!-- Classic crisp pointer cursor clicking the Windows 11 accent button -->
+  <g opacity="0.45" filter="url(#win11-hta-cursor-shadow)">
+    <path d="M161 132l44 26 -18 4 11 22 -11 6 -11 -23 -14 14Z" fill="#071122" transform="translate(2 4)"/>
+  </g>
+  <path d="M161 132l44 26 -18 4 11 22 -11 6 -11 -23 -14 14Z" fill="url(#win11-hta-cursor)" stroke="#ffffff" stroke-width="2.6"/>
 </svg>
