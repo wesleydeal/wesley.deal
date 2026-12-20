@@ -1,0 +1,31 @@
+<svg class="exp-transition" viewBox="0 0 260 28" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="roof-light" x2="1" y2="1">
+      <stop stop-color="var(--bar-ink)" stop-opacity=".75"/>
+      <stop offset="1" stop-color="var(--back-accent)" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="roof-shadow" x2="0" y2="1">
+      <stop stop-color="var(--bar-bot)" style="stop-opacity:var(--roof-shade, .5)"/>
+      <stop offset="1" stop-color="var(--bar-bot)" stop-opacity="0"/>
+    </linearGradient>
+    <g id="roof">
+      <path fill="var(--surface)" d="M-10 0 0-4 10 0V28H-10Z"/>
+      <path fill="url(#roof-light)" d="M-10 0 0-4 10 0 0 4Z"/>
+      <path fill="url(#roof-shadow)" d="M0 4 10 0V18H0Z"/>
+      <path fill="none" stroke="var(--bar-ink)" stroke-width=".55" style="opacity:var(--roof-edge, .7)" d="M-10 0 0 4 10 0M0 4V13"/>
+    </g>
+    <linearGradient id="street" x2="0" y2="1">
+      <stop stop-color="var(--surface)" stop-opacity="0"/>
+      <stop offset="1" stop-color="var(--surface)"/>
+    </linearGradient>
+  </defs>
+  <g opacity=".42">
+    {{ range $i, $y := slice 12 17 6 13 18 16 21 15 12 18 5 11 17 10 }}
+      <use href="#roof" x="{{ mul $i 20 }}" y="{{ $y }}"/>
+    {{ end }}
+  </g>
+  {{ range $i, $y := slice 20 14 18 10 17 23 20 18 22 14 17 8 16 }}
+    <use href="#roof" x="{{ add 10 (mul $i 20) }}" y="{{ $y }}"/>
+  {{ end }}
+  <rect y="21" width="260" height="7" fill="url(#street)"/>
+</svg>

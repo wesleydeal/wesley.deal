@@ -9,6 +9,9 @@ allowContent = ['^text/markdown$', '^text/html$']
 author = "Wesley Deal"
 email = "hello@wesley.deal"
 defaultPalette = "gmk-jamon"
+# Sidebar header options: alpenglow, bauhaus, guilloche, halftone,
+# low-orbit, punch-card, skyline, sunset-circuit
+explorerHeader = "bauhaus"
 
 [markup.goldmark.renderer]
 unsafe = true

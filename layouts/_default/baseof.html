@@ -22,7 +22,10 @@
   {{ partial "explorer.html" . }}
   <div class="stage" id="stage" data-url="{{ .RelPermalink }}">
     {{- if not .IsHome }}
-      {{ partial "titlebar.html" . }}
+      <button class="tb-menu-btn stage-menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="explorer">
+        <svg width="16" height="16" aria-hidden="true"><use href="#ico-menu"/></svg>
+        Menu
+      </button>
     {{- end }}
     {{ block "main" . }}{{ end }}
   </div>

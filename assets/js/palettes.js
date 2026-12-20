@@ -237,6 +237,7 @@
     r.setProperty("--btn-top", isDark ? p.surface : p.paper);
     r.setProperty("--btn-bot", isDark ? p.paper : `color-mix(in srgb, ${p.surface} 62%, ${p.paper})`);
     document.documentElement.dataset.palette = p.id;
+    document.documentElement.dataset.paletteGroup = p.group;
     document.querySelectorAll(".wd-pal-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.id === p.id);
     });

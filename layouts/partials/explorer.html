@@ -3,7 +3,9 @@
 {{- $hasToc := and (not .IsHome) (not .IsSection) (ne .Params.toc false) (ge (strings.Count "<li>" .TableOfContents) 2) -}}
 {{- $isBookmarks := eq .RelPermalink "/bookmarks/" -}}
 <aside class="explorer" id="explorer" aria-label="Site explorer">
-  <div class="exp-head">
+  {{- $header := site.Params.explorerHeader | default "bauhaus" -}}
+  <div class="exp-head" data-header="{{ $header }}">
+    {{ partial (printf "headers/%s.html" $header) . }}
     <a class="exp-brand" href="/">
       {{ partial "monogram.html" "exp-mark" }}
       <span class="exp-name">wesley.deal</span>
@@ -14,7 +16,6 @@
   </div>
 
   <div class="exp-body" id="exp-body">
-    <div class="exp-section-label">Explorer</div>
     <nav class="tree" aria-label="Site navigation">
       <a class="tree-file tree-root" href="/" data-tree-url="/" {{ if $cur.IsHome }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-home"/></svg>
@@ -26,7 +27,7 @@
         {{- $pages := where site.RegularPages "Section" $sec -}}
         {{- $isActiveSection := and (not $cur.IsHome) (eq $cur.Section $sec) -}}
         {{- if gt (len $pages) 0 }}
-        <details class="tree-folder" data-folder="{{ $sec }}" {{ if $isActiveSection }}open{{ end }}>
+        <details class="tree-folder" name="explorer-folders" data-folder="{{ $sec }}" {{ if $isActiveSection }}open{{ end }}>
           <summary class="tree-folder-row{{ if and $cur.IsSection (eq $cur.Section $sec) }} is-active{{ end }}">
             <span class="tree-chev" aria-hidden="true"><svg width="10" height="10"><use href="#ico-chev"/></svg></span>
             <svg class="t-ico" aria-hidden="true"><use href="#ico-{{ $sec }}"/></svg>
@@ -96,7 +97,6 @@
 
   <footer class="exp-foot">
     <div id="themes"></div>
-    <div class="exp-rev">Revised <time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "Jan 2, 2006" }}</time></div>
   </footer>
 </aside>
 <div class="exp-backdrop" id="exp-backdrop" hidden></div>

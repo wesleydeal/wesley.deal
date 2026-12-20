@@ -3,6 +3,7 @@
 <main class="page">
   <header class="page-head{{ if $art }} page-head--art{{ end }}">
     <div class="page-head-copy">
+      {{ partial "breadcrumbs.html" . }}
       <h1>{{ .Title }}</h1>
       {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
     </div>

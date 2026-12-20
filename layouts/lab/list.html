@@ -2,6 +2,7 @@
 <main class="page">
   <header class="page-head">
     <div class="page-head-copy">
+      {{ partial "breadcrumbs.html" . }}
       <h1>{{ .Title }}</h1>
       {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
     </div>

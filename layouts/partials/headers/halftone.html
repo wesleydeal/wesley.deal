@@ -1,0 +1,22 @@
+<svg class="exp-transition" aria-hidden="true" viewBox="0 0 260 40" preserveAspectRatio="none">
+  <defs>
+    <g id="halftone-column" fill="var(--surface)">
+      <circle cx="0" cy="2" r="0.23"/>
+      <circle cx="2.5" cy="5.1" r="0.506"/>
+      <circle cx="0" cy="8.2" r="0.782"/>
+      <circle cx="2.5" cy="11.3" r="1.058"/>
+      <circle cx="0" cy="14.4" r="1.334"/>
+      <circle cx="2.5" cy="17.5" r="1.61"/>
+      <circle cx="0" cy="20.6" r="1.886"/>
+      <circle cx="2.5" cy="23.7" r="2.162"/>
+      <circle cx="0" cy="26.8" r="2.438"/>
+      <circle cx="2.5" cy="29.9" r="2.714"/>
+      <circle cx="0" cy="33" r="2.99"/>
+      <circle cx="2.5" cy="36.1" r="3.266"/>
+    </g>
+  </defs>
+  {{ range seq -1 52 }}
+    <use href="#halftone-column" x="{{ mul . 5 }}"/>
+  {{ end }}
+  <path d="M0 35H260V41H0Z" fill="var(--surface)"/>
+</svg>
