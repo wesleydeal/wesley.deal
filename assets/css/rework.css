@@ -45,6 +45,7 @@ body {
 
 /* ── Left Explorer Pane ───────────────────────────────────────────────────── */
 .explorer {
+  container-type: inline-size;
   position: sticky;
   top: 0;
   height: 100dvh;
@@ -60,7 +61,7 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  --art-height: 40px;
+  --art-height: calc(100cqw * 40 / 260);
   min-height: calc(43px + var(--art-height));
   padding-bottom: calc(var(--art-height) - 1px);
   padding-inline: 16px;
@@ -74,6 +75,11 @@ body {
   background: linear-gradient(var(--bar-top), var(--bar-mid) 52%, var(--bar-bot))
     top / 100% calc(100% - 3px) no-repeat;
   box-shadow: inset 0 1px var(--highlight);
+}
+
+[data-palette-group="dark"] .exp-head[data-header="bauhaus"] {
+  --building: color-mix(in srgb, var(--surface) 78%, var(--bar-ink));
+  --sun: var(--accent-2);
 }
 
 .exp-head[data-header="skyline"] { --art-height: 28px; }
@@ -440,28 +446,62 @@ body {
   opacity: 0.55;
 }
 
+.mobile-header {
+  display: none;
+}
+
 .tb-menu-btn {
   display: none;
   position: relative;
   z-index: 2;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 28px;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
   margin-left: 10px;
   flex: 0 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.18);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
   color: var(--bar-ink);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.34);
+  border: 1px solid color-mix(in srgb, var(--bar-bot) 85%, #000);
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bar-top) 88%, #fff 12%) 0%,
+    var(--bar-mid) 52%,
+    var(--bar-bot) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 1px 2px rgba(0, 0, 0, 0.22);
   cursor: pointer;
-  padding: 0;
-  backdrop-filter: blur(4px);
 }
 
 .tb-menu-btn:hover {
-  background: rgba(0, 0, 0, 0.32);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bar-top) 80%, #fff 20%) 0%,
+    color-mix(in srgb, var(--bar-mid) 92%, #fff 8%) 52%,
+    var(--bar-bot) 100%
+  );
+  border-color: color-mix(in srgb, var(--bar-bot) 75%, #000);
+}
+
+.tb-menu-btn:active {
+  background: linear-gradient(180deg, var(--bar-bot) 0%, var(--bar-mid) 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+  transform: translateY(0.5px);
+}
+
+.tb-menu-btn:focus-visible {
+  outline: 2px solid var(--bar-ink);
+  outline-offset: 2px;
 }
 
 /* ── Homepage Biography Card (original master .frame proportions) ─────────── */
@@ -1347,7 +1387,7 @@ body {
     grid-template-columns: 1fr;
   }
 
-  /* Drop the mobile brand bar; Explorer becomes a clean slide-over drawer */
+  /* Explorer slides over the mobile header. */
   .explorer {
     position: fixed;
     inset: 0 auto 0 0;
@@ -1373,21 +1413,42 @@ body {
     display: inline-flex;
   }
 
-  .stage-menu {
-    align-self: flex-start;
-    margin: 12px 0 0 clamp(16px, 4vw, 44px);
-    width: auto;
-    height: 34px;
-    padding: 0 11px;
-    gap: 7px;
-    font: inherit;
-    font-weight: 600;
-    background: linear-gradient(var(--bar-top), var(--bar-mid) 49%, var(--bar-bot) 51%, var(--bar-mid));
-    border-color: var(--bar-bot);
+  .mobile-header {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 50px;
+    padding: 7px clamp(16px, 4vw, 44px);
+    color: var(--bar-ink);
+    background: linear-gradient(var(--bar-top), var(--bar-mid) 52%, var(--bar-bot));
+    border-bottom: 1px solid var(--bar-bot);
+    box-shadow: inset 0 1px var(--highlight);
+    overflow: hidden;
   }
 
-  .stage-menu:hover {
-    background: var(--bar-mid);
+  .mobile-header .mosaic {
+    z-index: 0;
+    width: min(74%, 500px);
+    opacity: 0.44;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 28%, #000 50%, #000 72%, rgba(0, 0, 0, 0.18) 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 28%, #000 50%, #000 72%, rgba(0, 0, 0, 0.18) 90%, transparent 100%);
+  }
+
+  .mobile-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .bio-card .titlebar {
+    padding: 6px 12px 6px 16px;
   }
 
   .pager {

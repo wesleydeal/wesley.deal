@@ -22,10 +22,17 @@
   {{ partial "explorer.html" . }}
   <div class="stage" id="stage" data-url="{{ .RelPermalink }}">
     {{- if not .IsHome }}
-      <button class="tb-menu-btn stage-menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="explorer">
-        <svg width="16" height="16" aria-hidden="true"><use href="#ico-menu"/></svg>
-        Menu
-      </button>
+      <div class="mobile-header">
+        {{ partial "mosaic.html" "mobile-nav" }}
+        <a class="mobile-brand" href="/">
+          {{ partial "monogram.html" "exp-mark" }}
+          <span class="exp-name">wesley.deal</span>
+        </a>
+        <button class="tb-menu-btn stage-menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="explorer">
+          <svg width="16" height="16" aria-hidden="true"><use href="#ico-menu"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
     {{- end }}
     {{ block "main" . }}{{ end }}
   </div>
