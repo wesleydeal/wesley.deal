@@ -15,6 +15,7 @@
   const inflightPrefetch = new Set();
   let activeController = null;
   let barTimer = null;
+  let detachNotes;
 
   function isSlowOrSaveData() {
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -151,6 +152,7 @@
 
     stage.className = nextStage.className;
     stage.dataset.url = nextStage.dataset.url || targetUrl.pathname;
+    detachNotes?.();
     stage.innerHTML = nextStage.innerHTML;
     document.title = doc.title || document.title;
 
@@ -160,6 +162,7 @@
 
     syncToc(doc);
     runScripts(stage);
+    detachNotes = mountSidenotes(stage);
     syncTree(targetUrl.href);
     closeMobileDrawer();
 
@@ -268,6 +271,7 @@
   cacheSet(location.pathname + location.search, document.documentElement.outerHTML);
   history.replaceState({ pjax: true, url: location.href }, "", location.href);
   syncTree(location.href);
+  detachNotes = mountSidenotes(stage);
 
   window.WD_PJAX = { navigate, syncTree };
 })();

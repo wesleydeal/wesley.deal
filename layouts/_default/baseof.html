@@ -40,7 +40,7 @@
 {{ $palettes := resources.Get "js/palettes.js" | minify | fingerprint }}
 <script src="{{ $palettes.RelPermalink }}" integrity="{{ $palettes.Data.Integrity }}"></script>
 <script>WD_PALETTES.mount("{{ .Params.palette | default .Site.Params.defaultPalette }}");</script>
-{{ $pjax := resources.Get "js/pjax.js" | minify | fingerprint }}
+{{ $pjax := slice (resources.Get "js/sidenotes.js") (resources.Get "js/pjax.js") | resources.Concat "js/navigation.js" | minify | fingerprint }}
 <script src="{{ $pjax.RelPermalink }}" integrity="{{ $pjax.Data.Integrity }}" defer></script>
 {{ if eq .Type "resume" }}
   {{ $resume := resources.Get "js/resume.js" | minify | fingerprint }}

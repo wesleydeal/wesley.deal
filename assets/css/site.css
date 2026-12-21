@@ -720,7 +720,6 @@ a.bm-title:focus-visible {
   /* End the gradient inside the solid paper edge to avoid a hairline seam. */
   background: linear-gradient(var(--bar-top), var(--bar-mid) 52%, var(--bar-bot))
     top / 100% calc(100% - 3px) no-repeat;
-  box-shadow: inset 0 1px var(--highlight);
 }
 
 [data-palette-group="dark"] .exp-head[data-header="bauhaus"] {
@@ -2069,7 +2068,6 @@ a.bm-title:focus-visible {
     color: var(--bar-ink);
     background: linear-gradient(var(--bar-top), var(--bar-mid) 52%, var(--bar-bot));
     border-bottom: 1px solid var(--bar-bot);
-    box-shadow: inset 0 1px var(--highlight);
     overflow: hidden;
   }
 
@@ -2158,5 +2156,56 @@ a.bm-title:focus-visible {
   .stage .page-head--art .page-art {
     height: 136px;
     margin-bottom: 18px;
+  }
+}
+
+/* 72ch of prose, two 44px edges, a 40px gap and 228px of notes. */
+@media screen {
+  @container (min-width: calc(72ch + 356px)) {
+    .stage .page:has(> .has-sidenotes) {
+      --prose-start: min(50cqw - 36ch, 100cqw - 72ch - 312px);
+      margin-inline-start: calc(var(--prose-start) - 44px);
+    }
+
+    .page:has(> .has-sidenotes) .page-art {
+      margin-inline: calc(-1 * var(--prose-start)) calc(var(--prose-start) + 72ch - 100cqw);
+    }
+
+    .has-sidenotes {
+      position: relative;
+      min-height: var(--notes-height, 0);
+    }
+
+    .has-sidenotes .footnotes {
+      position: absolute;
+      inset: 0 auto auto calc(100% + 40px);
+      width: 228px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .has-sidenotes .footnotes hr { display: none; }
+    .has-sidenotes .footnotes > ol { padding: 0; margin: 0; }
+
+    .has-sidenotes .footnotes > ol > li {
+      position: absolute;
+      width: 100%;
+      margin: 0;
+      list-style: none;
+      border-inline-start: 2px solid var(--accent-2);
+      padding-inline-start: 13px;
+    }
+
+    .has-sidenotes .footnotes > ol > li::before {
+      content: attr(data-number);
+      float: left;
+      margin-right: 8px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .has-sidenotes .note-active { background: var(--surface); }
   }
 }
