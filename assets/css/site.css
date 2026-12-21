@@ -2159,6 +2159,23 @@ a.bm-title:focus-visible {
   }
 }
 
+.prose svg.note-mark {
+  display: inline-block;
+  margin: 0;
+  width: 13px;
+  height: 16px;
+  fill: var(--accent);
+  vertical-align: -4px;
+}
+
+.symbolic-notes .footnote-ref { text-decoration: none; }
+.symbolic-notes .footnotes > ol > li::marker { content: none; }
+
+.prose .footnotes svg.note-mark {
+  float: left;
+  margin: 2px 0 0 -20px;
+}
+
 /* 72ch of prose, two 44px edges, a 40px gap and 228px of notes. */
 @media screen {
   @container (min-width: calc(72ch + 356px)) {
@@ -2198,7 +2215,9 @@ a.bm-title:focus-visible {
       padding-inline-start: 13px;
     }
 
-    .has-sidenotes .footnotes > ol > li::before {
+    .has-sidenotes .footnotes svg.note-mark { margin: 3px 6px 0 0; }
+
+    .has-sidenotes:not(.symbolic-notes) .footnotes > ol > li::before {
       content: attr(data-number);
       float: left;
       margin-right: 8px;

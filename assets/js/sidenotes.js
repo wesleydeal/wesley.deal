@@ -11,8 +11,24 @@ function mountSidenotes(stage) {
   }));
   if (!pairs.length || pairs.some(pair => !pair.links.length)) return;
 
-  for (const { note, links } of pairs) {
-    note.dataset.number = links[0].textContent;
+  const symbols = ["star", "dagger", "double", "section", "parallel", "pilcrow"];
+  const symbolic = pairs.length <= symbols.length;
+  prose.classList.toggle("symbolic-notes", symbolic);
+  for (const [index, { note, links }] of pairs.entries()) {
+    const number = links[0].textContent;
+    note.dataset.number = number;
+    if (symbolic) {
+      const mark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      mark.setAttribute("class", "note-mark");
+      mark.setAttribute("aria-hidden", "true");
+      mark.innerHTML = `<use href="#ico-note-${symbols[index]}"/>`;
+      note.prepend(mark);
+      note.setAttribute("aria-label", "Footnote " + number);
+      for (const link of links) {
+        link.setAttribute("aria-label", "Footnote " + number);
+        link.replaceChildren(mark.cloneNode(true));
+      }
+    }
     for (const element of [note, ...links]) {
       const highlight = () => {
         const active = [note, ...links].some(el => el.matches(":hover, :focus-within"));
