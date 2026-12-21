@@ -127,46 +127,46 @@
       backAccent: "#e9a1a1"
     },
     {
-      id: "phosphor-amber",
-      name: "Phosphor",
+      id: "oxblood",
+      name: "Oxblood",
       group: "dark",
-      paper: "#191715",
-      surface: "#26221f",
-      ink: "#efe8d8",
-      muted: "#b5ab96",
-      rule: "#3b342e",
-      accent: "#e59a28",
-      accent2: "#f0b44c",
-      barTop: "#38312b",
-      barMid: "#29231f",
-      barBot: "#1d1916",
-      barInk: "#f0b44c",
-      hoverInk: "#181512",
+      paper: "#1d1314",
+      surface: "#2a1b1d",
+      ink: "#f5ecea",
+      muted: "#c0a3a0",
+      rule: "#493134",
+      accent: "#e38077",
+      accent2: "#e8c4a0",
+      barTop: "#8e2830",
+      barMid: "#651920",
+      barBot: "#430f14",
+      barInk: "#fdf3f1",
+      hoverInk: "#1d1011",
       highlight: "rgba(255,255,255,0.08)",
-      backBg: "#151210",
-      backInk: "#efe8d8",
-      backAccent: "#e59a28"
+      backBg: "#150e0f",
+      backInk: "#f5ecea",
+      backAccent: "#e8c4a0"
     },
     {
-      id: "signal-obsidian",
-      name: "Signal",
+      id: "moss",
+      name: "Moss",
       group: "dark",
-      paper: "#16171a",
-      surface: "#202227",
-      ink: "#f2f0eb",
-      muted: "#b4b1a9",
-      rule: "#353840",
-      accent: "#f47868",
-      accent2: "#ff998a",
-      barTop: "#30333b",
-      barMid: "#22252b",
-      barBot: "#181a1f",
-      barInk: "#f47868",
-      hoverInk: "#16171a",
+      paper: "#161a14",
+      surface: "#21271e",
+      ink: "#edf0e7",
+      muted: "#a3ad95",
+      rule: "#353e30",
+      accent: "#a6c46e",
+      accent2: "#dfbe7a",
+      barTop: "#526430",
+      barMid: "#3a4821",
+      barBot: "#263015",
+      barInk: "#f4f7ee",
+      hoverInk: "#141a0d",
       highlight: "rgba(255,255,255,0.08)",
-      backBg: "#101114",
-      backInk: "#f2f0eb",
-      backAccent: "#f47868"
+      backBg: "#10130e",
+      backInk: "#edf0e7",
+      backAccent: "#dfbe7a"
     },
     {
       id: "slate-tangerine",
@@ -212,10 +212,18 @@
     }
   ];
 
-  function applyPalette(id) {
+  const DEFAULT_PALETTE_ID = "gmk-jamon";
+
+  function resolvePalette(id) {
     // Preserve links to the two blue studies now combined into Royal Blue.
     const resolvedId = ["xp-royale", "butterick-navy"].includes(id) ? "royal-blue" : id;
-    const p = PALETTES.find(x => x.id === resolvedId) || PALETTES[0];
+    return PALETTES.find(x => x.id === resolvedId)
+      || PALETTES.find(x => x.id === DEFAULT_PALETTE_ID)
+      || PALETTES[0];
+  }
+
+  function applyPalette(id) {
+    const p = resolvePalette(id);
     const r = document.documentElement.style;
     r.setProperty("--paper", p.paper);
     r.setProperty("--surface", p.surface);
@@ -260,7 +268,7 @@
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     let saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
-    const initial = params.get("palette") || saved || (prefersDark ? darkDefaultId : (defaultId || "royal-blue"));
+    const initial = params.get("palette") || saved || (prefersDark ? darkDefaultId : (defaultId || DEFAULT_PALETTE_ID));
     applyPalette(initial);
 
     const style = document.createElement("style");
@@ -439,7 +447,7 @@
     const currentNameEl = wrap.querySelector(".wd-pal-current");
     function syncEmbeddedLabel(id) {
       if (!currentNameEl) return;
-      const p = PALETTES.find(x => x.id === id) || PALETTES[0];
+      const p = resolvePalette(id);
       if (p) currentNameEl.textContent = p.name;
     }
 

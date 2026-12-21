@@ -715,11 +715,11 @@
   :root[data-palette="infrared-dark"] {
     --accent: #a4425e !important;
   }
-  :root[data-palette="phosphor-amber"] {
-    --accent: #8f5600 !important;
+  :root[data-palette="oxblood"] {
+    --accent: #8f222a !important;
   }
-  :root[data-palette="signal-obsidian"] {
-    --accent: #b83b30 !important;
+  :root[data-palette="moss"] {
+    --accent: #3a4821 !important;
   }
   :root[data-palette="slate-tangerine"] {
     --accent: #9c4418 !important;
