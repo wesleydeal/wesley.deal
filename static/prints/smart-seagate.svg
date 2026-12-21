@@ -1,10 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
  <defs>
+  <linearGradient id="sg-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#291f6e"/>
+   <stop offset="50%" stop-color="#3c2f91"/>
+   <stop offset="100%" stop-color="#1b144d"/>
+  </linearGradient>
+  <radialGradient id="sg-spot" cx="110" cy="100" r="600" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#0f0c2e" stop-opacity="0"/>
+   <stop offset="45%" stop-color="#0f0c2e" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#0a0822" stop-opacity="0.72"/>
+  </radialGradient>
   <linearGradient id="metal" x2="1" y2="1">
    <stop stop-color="#636ca2"/><stop offset=".36" stop-color="#bac4ea"/><stop offset=".5" stop-color="#fff6d4"/><stop offset=".63" stop-color="#a6aed9"/><stop offset="1" stop-color="#484979"/>
   </linearGradient>
  </defs>
- <path fill="#403398" d="M-460 0H680V200H-460Z"/>
+ <!-- Deep indigo backdrop -->
+ <path fill="url(#sg-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Concentric magnetic-sector radar rings radiating from the drive -->
+ <g fill="none" stroke="#9d95e8" opacity=".24">
+  <circle cx="110" cy="94" r="145" stroke-width="1"/>
+  <circle cx="110" cy="94" r="195" stroke-width=".9" stroke-dasharray="10 6"/>
+  <circle cx="110" cy="94" r="255" stroke-width=".9"/>
+  <circle cx="110" cy="94" r="325" stroke-width=".85" stroke-dasharray="14 8 3 8"/>
+  <circle cx="110" cy="94" r="410" stroke-width=".8"/>
+ </g>
+ <!-- Subtle PCB bus traces & 48-bit register bars in left/right desktop wings -->
+ <g fill="none" stroke="#ada4ee" stroke-width="1.4" opacity=".26">
+  <!-- Left PCB traces -->
+  <path d="M-540 54H-220L-186 88H-60"/>
+  <path d="M-540 72H-248L-204 116H-60"/>
+  <path d="M-540 144H-210L-174 108H-60"/>
+  <circle cx="-220" cy="54" r="3.5" fill="#ada4ee"/>
+  <circle cx="-248" cy="72" r="3.5" fill="#ada4ee"/>
+  <circle cx="-210" cy="144" r="3.5" fill="#ada4ee"/>
+  <!-- Right PCB traces -->
+  <path d="M290 64H420L456 100H760"/>
+  <path d="M290 128H402L438 92H760"/>
+  <path d="M290 148H444L478 114H760"/>
+  <circle cx="420" cy="64" r="3.5" fill="#ada4ee"/>
+  <circle cx="402" cy="128" r="3.5" fill="#ada4ee"/>
+  <circle cx="444" cy="148" r="3.5" fill="#ada4ee"/>
+ </g>
+ <!-- Faint 16-bit / 32-bit telemetry block markers -->
+ <g fill="#fff6d4" opacity=".2">
+  <rect x="-340" y="100" width="16" height="8" rx="1.5"/>
+  <rect x="-318" y="100" width="10" height="8" rx="1.5"/>
+  <rect x="-302" y="100" width="22" height="8" rx="1.5"/>
+  <rect x="-274" y="100" width="8" height="8" rx="1.5"/>
+  <rect x="330" y="84" width="20" height="8" rx="1.5"/>
+  <rect x="356" y="84" width="8" height="8" rx="1.5"/>
+  <rect x="370" y="84" width="14" height="8" rx="1.5"/>
+  <rect x="390" y="84" width="24" height="8" rx="1.5"/>
+ </g>
+ <path fill="url(#sg-spot)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Hero angled Seagate platter & actuator -->
  <g transform="rotate(26 110 100)">
   <rect x="24" y="4" width="172" height="266" rx="21" fill="#141d47" stroke="#ada4ee" stroke-width="4"/>
   <circle cx="110" cy="91" r="78" fill="url(#metal)"/>

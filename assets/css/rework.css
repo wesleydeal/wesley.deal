@@ -434,6 +434,7 @@ body {
 
 /* Content pane and mobile navigation */
 .stage {
+  container-type: inline-size;
   min-width: 0;
   min-height: 100dvh;
   background: var(--paper);
@@ -850,33 +851,25 @@ body {
   border-bottom: 1px solid var(--rule);
 }
 
-/* Illustrated pages: flush editorial masthead with a full-width triple rule on desktop */
+/* Illustrated pages: full-bleed top banner with zigzag edge and triple rule */
 .stage .page-head--art {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 154px;
-  align-items: center;
-  gap: 24px;
-  padding: 0 0 22px;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0 0 28px;
   margin-bottom: 24px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 0;
 }
 
-@media (min-width: 561px) {
-  .stage .page-head--art {
-    padding-bottom: 30px;
-    border-bottom: 0;
-  }
-
-  .stage .page-head--art::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 9px;
-    background: repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 4px);
-  }
+.stage .page-head--art::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  background: repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 4px);
 }
 
 .stage .page-head--art .page-head-copy {
@@ -915,26 +908,39 @@ body {
 }
 
 .page-art {
-  margin: 0;
+  order: -1;
+  position: relative;
+  width: 100cqw;
+  height: clamp(148px, 19vw, 196px);
+  margin: calc(-1 * clamp(22px, 3.5vw, 38px)) calc(50% - 50cqw) 22px;
   padding: 0;
-  width: 154px;
-  height: 140px;
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--rule));
-  border-radius: 5px;
+  border: 0;
+  border-radius: 0;
   line-height: 0;
   background: var(--surface);
   overflow: hidden;
 }
 
-.stage .page-art svg,
-.stage .page-art img {
+.stage .page-art > svg:not(.page-art-edge),
+.stage .page-art > img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.stage .page-art img {
+.stage .page-art > img {
   object-fit: cover;
+}
+
+.stage .page-art > .page-art-edge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 13px;
+  display: block;
+  pointer-events: none;
+  z-index: 3;
 }
 
 /* Index & Archive Lists with Flush Thumbnails */
@@ -1526,20 +1532,12 @@ body {
     gap: 4px;
   }
 
-  /* Full-width header artwork preserves the 11:10 aspect ratio. */
   .stage .page-head--art {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding: 0 0 18px;
+    padding: 0 0 24px;
   }
 
   .stage .page-head--art .page-art {
-    order: -1;
-    width: calc(100% + 2 * clamp(16px, 4vw, 44px));
-    height: 120px;
-    margin: calc(-1 * clamp(22px, 3.5vw, 38px)) calc(-1 * clamp(16px, 4vw, 44px)) 18px;
-    border: 0;
-    border-bottom: 1px solid var(--rule);
-    border-radius: 0;
+    height: 136px;
+    margin-bottom: 18px;
   }
 }

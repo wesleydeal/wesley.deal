@@ -1,6 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#5485ea" d="M-460 0H680V200H-460Z"/>
- <path fill="#2852ad" d="M-460 182Q-180 182 0 171Q74 160 104 73Q119 26 220 0H680V200H-460Z"/>
+ <defs>
+  <linearGradient id="hta-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#3c6bd4"/>
+   <stop offset="50%" stop-color="#5485ea"/>
+   <stop offset="100%" stop-color="#22489c"/>
+  </linearGradient>
+  <radialGradient id="hta-spot" cx="110" cy="100" r="600" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#0d1e47" stop-opacity="0"/>
+   <stop offset="48%" stop-color="#0d1e47" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#091536" stop-opacity="0.68"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#hta-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="#2852ad" opacity=".76" d="M-1400 182Q-380 182 0 171Q74 160 104 73Q119 26 220 0H1620V200H-1400Z"/>
+ <!-- Cascading ghosted desktop dialog windows across desktop wings -->
+ <g fill="none" stroke="#dbeafe" stroke-width="1.5" opacity=".25">
+  <!-- Left cascaded dialogs -->
+  <rect x="-382" y="28" width="196" height="120" rx="8"/>
+  <path d="M-382 52H-186"/>
+  <rect x="-288" y="54" width="196" height="114" rx="8" fill="#1e40af" fill-opacity=".22"/>
+  <path d="M-288 78H-92M-266 102H-148M-266 118H-176"/>
+  <rect x="-170" y="136" width="58" height="18" rx="4"/>
+  <!-- Right cascaded dialogs -->
+  <rect x="304" y="34" width="196" height="118" rx="8"/>
+  <path d="M304 58H500M326 82H454M326 98H422"/>
+  <rect x="418" y="118" width="60" height="18" rx="4"/>
+  <rect x="424" y="64" width="184" height="106" rx="8" fill="#1e40af" fill-opacity=".22"/>
+  <path d="M424 88H608M446 114H554"/>
+ </g>
+ <!-- Subtle desktop taskbar strip along bottom -->
+ <path fill="#0f2559" opacity=".32" d="M-1400 178H1620V200H-1400Z"/>
+ <path fill="url(#hta-spot)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Hero HTA dialog -->
  <rect x="22" y="42" width="184" height="124" rx="10" fill="#13295e"/>
  <rect x="18" y="34" width="184" height="124" rx="10" fill="#fff1cf"/>
  <path fill="#073e81" d="M18 61V44Q18 34 28 34H192Q202 34 202 44V61Z"/>

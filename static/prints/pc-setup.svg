@@ -1,6 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#e08a1e" d="M-460 0H680V200H-460Z"/>
- <path fill="#b9630c" d="M-460 156Q-180 142 0 148Q85 162 145 92Q182 48 220 0H680V200H-460Z"/>
+ <defs>
+  <linearGradient id="pc-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#c97412"/>
+   <stop offset="50%" stop-color="#e08a1e"/>
+   <stop offset="100%" stop-color="#9e4f07"/>
+  </linearGradient>
+  <pattern id="pc-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+   <path d="M26 0H0V26" fill="none" stroke="#fff1cf" stroke-width=".7" opacity=".14"/>
+  </pattern>
+  <radialGradient id="pc-spot" cx="110" cy="100" r="580" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#4d2203" stop-opacity="0"/>
+   <stop offset="48%" stop-color="#4d2203" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#3b1902" stop-opacity="0.62"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#pc-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="url(#pc-grid)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="#b9630c" opacity=".78" d="M-1400 156Q-380 142 0 148Q85 162 145 92Q182 48 220 0H1620V200H-1400Z"/>
+ <!-- Ghosted installer checklist & partition progress bars in desktop wings -->
+ <g fill="none" stroke="#fff1cf" stroke-width="1.5" opacity=".24">
+  <!-- Left installer progress panel -->
+  <rect x="-354" y="34" width="248" height="132" rx="8"/>
+  <path d="M-354 60H-106"/>
+  <rect x="-332" y="80" width="204" height="14" rx="7"/>
+  <rect x="-332" y="80" width="136" height="14" rx="7" fill="#fff1cf" fill-opacity=".35"/>
+  <path d="M-332 118H-210M-332 138H-168"/>
+  <!-- Right setup checklist panel -->
+  <rect x="326" y="34" width="248" height="132" rx="8"/>
+  <path d="M326 60H574"/>
+  <rect x="348" y="76" width="14" height="14" rx="3"/><path d="M374 83H510"/>
+  <rect x="348" y="104" width="14" height="14" rx="3"/><path d="M374 111H536"/>
+  <rect x="348" y="132" width="14" height="14" rx="3"/><path d="M374 139H478"/>
+ </g>
+ <path fill="url(#pc-spot)" d="M-1400 0H1620V200H-1400Z"/>
  <g transform="rotate(-28 110 102)">
   <!-- Hard shadow -->
   <rect x="76" y="18" width="52" height="44" rx="4" fill="#6b3207" transform="translate(7 6)"/>

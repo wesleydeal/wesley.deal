@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
  <defs>
+  <linearGradient id="kde-sky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#073b4c"/>
+   <stop offset="55%" stop-color="#0b677e"/>
+   <stop offset="100%" stop-color="#13839b"/>
+  </linearGradient>
+  <radialGradient id="kde-glow" cx="110" cy="100" r="520" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#5ecbe8" stop-opacity="0.22"/>
+   <stop offset="42%" stop-color="#0b677e" stop-opacity="0"/>
+   <stop offset="100%" stop-color="#041f2a" stop-opacity="0.62"/>
+  </radialGradient>
   <clipPath id="kde-aperture">
    <circle cx="110" cy="100" r="46"/>
   </clipPath>
@@ -15,11 +25,40 @@
    <circle cx="110" cy="100" r="66"/>
   </g>
  </defs>
- <!-- Deep teal backdrop -->
- <path fill="#0b6f86" d="M-460 0H680V200H-460Z"/>
- <circle cx="110" cy="100" r="94" fill="none" stroke="#3aa8bd" stroke-width="1" opacity=".4"/>
+ <!-- Panoramic dusk-teal sky -->
+ <path fill="url(#kde-sky)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Distant stars across desktop sky -->
+ <g fill="#fff7e2" opacity=".55">
+  <circle cx="-540" cy="34" r="1.5"/><circle cx="-410" cy="52" r="1.1"/><circle cx="-310" cy="24" r="1.6"/>
+  <circle cx="-190" cy="44" r="1.2"/><circle cx="-95" cy="26" r="1.4"/><circle cx="-28" cy="56" r="1"/>
+  <circle cx="268" cy="28" r="1.5"/><circle cx="345" cy="48" r="1.1"/><circle cx="455" cy="22" r="1.6"/>
+  <circle cx="570" cy="42" r="1.2"/><circle cx="690" cy="30" r="1.5"/><circle cx="810" cy="50" r="1.1"/>
+ </g>
+ <!-- Subtle concentric Plasma radar/drafting rings & horizon axis -->
+ <g fill="none" stroke="#62d2e8" opacity=".24">
+  <path d="M-1400 100H1620" stroke-width=".9" stroke-dasharray="4 6"/>
+  <circle cx="110" cy="100" r="94" stroke-width="1" opacity="1.6"/>
+  <circle cx="110" cy="100" r="158" stroke-width=".9"/>
+  <circle cx="110" cy="100" r="240" stroke-width=".8" stroke-dasharray="6 8"/>
+  <circle cx="110" cy="100" r="340" stroke-width=".75"/>
+ </g>
+ <!-- Far alpine silhouette range -->
+ <path fill="#0a556a" d="M-1400 132L-1220 74L-1060 116L-880 56L-710 108L-540 48L-360 102L-210 62L-75 112L55 58L195 104L335 50L490 106L660 44L830 98L1020 56L1210 110L1420 62L1620 118V200H-1400Z"/>
+ <!-- Mid faceted mountain range -->
+ <path fill="#084457" d="M-1400 156L-1140 96L-940 144L-760 82L-580 138L-410 74L-240 132L-110 88L12 140L215 138L340 82L475 136L620 76L790 134L980 86L1170 140L1380 88L1620 146V200H-1400Z"/>
+ <!-- Lit mountain faces for crisp geometric depth -->
+ <g fill="#19839b" opacity=".48">
+  <path d="M-410 74L-325 132H-410Z"/>
+  <path d="M-240 132L-110 88L-45 140H-110Z"/>
+  <path d="M340 82L415 136H340Z"/>
+  <path d="M620 76L710 134H620Z"/>
+ </g>
+ <!-- Foreground deep ridge -->
+ <path fill="#062e3d" d="M-1400 176L-1080 138L-820 168L-560 128L-300 164L-135 134L10 170L245 168L410 130L610 166L840 132L1100 168L1360 136L1620 174V200H-1400Z"/>
+ <!-- Spotlight vignette focusing attention on the gear -->
+ <path fill="url(#kde-glow)" d="M-1400 0H1620V200H-1400Z"/>
  <!-- Gear shadow -->
- <use href="#kde-gear" fill="#074c5e" transform="translate(4 6) rotate(12 110 100)"/>
+ <use href="#kde-gear" fill="#052b38" transform="translate(4 6) rotate(12 110 100)"/>
  <!-- Crisp cream gear body -->
  <use href="#kde-gear" fill="#fff2d6" transform="rotate(12 110 100)"/>
  <circle cx="110" cy="100" r="53" fill="none" stroke="#d5c09b" stroke-width="2"/>
@@ -27,15 +66,10 @@
  <g clip-path="url(#kde-aperture)">
   <rect x="60" y="50" width="100" height="100" fill="#123459"/>
   <circle cx="132" cy="76" r="13" fill="#ffd86b"/>
-  <!-- Distant ridge -->
   <path fill="#2779a8" d="M58 118L84 90L106 112L134 86L164 114V152H58Z"/>
-  <!-- Foreground peak -->
   <path fill="#5ecbe8" d="M62 152L103 78L148 152Z"/>
-  <!-- Shaded right slope -->
   <path fill="#1d5f8d" d="M103 78L148 152H103Z"/>
-  <!-- Snow cap -->
   <path fill="#fff7e2" d="M103 78L91 100L103 95L115 100Z"/>
-  <!-- Deep base -->
   <path fill="#0b2440" d="M58 134L94 122L126 132L162 120V152H58Z"/>
  </g>
  <!-- Clean inner rim -->

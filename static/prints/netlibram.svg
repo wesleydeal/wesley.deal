@@ -1,24 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#2d1358" d="M-460 0H680V200H-460Z"/>
- <path fill="#190836" d="M-460 174Q-180 174 0 160Q94 148 140 74Q168 28 220 0H680V200H-460Z"/>
- <!-- Arcane orbit ring -->
- <circle cx="110" cy="100" r="78" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 7" opacity=".7"/>
- <!-- Sparks -->
- <path fill="#ffd166" d="M36 46L40 56L50 60L40 64L36 74L32 64L22 60L32 56Z"/>
- <path fill="#ff5c8a" d="M180 126L183 134L191 137L183 140L180 148L177 140L169 137L177 134Z"/>
- <circle cx="176" cy="48" r="5" fill="#38bdf8"/>
- <circle cx="44" cy="150" r="4" fill="#ffd166"/>
- <!-- Polyhedral d10 shadow -->
- <polygon points="110,24 176,88 156,154 110,176 64,154 44,88" fill="#0d031f" transform="translate(6 7)"/>
- <!-- Polyhedral d10 facets -->
- <polygon points="110,24 176,88 110,114 44,88" fill="#fff1cf"/>
- <polygon points="110,24 176,88 156,154 110,114" fill="#ff5c8a"/>
- <polygon points="110,24 44,88 64,154 110,114" fill="#f4d58d"/>
- <polygon points="110,114 156,154 110,176 64,154" fill="#7c3aed"/>
- <!-- Crisp facet edges -->
- <polygon points="110,24 176,88 156,154 110,176 64,154 44,88" fill="none" stroke="#190836" stroke-width="3.5" stroke-linejoin="round"/>
- <path fill="none" stroke="#190836" stroke-width="3" stroke-linejoin="round" d="M110 24V114M44 88L110 114L176 88M64 154L110 114L156 154"/>
- <!-- Center highlight diamond -->
- <polygon points="110,60 124,78 110,96 96,78" fill="#190836"/>
- <polygon points="110,67 118,78 110,89 102,78" fill="#ffd166"/>
+ <defs>
+  <linearGradient id="nla-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#190e30"/><stop offset="50%" stop-color="#28164a"/><stop offset="100%" stop-color="#120924"/>
+  </linearGradient>
+  <radialGradient id="nla-glow" cx="110" cy="100" r="560" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#f5c451" stop-opacity="0.16"/><stop offset="35%" stop-color="#190e30" stop-opacity="0"/><stop offset="100%" stop-color="#090414" stop-opacity="0.72"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#nla-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <g fill="none" stroke="#d4a853" opacity=".24">
+  <path d="M-1400 22H1620M-1400 178H1620" stroke-width="1"/>
+  <path d="M-1400 28H1620M-1400 172H1620" stroke-width=".6" stroke-dasharray="4 6"/>
+  <circle cx="110" cy="100" r="148" stroke-width="1"/>
+  <circle cx="110" cy="100" r="220" stroke-width=".85" stroke-dasharray="6 6"/>
+  <circle cx="-220" cy="100" r="56" stroke-width="1"/><circle cx="-220" cy="100" r="34" stroke-dasharray="3 4"/>
+  <path d="M-292 100H-148M-220 28V172"/>
+  <circle cx="440" cy="100" r="56" stroke-width="1"/><circle cx="440" cy="100" r="34" stroke-dasharray="3 4"/>
+  <path d="M368 100H512M440 28V172"/>
+ </g>
+ <path fill="url(#nla-glow)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Open Illuminated Grimoire -->
+ <g transform="translate(0 4)">
+  <!-- Book cover shadow & spine -->
+  <rect x="26" y="42" width="168" height="122" rx="6" fill="#0b0518" transform="translate(5 6)"/>
+  <rect x="26" y="42" width="168" height="122" rx="6" fill="#8f2238" stroke="#d4a853" stroke-width="2.5"/>
+  <!-- Left & right cream pages -->
+  <path d="M34 48H102Q110 48 110 58V154Q104 148 94 148H34Z" fill="#f7ecd4"/>
+  <path d="M186 48H118Q110 48 110 58V154Q116 148 126 148H186Z" fill="#efe0be"/>
+  <path d="M110 56V154" stroke="#8f2238" stroke-width="2.5"/>
+  <!-- Illuminated left page: arcane starburst sigil -->
+  <circle cx="71" cy="96" r="22" fill="none" stroke="#8f2238" stroke-width="1.8"/>
+  <circle cx="71" cy="96" r="15" fill="none" stroke="#d4a853" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+  <path fill="#8f2238" d="M71 78L75 92L89 96L75 100L71 114L67 100L53 96L67 92Z"/>
+  <circle cx="71" cy="96" r="4" fill="#f5c451"/>
+  <!-- Right page: spell lines & rubricated initial -->
+  <rect x="122" y="64" width="18" height="18" rx="2" fill="#8f2238"/>
+  <circle cx="131" cy="73" r="4.5" fill="#f5c451"/>
+  <g stroke="#3d2459" stroke-width="3" stroke-linecap="round">
+   <path d="M146 69H174M146 78H170M123 94H174M123 105H168M123 116H174M123 127H156"/>
+  </g>
+  <!-- Ribbon bookmark -->
+  <path fill="#f5c451" d="M105 150H115V176L110 170L105 176Z"/>
+ </g>
 </svg>

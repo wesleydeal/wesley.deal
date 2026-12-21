@@ -1,6 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#0c84c6" d="M-460 0H680V200H-460Z"/>
- <path fill="#075985" d="M-460 174Q-180 174 0 160Q90 148 134 72Q160 28 220 0H680V200H-460Z"/>
+ <defs>
+  <linearGradient id="sl-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#096da6"/>
+   <stop offset="50%" stop-color="#0c84c6"/>
+   <stop offset="100%" stop-color="#06476d"/>
+  </linearGradient>
+  <radialGradient id="sl-spot" cx="110" cy="100" r="600" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#042236" stop-opacity="0"/>
+   <stop offset="48%" stop-color="#042236" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#031a2b" stop-opacity="0.68"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#sl-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="#075985" opacity=".76" d="M-1400 174Q-380 174 0 160Q90 148 134 72Q160 28 220 0H1620V200H-1400Z"/>
+ <!-- Ghosted PBX switchboard patch panels & server racks in desktop wings -->
+ <g fill="none" stroke="#bae6fd" stroke-width="1.4" opacity=".24">
+  <!-- Left PBX rack -->
+  <rect x="-354" y="28" width="236" height="40" rx="5"/>
+  <rect x="-354" y="80" width="236" height="40" rx="5"/>
+  <rect x="-354" y="132" width="236" height="40" rx="5"/>
+  <g fill="#bae6fd">
+   <circle cx="-334" cy="48" r="3"/><circle cx="-316" cy="48" r="3"/><circle cx="-298" cy="48" r="3"/><circle cx="-280" cy="48" r="3"/>
+   <circle cx="-334" cy="100" r="3"/><circle cx="-316" cy="100" r="3"/><circle cx="-298" cy="100" r="3"/><circle cx="-280" cy="100" r="3"/>
+   <circle cx="-334" cy="152" r="3"/><circle cx="-316" cy="152" r="3"/>
+  </g>
+  <path d="M-244 48H-138M-244 100H-138M-244 152H-168"/>
+  <!-- Curved patch cord -->
+  <path d="M-316 48C-316 92 -280 92 -280 100" stroke="#fbbf24" stroke-width="2" opacity=".9"/>
+  <!-- Right PBX rack -->
+  <rect x="336" y="28" width="236" height="40" rx="5"/>
+  <rect x="336" y="80" width="236" height="40" rx="5"/>
+  <rect x="336" y="132" width="236" height="40" rx="5"/>
+  <g fill="#bae6fd">
+   <circle cx="356" cy="48" r="3"/><circle cx="374" cy="48" r="3"/><circle cx="392" cy="48" r="3"/><circle cx="410" cy="48" r="3"/>
+   <circle cx="356" cy="100" r="3"/><circle cx="374" cy="100" r="3"/><circle cx="392" cy="100" r="3"/><circle cx="410" cy="100" r="3"/>
+   <circle cx="356" cy="152" r="3"/><circle cx="374" cy="152" r="3"/>
+  </g>
+  <path d="M446 48H552M446 100H552M446 152H522"/>
+  <path d="M374 100C374 142 410 142 410 152" stroke="#fbbf24" stroke-width="2" opacity=".9"/>
+ </g>
+ <path fill="url(#sl-spot)" d="M-1400 0H1620V200H-1400Z"/>
  <!-- Database cylinder (left-back) -->
  <g transform="translate(-14 6)">
   <ellipse cx="86" cy="146" rx="44" ry="15" fill="#06314c"/>
@@ -10,14 +49,10 @@
   <ellipse cx="86" cy="66" rx="44" ry="15" fill="#fff1cf" stroke="#075985" stroke-width="3"/>
  </g>
  <!-- Unlocked padlock (right-front) -->
- <!-- Open shackle -->
  <path fill="none" stroke="#06314c" stroke-width="11" stroke-linecap="round" d="M126 98V66A24 24 0 0 1 174 66V74" transform="translate(5 6)"/>
  <path fill="none" stroke="#fff1cf" stroke-width="11" stroke-linecap="round" d="M126 98V66A24 24 0 0 1 174 66V74"/>
- <!-- Lock body shadow -->
  <rect x="108" y="98" width="84" height="70" rx="11" fill="#06314c" transform="translate(6 6)"/>
- <!-- Lock body -->
  <rect x="108" y="98" width="84" height="70" rx="11" fill="#fbbf24"/>
- <!-- Keyhole -->
  <circle cx="150" cy="126" r="10" fill="#0c243c"/>
  <path fill="#0c243c" d="M145 131H155L159 152H141Z"/>
 </svg>

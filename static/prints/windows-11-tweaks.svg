@@ -1,6 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#1b75d0" d="M-460 0H680V200H-460Z"/>
- <path fill="#0f4c92" d="M-460 170Q-180 170 0 155Q90 140 135 65Q160 22 220 0H680V200H-460Z"/>
+ <defs>
+  <linearGradient id="w11-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#145eb0"/>
+   <stop offset="50%" stop-color="#1970cb"/>
+   <stop offset="100%" stop-color="#0d4382"/>
+  </linearGradient>
+  <pattern id="w11-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+   <path d="M28 0H0V28" fill="none" stroke="#7cc0ff" stroke-width=".7" opacity=".16"/>
+  </pattern>
+  <radialGradient id="w11-spot" cx="110" cy="100" r="560" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#061f40" stop-opacity="0"/>
+   <stop offset="45%" stop-color="#061f40" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#051733" stop-opacity="0.68"/>
+  </radialGradient>
+ </defs>
+ <!-- Cobalt backdrop + subtle OS schematic grid -->
+ <path fill="url(#w11-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="url(#w11-grid)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Sweeping darker wave band -->
+ <path fill="#0d468a" opacity=".68" d="M-1400 162Q-520 176 0 154Q92 140 138 64Q166 20 226 0H1620V200H-1400Z"/>
+ <!-- Left & right ghosted desktop settings panels & toggle tracks (visible on wide desktop) -->
+ <g fill="none" stroke="#8ec8ff" stroke-width="1.5" opacity=".24">
+  <!-- Left schematic panel -->
+  <rect x="-340" y="24" width="248" height="152" rx="10"/>
+  <path d="M-340 52H-92"/>
+  <circle cx="-322" cy="38" r="3.5"/><circle cx="-308" cy="38" r="3.5"/><circle cx="-294" cy="38" r="3.5"/>
+  <rect x="-316" y="72" width="120" height="8" rx="4"/>
+  <rect x="-166" y="68" width="44" height="16" rx="8"/>
+  <circle cx="-130" cy="76" r="5" fill="#8ec8ff"/>
+  <rect x="-316" y="106" width="96" height="8" rx="4"/>
+  <rect x="-166" y="102" width="44" height="16" rx="8"/>
+  <circle cx="-158" cy="110" r="5" fill="#8ec8ff"/>
+  <rect x="-316" y="140" width="142" height="8" rx="4"/>
+  <rect x="-166" y="136" width="44" height="16" rx="8"/>
+  <circle cx="-130" cy="144" r="5" fill="#8ec8ff"/>
+  <!-- Far left hint panel -->
+  <rect x="-620" y="42" width="236" height="118" rx="10" opacity=".65"/>
+  <path d="M-620 68H-384" opacity=".65"/>
+  <!-- Right schematic panel -->
+  <rect x="312" y="24" width="248" height="152" rx="10"/>
+  <path d="M312 52H560"/>
+  <rect x="336" y="72" width="84" height="44" rx="6"/>
+  <rect x="434" y="72" width="102" height="44" rx="6"/>
+  <path d="M336 138H472M336 154H430"/>
+  <rect x="492" y="136" width="44" height="16" rx="8"/>
+  <circle cx="528" cy="144" r="5" fill="#8ec8ff"/>
+  <!-- Far right hint panel -->
+  <rect x="604" y="42" width="236" height="118" rx="10" opacity=".65"/>
+  <path d="M604 68H840" opacity=".65"/>
+ </g>
+ <!-- Subtle spotlight framing center 4-pane hero -->
+ <path fill="url(#w11-spot)" d="M-1400 0H1620V200H-1400Z"/>
  <!-- Window 4-pane grid shadow -->
  <g fill="#092952" transform="translate(6 7)">
   <rect x="38" y="34" width="66" height="60" rx="6"/>

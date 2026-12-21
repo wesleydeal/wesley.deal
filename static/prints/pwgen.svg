@@ -1,5 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#f36646" d="M-460 0H680V200H-460Z"/>
+ <defs>
+  <linearGradient id="pw-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#d94e32"/>
+   <stop offset="50%" stop-color="#f36646"/>
+   <stop offset="100%" stop-color="#b83820"/>
+  </linearGradient>
+  <radialGradient id="pw-spot" cx="110" cy="100" r="600" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#591529" stop-opacity="0"/>
+   <stop offset="48%" stop-color="#591529" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#451020" stop-opacity="0.62"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#pw-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Subtle tumbling ghosted dice faces across left and right desktop wings -->
+ <g fill="none" stroke="#fff1cf" stroke-width="2" opacity=".2">
+  <!-- Left wing dice -->
+  <g transform="rotate(14 -260 88)">
+   <rect x="-306" y="42" width="92" height="92" rx="16"/>
+   <circle cx="-282" cy="66" r="6" fill="#fff1cf"/><circle cx="-238" cy="110" r="6" fill="#fff1cf"/>
+  </g>
+  <g transform="rotate(-16 -124 134)">
+   <rect x="-164" y="94" width="80" height="80" rx="14"/>
+   <circle cx="-142" cy="116" r="5" fill="#fff1cf"/><circle cx="-124" cy="134" r="5" fill="#fff1cf"/><circle cx="-106" cy="152" r="5" fill="#fff1cf"/>
+  </g>
+  <g transform="rotate(-10 -418 118)" opacity=".65">
+   <rect x="-458" y="78" width="80" height="80" rx="14"/>
+   <circle cx="-418" cy="118" r="6" fill="#fff1cf"/>
+  </g>
+  <!-- Right wing dice -->
+  <g transform="rotate(18 358 112)">
+   <rect x="314" y="68" width="88" height="88" rx="16"/>
+   <circle cx="338" cy="92" r="5.5" fill="#fff1cf"/><circle cx="378" cy="92" r="5.5" fill="#fff1cf"/>
+   <circle cx="338" cy="132" r="5.5" fill="#fff1cf"/><circle cx="378" cy="132" r="5.5" fill="#fff1cf"/>
+  </g>
+  <g transform="rotate(-14 504 78)">
+   <rect x="462" y="36" width="84" height="84" rx="15"/>
+   <circle cx="484" cy="58" r="5" fill="#fff1cf"/><circle cx="524" cy="58" r="5" fill="#fff1cf"/>
+   <circle cx="484" cy="78" r="5" fill="#fff1cf"/><circle cx="524" cy="78" r="5" fill="#fff1cf"/>
+   <circle cx="484" cy="98" r="5" fill="#fff1cf"/><circle cx="524" cy="98" r="5" fill="#fff1cf"/>
+  </g>
+  <g transform="rotate(11 642 124)" opacity=".65">
+   <rect x="602" y="84" width="80" height="80" rx="14"/>
+   <circle cx="624" cy="106" r="5" fill="#fff1cf"/><circle cx="660" cy="142" r="5" fill="#fff1cf"/>
+  </g>
+ </g>
+ <!-- Subtle passphrase slot dashes along top/bottom margins -->
+ <g stroke="#792544" stroke-width="2" stroke-linecap="round" opacity=".24">
+  <path d="M-380 28H-340M-326 28H-286M-272 28H-232M340 174H380M394 174H434M448 174H488"/>
+ </g>
+ <path fill="url(#pw-spot)" d="M-1400 0H1620V200H-1400Z"/>
  <g transform="rotate(-22 110 100)">
   <rect x="31" y="28" width="120" height="120" rx="21" fill="#792544"/>
   <rect x="26" y="19" width="120" height="120" rx="21" fill="#fff1cf"/>

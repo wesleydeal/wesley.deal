@@ -1,6 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#3f825b" d="M-460 0H680V200H-460Z"/>
- <path fill="#26593d" d="M-460 178Q-180 178 0 165Q92 150 132 76Q162 24 220 0H680V200H-460Z"/>
+ <defs>
+  <linearGradient id="lc-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#2c6646"/>
+   <stop offset="50%" stop-color="#3c7d57"/>
+   <stop offset="100%" stop-color="#1f4a32"/>
+  </linearGradient>
+  <pattern id="lc-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+   <circle cx="12" cy="12" r="1.1" fill="#a7e3bd" opacity=".2"/>
+  </pattern>
+  <radialGradient id="lc-spot" cx="110" cy="100" r="600" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#0f291a" stop-opacity="0"/>
+   <stop offset="48%" stop-color="#0f291a" stop-opacity="0.12"/>
+   <stop offset="100%" stop-color="#0a1f13" stop-opacity="0.68"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#lc-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="url(#lc-dots)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="#235439" opacity=".75" d="M-1400 178Q-380 178 0 165Q92 150 132 76Q162 24 220 0H1620V200H-1400Z"/>
+ <!-- Reverse-proxy routing lines & ghosted chat bubbles across desktop wings -->
+ <g fill="none" stroke="#9fe0b9" stroke-width="1.5" opacity=".26">
+  <!-- Left chat flow -->
+  <rect x="-350" y="34" width="138" height="44" rx="12"/>
+  <path d="M-328 52H-240M-328 64H-266"/>
+  <rect x="-276" y="100" width="154" height="52" rx="12"/>
+  <path d="M-254 120H-152M-254 134H-186"/>
+  <path d="M-212 56H-86L-50 92H18" stroke-dasharray="5 5"/>
+  <circle cx="-86" cy="56" r="4" fill="#9fe0b9"/>
+  <!-- Right chat / SSO flow -->
+  <rect x="304" y="38" width="152" height="48" rx="12"/>
+  <path d="M326 56H426M326 70H392"/>
+  <rect x="366" y="108" width="144" height="48" rx="12"/>
+  <path d="M388 126H482M388 140H446"/>
+  <path d="M204 88H276L304 62" stroke-dasharray="5 5"/>
+  <circle cx="276" cy="88" r="4" fill="#9fe0b9"/>
+ </g>
+ <!-- Subtle golden sparks in outer wings -->
+ <g fill="#ffcc4b" opacity=".26">
+  <path d="M-126 140L-123 149L-114 152L-123 155L-126 164L-129 155L-138 152L-129 149Z"/>
+  <path d="M532 62L535 70L543 73L535 76L532 84L529 76L521 73L529 70Z"/>
+ </g>
+ <path fill="url(#lc-spot)" d="M-1400 0H1620V200H-1400Z"/>
  <!-- Back golden bubble shadow -->
  <rect x="80" y="34" width="116" height="80" rx="14" fill="#153825"/>
  <!-- Back golden bubble -->

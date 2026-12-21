@@ -1,22 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
- <path fill="#153c66" d="M-460 0H680V200H-460Z"/>
- <path fill="#0b2340" d="M-460 174Q-180 174 0 160Q90 148 136 74Q165 26 220 0H680V200H-460Z"/>
- <!-- Pruned / faded bottom backup slices -->
- <rect x="44" y="144" width="132" height="24" rx="5" fill="#234f7d" stroke="#5383b5" stroke-width="2" stroke-dasharray="6 4"/>
- <rect x="44" y="112" width="132" height="24" rx="5" fill="#2a5b8c" stroke="#6aa0d4" stroke-width="2" stroke-dasharray="6 4"/>
- <!-- Dashed cut line -->
- <path fill="none" stroke="#ff6b6b" stroke-width="3.5" stroke-dasharray="8 6" d="M20 100H200"/>
- <!-- Kept compressed archive boxes (top) -->
- <rect x="48" y="66" width="132" height="28" rx="6" fill="#07172b"/>
- <rect x="44" y="62" width="132" height="28" rx="6" fill="#d8e7f7"/>
- <rect x="48" y="34" width="132" height="28" rx="6" fill="#07172b"/>
- <rect x="44" y="30" width="132" height="28" rx="6" fill="#fff1cf"/>
- <!-- Archive zipper / latch accents -->
- <rect x="96" y="30" width="28" height="28" fill="#fbbf24"/>
- <path fill="none" stroke="#0b2340" stroke-width="3.5" stroke-linecap="round" d="M104 40H116M104 48H116"/>
- <rect x="96" y="62" width="28" height="28" fill="#3b82f6"/>
- <path fill="none" stroke="#fff1cf" stroke-width="3.5" stroke-linecap="round" d="M104 72H116M104 80H116"/>
- <!-- Small checkmark badge on kept top archive -->
- <circle cx="174" cy="44" r="16" fill="#22c55e" stroke="#0b2340" stroke-width="3"/>
- <path fill="none" stroke="#fff1cf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M167 44L172 49L182 38"/>
+ <defs>
+  <linearGradient id="p3-bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#132533"/><stop offset="50%" stop-color="#1b374a"/><stop offset="100%" stop-color="#0d1b26"/>
+  </linearGradient>
+  <pattern id="p3-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+   <path d="M24 0H0V24" fill="none" stroke="#67c296" stroke-width=".6" opacity=".14"/>
+  </pattern>
+  <radialGradient id="p3-spot" cx="110" cy="100" r="580" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stop-color="#07111a" stop-opacity="0"/><stop offset="48%" stop-color="#07111a" stop-opacity="0.14"/><stop offset="100%" stop-color="#050c12" stop-opacity="0.72"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#p3-bg)" d="M-1400 0H1620V200H-1400Z"/>
+ <path fill="url(#p3-grid)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Ghosted folder-tree branches across desktop wings -->
+ <g fill="none" stroke="#85c4e0" stroke-width="1.4" opacity=".22">
+  <path d="M-320 34V164M-320 62H-250M-320 96H-250M-320 130H-250M-320 164H-250"/>
+  <rect x="-246" y="50" width="112" height="24" rx="4"/>
+  <rect x="-246" y="84" width="112" height="24" rx="4" stroke-dasharray="5 4"/>
+  <rect x="-246" y="118" width="112" height="24" rx="4" stroke-dasharray="5 4"/>
+  <rect x="-246" y="152" width="112" height="24" rx="4"/>
+  <path d="M332 34V164M332 62H402M332 96H402M332 130H402M332 164H402"/>
+  <rect x="406" y="50" width="112" height="24" rx="4"/>
+  <rect x="406" y="84" width="112" height="24" rx="4"/>
+  <rect x="406" y="118" width="112" height="24" rx="4" stroke-dasharray="5 4"/>
+  <rect x="406" y="152" width="112" height="24" rx="4"/>
+ </g>
+ <path fill="url(#p3-spot)" d="M-1400 0H1620V200H-1400Z"/>
+ <!-- Hero: Directory Tree with Kept Compressed Rows vs. Pruned Dashed Rows -->
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <!-- Main vertical tree spine -->
+  <path d="M46 42V156M46 72H72M46 114H72M46 156H72" fill="none" stroke="#f7ecd4" stroke-width="4"/>
+  <!-- Root folder tab -->
+  <path d="M32 24H54L60 32H84V48H32Z" fill="#f5b841" stroke="#0d1b26" stroke-width="2.5"/>
+  <!-- Row 1: Kept (Recent - emerald badge + cream bar) -->
+  <rect x="76" y="58" width="108" height="28" rx="6" fill="#09131c" transform="translate(3 4)"/>
+  <rect x="76" y="58" width="108" height="28" rx="6" fill="#f7ecd4" stroke="#0d1b26" stroke-width="2.5"/>
+  <rect x="86" y="68" width="52" height="8" rx="3" fill="#1b374a"/>
+  <circle cx="166" cy="72" r="9" fill="#67c296"/>
+  <path d="M162 72L165 75L171 69" fill="none" stroke="#0d1b26" stroke-width="2.6"/>
+  <!-- Row 2: Pruned (Dashed hollow bar + vermilion snip) -->
+  <rect x="76" y="100" width="108" height="28" rx="6" fill="#132533" stroke="#6aa0c4" stroke-width="2.2" stroke-dasharray="6 4" opacity=".8"/>
+  <path d="M88 114H142" stroke="#6aa0c4" stroke-width="3.5" opacity=".5"/>
+  <circle cx="166" cy="114" r="9" fill="#f05a4f"/>
+  <path d="M162.5 110.5L169.5 117.5M169.5 110.5L162.5 117.5" stroke="#fff4e0" stroke-width="2.5"/>
+  <!-- Row 3: Kept (Annual/Monthly - gold badge + cream bar) -->
+  <rect x="76" y="142" width="108" height="28" rx="6" fill="#09131c" transform="translate(3 4)"/>
+  <rect x="76" y="142" width="108" height="28" rx="6" fill="#f5b841" stroke="#0d1b26" stroke-width="2.5"/>
+  <rect x="86" y="152" width="46" height="8" rx="3" fill="#0d1b26"/>
+  <circle cx="166" cy="156" r="9" fill="#0d1b26"/>
+  <path d="M162 156L165 159L171 153" fill="none" stroke="#f5b841" stroke-width="2.6"/>
+ </g>
 </svg>
