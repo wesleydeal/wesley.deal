@@ -1,13 +1,13 @@
 {{ define "main" }}
 <main class="page">
+  <header class="page-head">
+    <div class="page-head-copy">
+      {{ partial "breadcrumbs.html" . }}
+      <h1>404 — Page not found</h1>
+      <p class="page-sub">That path doesn’t point to anything on this site.</p>
+    </div>
+  </header>
   <article class="prose">
-    <header class="page-head">
-      <div class="page-head-copy">
-        {{ partial "breadcrumbs.html" . }}
-        <h1>404 — Page not found</h1>
-        <p class="page-sub">That path doesn’t point to anything on this site.</p>
-      </div>
-    </header>
     <p>It may have moved, been renamed, or been mistyped. You can head back to the start or jump to a section below.</p>
     <div class="hero-actions">
       <a class="hero-cta" href="/">

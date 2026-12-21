@@ -43,20 +43,20 @@
 </section>
 
 <main class="page">
-  <article class="prose">
-    <header class="page-head">
-      <div class="page-head-copy">
-        {{ partial "breadcrumbs.html" . }}
-        <h1>{{ .Title }}</h1>
-        {{ if or (not .Date.IsZero) .Params.updated }}
-        <div class="page-meta">
-          {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
-          {{ with .Params.updated }}{{- $u := time.AsTime . -}}<span>Updated <time datetime="{{ $u.Format "2006-01-02" }}">{{ $u.Format "January 2, 2006" }}</time></span>{{ end }}
-        </div>
-        {{ end }}
+  <header class="page-head">
+    <div class="page-head-copy">
+      {{ partial "breadcrumbs.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{ if or (not .Date.IsZero) .Params.updated }}
+      <div class="page-meta">
+        {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
+        {{ with .Params.updated }}{{- $u := time.AsTime . -}}<span>Updated <time datetime="{{ $u.Format "2006-01-02" }}">{{ $u.Format "January 2, 2006" }}</time></span>{{ end }}
       </div>
-    </header>
+      {{ end }}
+    </div>
+  </header>
 
+  <article class="prose">
     {{ partial "prose-content.html" . }}
 
     {{ partial "page-foot-meta.html" . }}

@@ -1,25 +1,25 @@
 {{ define "main" }}
 {{- $art := partial "illustration.html" . -}}
 <main class="page">
-  <article class="prose">
-    <header class="page-head{{ if $art }} page-head--art{{ end }}">
-      <div class="page-head-copy">
-        {{ partial "breadcrumbs.html" . }}
-        <h1>{{ .Title }}</h1>
-        {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
-        {{ if or (not .Date.IsZero) .Params.updated .Params.series }}
-        <div class="page-meta">
-          {{ with .Params.series }}<span class="meta-series">Series: {{ . }}</span>{{ end }}
-          {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
-          {{ with .Params.updated }}{{- $u := time.AsTime . -}}<span>Updated <time datetime="{{ $u.Format "2006-01-02" }}">{{ $u.Format "January 2, 2006" }}</time></span>{{ end }}
-        </div>
-        {{ end }}
+  <header class="page-head{{ if $art }} page-head--art{{ end }}">
+    <div class="page-head-copy">
+      {{ partial "breadcrumbs.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+      {{ if or (not .Date.IsZero) .Params.updated .Params.series }}
+      <div class="page-meta">
+        {{ with .Params.series }}<span class="meta-series">Series: {{ . }}</span>{{ end }}
+        {{ if not .Date.IsZero }}<span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
+        {{ with .Params.updated }}{{- $u := time.AsTime . -}}<span>Updated <time datetime="{{ $u.Format "2006-01-02" }}">{{ $u.Format "January 2, 2006" }}</time></span>{{ end }}
       </div>
-      {{- with $art }}
-      {{ partial "page-art.html" . }}
-      {{- end }}
-    </header>
+      {{ end }}
+    </div>
+    {{- with $art }}
+    {{ partial "page-art.html" . }}
+    {{- end }}
+  </header>
 
+  <article class="prose">
     {{ partial "prose-content.html" . }}
 
     {{ partial "page-foot-meta.html" . }}

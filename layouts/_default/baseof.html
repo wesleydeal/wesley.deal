@@ -7,7 +7,7 @@
 {{ partial "favicon.html" . }}
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Bold.woff2" as="font" type="font/woff2" crossorigin>
-{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/site.css") (resources.Get "css/rework.css") | resources.Concat "css/rework-bundle.css" | minify | fingerprint }}
+{{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/site.css") | resources.Concat "css/site-bundle.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
 {{ range .AlternativeOutputFormats -}}
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
