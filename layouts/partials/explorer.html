@@ -19,7 +19,7 @@
     <nav class="tree" aria-label="Site navigation">
       <a class="tree-file tree-root" href="/" data-tree-url="/" {{ if $cur.IsHome }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-home"/></svg>
-        <span class="tree-title">home</span>
+        <span class="tree-title">Home</span>
       </a>
 
       {{- range $sec := $sections }}
@@ -31,7 +31,7 @@
           <summary class="tree-folder-row{{ if and $cur.IsSection (eq $cur.Section $sec) }} is-active{{ end }}">
             <span class="tree-chev" aria-hidden="true"><svg width="10" height="10"><use href="#ico-chev"/></svg></span>
             <svg class="t-ico" aria-hidden="true"><use href="#ico-{{ $sec }}"/></svg>
-            <a class="tree-folder-link" href="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" data-tree-url="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" {{ if and $cur.IsSection (eq $cur.Section $sec) }}aria-current="page"{{ end }}>{{ $sec }}</a>
+            <a class="tree-folder-link" href="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" data-tree-url="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" {{ if and $cur.IsSection (eq $cur.Section $sec) }}aria-current="page"{{ end }}>{{ title $sec }}</a>
           </summary>
           <ul class="tree-children">
             {{- range $pages.ByDate.Reverse }}
@@ -51,27 +51,27 @@
 
       <a class="tree-file{{ if and (eq $cur.Type "resume") (not $cur.Params.isDefault) }} is-active{{ end }}" href="/resume/" data-no-pjax {{ if $cur.Params.isDefault }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-resume"/></svg>
-        <span class="tree-title">resume</span>
+        <span class="tree-title">Resume</span>
       </a>
       <a class="tree-file" href="/ideas/" data-tree-url="/ideas/" {{ if eq $cur.RelPermalink "/ideas/" }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-ideas"/></svg>
-        <span class="tree-title">ideas</span>
+        <span class="tree-title">Ideas</span>
       </a>
       <a class="tree-file" href="/bookmarks/" data-tree-url="/bookmarks/" {{ if $isBookmarks }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-bookmarks"/></svg>
-        <span class="tree-title">bookmarks</span>
+        <span class="tree-title">Bookmarks</span>
       </a>
       <a class="tree-file" href="/uses/" data-tree-url="/uses/" {{ if eq $cur.RelPermalink "/uses/" }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-uses"/></svg>
-        <span class="tree-title">uses</span>
+        <span class="tree-title">Uses</span>
       </a>
       <a class="tree-file" href="/archive/" data-tree-url="/archive/" {{ if eq $cur.RelPermalink "/archive/" }}aria-current="page"{{ end }}>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-archive"/></svg>
-        <span class="tree-title">archive</span>
+        <span class="tree-title">Archive</span>
       </a>
       <a class="tree-file" href="/index.xml" data-no-pjax>
         <svg class="t-ico" aria-hidden="true"><use href="#ico-rss"/></svg>
-        <span class="tree-title">rss</span>
+        <span class="tree-title">RSS</span>
       </a>
     </nav>
 
