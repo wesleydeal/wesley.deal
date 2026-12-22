@@ -12,7 +12,12 @@
 {{ range .AlternativeOutputFormats -}}
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
 {{ end -}}
-{{ if eq .Type "resume" }}{{ partial "resume-head.html" . }}{{ end }}
+{{ if eq .Type "resume" }}
+  {{ partial "resume-head.html" . }}
+{{ else }}
+  {{ $print := resources.Get "css/print.css" | minify | fingerprint }}
+  <link rel="stylesheet" media="print" href="{{ $print.RelPermalink }}" integrity="{{ $print.Data.Integrity }}">
+{{ end }}
 </head>
 <body{{ if eq .Type "resume" }} class="resume-page"{{ end }}>
 <a class="skip-link" href="#stage">Skip to content</a>

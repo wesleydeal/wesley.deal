@@ -1,0 +1,94 @@
+/* Loaded for print only. The résumé has its own page layout. */
+@page { margin: 16mm 18mm; }
+
+body {
+  --paper: white;
+  --surface: white;
+  --ink: #171717;
+  --muted: #444;
+  --rule: #aaa;
+  --accent: #222;
+  --accent-2: #333;
+  font-size: 10pt;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  orphans: 3;
+  widows: 3;
+}
+
+.explorer, .exp-backdrop, .mobile-header, .pjax-bar, .skip-link,
+.page-art, .page-head--art::after, .page-foot-meta, .pager,
+.lab-showcase, .footnote-backref, .index-thumb, .hero-actions,
+.bio-card .titlebar, .cat-chev, .tb-menu-btn {
+  display: none;
+}
+
+.shell, .stage, .stage .page, .stage .prose, .stage .page-head {
+  display: block;
+  container-type: normal;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stage::before {
+  content: "wesley.deal" attr(data-url);
+  display: block;
+  color: var(--muted);
+  font-size: 9pt;
+  padding-bottom: 5pt;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12pt;
+}
+
+.stage .page-head { margin-bottom: 14pt; border: 0; }
+.stage .page-head h1 { font-size: 21pt; }
+.stage .page-meta { font-size: 9pt; }
+.prose h2 { margin: 12pt 0 5pt; font-size: 13pt; }
+.prose h2::after { display: none; }
+.prose p { margin-bottom: 8pt; }
+.prose a { color: inherit; text-decoration: underline; }
+.prose .footnote-ref { text-decoration: none; }
+.prose .footnotes { margin-top: 14pt; font-size: 9pt; }
+
+.stage::before, .page-head, h1, h2, h3, h4, .section-bar, .footnotes hr {
+  break-after: avoid;
+}
+
+figure, img, tr, .footnotes li, .index-row, .entry-grid > li {
+  break-inside: avoid;
+}
+
+.prose img { max-height: 200mm; object-fit: contain; }
+.prose table { display: table; width: 100%; overflow: visible; }
+.prose th, .prose td { padding: 4pt 6pt; }
+
+.prose pre, .prose pre code, .prose code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  box-shadow: none;
+  font-size: 9pt;
+}
+
+.prose .chroma span { color: inherit; }
+.bio-card, .cat-card, .entry-grid > li { box-shadow: none; }
+
+/* Keep the decoder's worked example without its interactive controls. */
+.decoder { margin: 8pt 0; padding: 4pt 8pt; gap: 4pt; break-inside: avoid; }
+.decoder button { display: none; }
+.decoder input, .decoder output { background: none; border: 0; padding: 0; margin: 0; }
+
+.home-page .cat-card, .bio-elsewhere .group a {
+  background: none;
+  color: var(--ink);
+  box-shadow: none;
+  border-color: var(--rule);
+}
+.entry-grid img { display: none; }
+.home-page .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 4pt; }
+.home-page .cat-card { padding: 4pt; min-height: 0; }
+.home-page .home-section { margin-top: 10pt; }
+.home-page .entry-grid a { font-size: 9pt; padding: 3pt 0; }
+.entry-meta { font-size: 8pt; margin-top: 1pt; }
