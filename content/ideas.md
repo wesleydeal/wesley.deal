@@ -8,7 +8,10 @@ title = "Ideas"
 
 ## Posts
 
-- Roll your own container orchestration? (where Kubernetes is too much and Ansible is too little)
+- Minimum Viable Infrastructure as Code (where Kubernetes is too much and Ansible is too little)
 - Insights from your access control system
 - RSS is still cool
 - Spreadsheet or Bespoke App? (the new build or buy decision)
+- btap--my first Go app
+- Your internal apps should be built with Go (unless you have a good reason to use something else)
+- You can just fix websites (custom Chrome extension are easy)
