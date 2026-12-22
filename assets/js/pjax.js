@@ -142,6 +142,33 @@
     }
   }
 
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let currentPage = location.pathname + location.search;
+
+  function animatePage(previousArt) {
+    const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const art = stage.querySelector(".page-art");
+    if (art && previousArt) {
+      // Fade the old print over the new one without exposing the background.
+      previousArt.querySelector(".outgoing-art")?.remove();
+      previousArt.classList.add("outgoing-art");
+      previousArt.setAttribute("aria-hidden", "true");
+      art.append(previousArt);
+      const fade = previousArt.animate({ opacity: [1, 0] }, { duration: 180, easing, fill: "forwards" });
+      fade.onfinish = fade.oncancel = () => previousArt.remove();
+    }
+
+    for (const part of stage.querySelectorAll(".page > :not(.page-head, script, style), .page-head-copy")) {
+      part.animate({
+        opacity: [0.85, 1],
+        transform: ["translateY(2px)", "translateY(0)"]
+      }, { duration: 160, easing });
+    }
+    if (tocWrap && !tocWrap.hidden) {
+      tocWrap.animate({ opacity: [0.75, 1] }, { duration: 130, easing });
+    }
+  }
+
   function applyHtml(html, targetUrl, push) {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const nextStage = doc.getElementById("stage");
@@ -150,6 +177,10 @@
       return;
     }
 
+    const key = targetUrl.pathname + targetUrl.search;
+    const animate = key !== currentPage && !targetUrl.hash && !reducedMotion.matches && stage.animate;
+    const previousArt = animate && window.scrollY === 0 && stage.querySelector(".page-art");
+    currentPage = key;
     stage.className = nextStage.className;
     stage.dataset.url = nextStage.dataset.url || targetUrl.pathname;
     detachNotes?.();
@@ -171,6 +202,7 @@
       if (anchor) anchor.scrollIntoView();
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
+      if (animate) animatePage(previousArt);
     }
   }
 
@@ -178,19 +210,21 @@
     const targetUrl = new URL(urlStr, location.href);
     const cacheKey = targetUrl.pathname + targetUrl.search;
 
+    activeController?.abort();
+    activeController = null;
+    stopBar();
     if (pageCache.has(cacheKey)) {
       applyHtml(pageCache.get(cacheKey), targetUrl, push);
       return;
     }
 
-    if (activeController) activeController.abort();
-    activeController = new AbortController();
-    stage.classList.add("is-loading");
+    const controller = new AbortController();
+    activeController = controller;
     startBar();
 
     try {
       const res = await fetch(targetUrl.href, {
-        signal: activeController.signal,
+        signal: controller.signal,
         headers: { "X-Requested-With": "WD-PJAX" }
       });
       if (!res.ok) {
@@ -205,8 +239,10 @@
       if (err && err.name === "AbortError") return;
       location.assign(targetUrl.href);
     } finally {
-      stage.classList.remove("is-loading");
-      stopBar();
+      if (activeController === controller) {
+        activeController = null;
+        stopBar();
+      }
     }
   }
 
@@ -264,6 +300,7 @@
   });
 
   window.addEventListener("popstate", () => {
+    if (location.pathname + location.search === currentPage) return;
     navigate(location.href, { push: false });
   });
 

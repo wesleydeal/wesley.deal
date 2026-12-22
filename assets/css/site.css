@@ -1085,11 +1085,21 @@ a.bm-title:focus-visible {
   background: var(--paper);
   display: flex;
   flex-direction: column;
-  transition: opacity 0.12s ease;
 }
 
-.stage.is-loading {
-  opacity: 0.55;
+@media (prefers-reduced-motion: no-preference) {
+  .tree-file, .tree-folder-row {
+    transition: background-color 130ms ease-out;
+  }
+}
+
+.stage .page .page-art > .outgoing-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: none;
 }
 
 .mobile-header {
