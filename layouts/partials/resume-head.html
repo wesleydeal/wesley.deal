@@ -5,6 +5,8 @@
 {{- if not .Params.listed }}
 <meta name="robots" content="noindex">
 {{- end }}
+{{ $styles := resources.Get "css/resume.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
 <script>document.documentElement.classList.add("has-js");</script>
 {{- if .Params.isDefault }}
 <script>
@@ -20,5 +22,3 @@
 })();
 </script>
 {{- end }}
-{{ $styles := resources.Get "css/resume.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">

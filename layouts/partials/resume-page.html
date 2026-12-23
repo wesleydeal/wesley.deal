@@ -4,6 +4,18 @@
 {{- $listed := where $r.variants "listed" true -}}
 {{- $isListed := .Params.listed | default false -}}
 <div class="resume-view">
+<script>
+(function(){
+  var v = document.currentScript && document.currentScript.parentElement;
+  if (!v) return;
+  var w = v.clientWidth;
+  if (w > 880) {
+    var z = Math.max(0.75, Math.min(1.3, Math.floor(((w - 32) / 816) * 20) / 20));
+    document.documentElement.style.setProperty("--zoom", String(z));
+    window.__wdResumeInitialZoom = z;
+  }
+})();
+</script>
 <div class="resume-document">
 <div class="sheet-wrap">
   {{- if and $isListed (gt (len $listed) 1) }}
@@ -230,5 +242,13 @@
     <span>Print</span>
   </button>
 </div>
+<script>
+(function(){
+  var el = document.getElementById("rb-zoom-reset");
+  if (el && typeof window.__wdResumeInitialZoom === "number") {
+    el.textContent = Math.round(window.__wdResumeInitialZoom * 100) + "%";
+  }
+})();
+</script>
 
 </div>
