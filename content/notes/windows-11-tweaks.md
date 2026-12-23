@@ -1,5 +1,6 @@
 +++
 title = "Making Windows 11 Usable"
+description = "Practical guide to making Windows 11 faster and less intrusive using Rufus/Ventoy, O&O ShutUp10, WinGet, MSEdgeRedirect, Windhawk, AltSnap, and PowerToys."
 date = 2025-03-04
 updated = 2025-06-27
 tags = ["windows", "desktop"]

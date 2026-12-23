@@ -1,5 +1,6 @@
 +++
 title = "Hosting LibreChat, a FOSS LLM chat tool, with Caddy reverse proxy and Google SSO"
+description = "Reference guide for self-hosting LibreChat on Linux with Docker, Caddy reverse proxy automatic TLS, and Google Workspace OAuth SSO."
 date = 2024-04-25
 updated = 2024-04-26
 tags = ["self-hosting", "linux", "sysadmin", "security", "ai"]

@@ -3,6 +3,7 @@ title = "Reading Seagate’s 48-bit SMART counters"
 date = 2017-09-17
 updated = 2026-12-19
 subtitle = "how I accidentally became salesman of the month"
+description = "Decode Seagate's 48-bit raw Read Error Rate and Seek Error Rate SMART counters into actual errors vs. total operations with an interactive browser calculator."
 tags = ["hardware", "sysadmin", "web"]
 +++
 

@@ -1,6 +1,7 @@
 +++
 title = "My UX Design Principles"
 subtitle = "in pursuit of the joy of computing"
+description = "Practical UX and web design principles covering performance, low-dependency builds, tactile aesthetics, accessibility, and relative color systems."
 date = 2025-07-14
 updated = 2026-12-04
 tags = ["design", "web"]

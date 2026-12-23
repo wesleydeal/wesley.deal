@@ -1,5 +1,6 @@
 +++
 title = "Scroll & middle-click with the TrackPoint"
+description = "Enable both TrackPoint scrolling and middle-click (MOUSE3) on Windows and Linux ThinkPads using LibreScroll, W10Wheel.NET, KDE Plasma, or legacy TPMiddle."
 date = 2025-06-24
 updated = 2026-12-04
 tags = ["windows", "linux", "hardware", "desktop"]

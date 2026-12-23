@@ -1,5 +1,6 @@
 +++
 title = "Fix a locked Shoretel/Mitel Director"
+description = "Recover admin access to a license-locked ShoreTel or Mitel Director by editing user license counts directly in the local MySQL database."
 date = 2020-09-15
 updated = 2025-03-04
 tags = ["sysadmin", "windows"]

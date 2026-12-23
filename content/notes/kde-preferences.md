@@ -1,5 +1,6 @@
 +++
 title = "KDE Preferences"
+description = "Personal KDE Plasma desktop preferences: Inter and JetBrains Mono fonts, Kwi terminal, Harmony 2 sounds, animations, and custom keyboard shortcuts."
 date = 2026-12-04
 draft = false
 tags = ["linux", "desktop", "design"]

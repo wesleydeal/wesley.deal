@@ -1,5 +1,6 @@
 +++
 title = "Windows 11-styled HTA dialogs"
+description = "Windows 11-styled HTML Application (HTA) notification dialog template for IT announcements, with a registry build check to target Windows 10 machines only."
 date = 2025-07-17
 tags = ["windows", "sysadmin", "web"]
 +++

@@ -1,5 +1,6 @@
 +++
 title = "Things I use and like"
+description = "Hardware, Linux and Windows software, hosting services, and everyday gear used by Wesley Deal."
 updated = 2025-07-17
 +++
 

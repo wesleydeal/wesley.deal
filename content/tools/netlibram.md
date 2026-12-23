@@ -1,5 +1,6 @@
 +++
 title = "Dice Roller for Orrex's Net Libram of Random Magical Effects"
+description = "Browser-based d10,000 dice roller and effect lookup for Orrex's Net Libram of Random Magical Effects v2.00, with roll history and wild magic rules."
 date = 2018-05-29
 updated = 2026-12-19
 tags = ["web", "tabletop"]

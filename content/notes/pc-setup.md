@@ -1,5 +1,6 @@
 +++
 title = "PC Setup Resources"
+description = "Curated checklist of Windows and Linux install ISOs, USB boot tools, browsers, extensions, and WinGet packages for setting up a fresh PC."
 date = 2025-02-12
 updated = 2025-02-12
 tags = ["windows", "linux", "desktop"]

@@ -1,5 +1,6 @@
 +++
 title = "Prune-Backups.ps1: Prune Backup Files with PowerShell"
+description = "PowerShell script to keep rolling daily, monthly, and annual backup windows with optional verified 7-Zip compression and -WhatIf dry runs."
 date = 2024-05-14
 updated = 2026-12-19
 tags = ["sysadmin", "windows", "powershell"]
