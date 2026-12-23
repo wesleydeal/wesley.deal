@@ -1,6 +1,7 @@
 baseURL = "https://wesley.deal/"
 locale = "en-us"
 title = "wesley.deal"
+enableRobotsTXT = true
 
 [security]
 allowContent = ['^text/markdown$', '^text/html$']
