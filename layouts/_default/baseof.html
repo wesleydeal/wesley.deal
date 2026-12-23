@@ -6,6 +6,7 @@
 <title>{{ if eq .Type "resume" }}{{ .Title }}{{ else if .IsHome }}Wesley Deal — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
 {{ partial "favicon.html" . }}
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Bold.woff2" as="font" type="font/woff2" crossorigin>
 {{ $styles := slice (resources.Get "css/open-sauce-two.css") (resources.Get "css/site.css") | resources.Concat "css/site-bundle.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
