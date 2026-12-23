@@ -1,14 +1,30 @@
 {{- $pctx := . -}}
 {{- if .IsHome }}{{ $pctx = .Site }}{{ end -}}
-{{- $pages := slice -}}
+{{- $rawPages := slice -}}
 {{- if or $.IsHome $.IsSection -}}
-  {{- $pages = where $pctx.RegularPages "Type" "ne" "resume" -}}
+  {{- $rawPages = where $pctx.RegularPages "Type" "ne" "resume" -}}
 {{- else -}}
-  {{- $pages = where $pctx.Pages "Type" "ne" "resume" -}}
+  {{- $rawPages = where $pctx.Pages "Type" "ne" "resume" -}}
+{{- end -}}
+{{- $pages := slice -}}
+{{- range $rawPages -}}
+  {{- if not .Date.IsZero -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
 {{- end -}}
 {{- $limit := .Site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
   {{- $pages = $pages | first $limit -}}
+{{- end -}}
+{{- $lastBuild := time.AsTime "0001-01-01T00:00:00Z" -}}
+{{- range $pages -}}
+  {{- $d := .Lastmod -}}
+  {{- if $d.IsZero -}}{{- $d = .Date -}}{{- end -}}
+  {{- with .Params.updated -}}
+    {{- $u := time.AsTime . -}}
+    {{- if $u.After $d -}}{{- $d = $u -}}{{- end -}}
+  {{- end -}}
+  {{- if $d.After $lastBuild -}}{{- $lastBuild = $d -}}{{- end -}}
 {{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -21,22 +37,52 @@
     {{- with .Site.Params.email }}
     <managingEditor>{{ . }}{{ with $.Site.Params.author }} ({{ . }}){{ end }}</managingEditor>
     {{- end }}
-    {{- if gt (len $pages) 0 }}
-    <lastBuildDate>{{ (index $pages.ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- if not $lastBuild.IsZero }}
+    <lastBuildDate>{{ $lastBuild.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     {{- end }}
     {{- with .OutputFormats.Get "RSS" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{- end }}
     {{- range $pages }}
+    {{- $pubDate := .PublishDate -}}
+    {{- if $pubDate.IsZero -}}{{- $pubDate = .Date -}}{{- end -}}
+    {{- $isInteractiveTool := and (eq .Section "tools") (gt (len (findRE `(?i)<(script|form|input|fieldset|button)\b` .Content 1)) 0) -}}
+    {{- $desc := "" -}}
+    {{- if $isInteractiveTool -}}
+      {{- with .Params.subtitle -}}
+        {{- $desc = printf "<p>%s</p>" (htmlEscape .) -}}
+      {{- else -}}
+        {{- with .Params.description -}}
+          {{- $desc = printf "<p>%s</p>" (htmlEscape .) -}}
+        {{- else -}}
+          {{- $clean := .Content | replaceRE `(?is)<script\b[^>]*>.*?</script>` "" | replaceRE `(?is)<noscript\b[^>]*>.*?</noscript>` "" | replaceRE `(?is)<link\b[^>]*>` "" -}}
+          {{- $firstP := findRE `(?is)<p\b[^>]*>.*?</p>` $clean 1 -}}
+          {{- if gt (len $firstP) 0 -}}
+            {{- $desc = index $firstP 0 -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $desc = printf "%s<p><a href=%q>Use the interactive tool on %s</a></p>" $desc .Permalink (htmlEscape $.Site.Title) -}}
+    {{- else -}}
+      {{- $widgetNote := printf "<p><a href=%q>Use the interactive widget on %s</a></p>" .Permalink (htmlEscape $.Site.Title) -}}
+      {{- $desc = .Content | replaceRE `(?is)<script\b[^>]*>.*?</script>` "" | replaceRE `(?is)<noscript\b[^>]*>.*?</noscript>` "" | replaceRE `(?is)<link\b[^>]*>` "" | replaceRE `(?is)<form\b[^>]*>.*?</form>` $widgetNote | replaceRE `(?is)<fieldset\b[^>]*>.*?</fieldset>` $widgetNote | strings.TrimSpace -}}
+      {{- if eq .Section "lab" -}}
+        {{- $desc = printf "%s<p><a href=%q>View the interactive demo on %s</a></p>" $desc .Permalink (htmlEscape $.Site.Title) -}}
+      {{- end -}}
+      {{- if and (not $desc) (eq .Kind "term") -}}
+        {{- $n := len .Pages -}}
+        {{- $desc = printf "<p>%d %s tagged %s.</p>" $n (cond (eq $n 1) "entry" "entries") (htmlEscape .Title) -}}
+      {{- end -}}
+    {{- end }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
-      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <pubDate>{{ $pubDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       {{- with $.Site.Params.email }}
       <author>{{ . }}{{ with $.Site.Params.author }} ({{ . }}){{ end }}</author>
       {{- end }}
       <guid>{{ .Permalink }}</guid>
-      <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+      <description>{{ $desc | transform.XMLEscape | safeHTML }}</description>
     </item>
     {{- end }}
   </channel>
