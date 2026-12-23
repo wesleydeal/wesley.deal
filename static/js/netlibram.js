@@ -2,8 +2,8 @@
   "use strict";
 
   const root = document.getElementById("netlibram");
-  if (!root || root.dataset.bound === "1") return;
-  root.dataset.bound = "1";
+  if (!root || root._nlBound) return;
+  root._nlBound = true;
 
   const card = document.getElementById("nl-card");
   const idEl = document.getElementById("nl-id");

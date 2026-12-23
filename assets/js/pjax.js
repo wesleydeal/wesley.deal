@@ -184,6 +184,7 @@
     stage.className = nextStage.className;
     stage.dataset.url = nextStage.dataset.url || targetUrl.pathname;
     detachNotes?.();
+    stage.dispatchEvent(new CustomEvent("wd:pjax:before-swap"));
     stage.innerHTML = nextStage.innerHTML;
     document.title = doc.title || document.title;
 

@@ -1,4 +1,8 @@
 (() => {
+  window.__pwgenAbort?.abort();
+  const ac = new AbortController();
+  window.__pwgenAbort = ac;
+
   const batchSize = 30;
   const guessesPerSecond = 340.1e9;
   const uint32Range = 2 ** 32;
@@ -178,10 +182,20 @@
     if (event.detail === 0) generateBatch();
   });
   generate.addEventListener("blur", stop);
-  window.addEventListener("blur", stop);
+  ac.signal.addEventListener("abort", stop, { once: true });
+  window.addEventListener("blur", stop, { signal: ac.signal });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
-  });
+  }, { signal: ac.signal });
+
+  const stage = document.getElementById("stage");
+  if (stage) {
+    stage.addEventListener("wd:pjax:before-swap", () => {
+      stop();
+      ac.abort();
+      if (window.__pwgenAbort === ac) delete window.__pwgenAbort;
+    }, { once: true, signal: ac.signal });
+  }
 
   results.addEventListener("click", async (event) => {
     const button = event.target.closest("button");
