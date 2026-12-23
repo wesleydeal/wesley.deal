@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if eq .Type "resume" }}{{ .Title }}{{ else if .IsHome }}Wesley Deal — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+{{- $desc := .Params.description | default .Params.subtitle | default .Params.hint -}}
+{{- if and (not $desc) (eq .Kind "term") -}}
+  {{- $desc = printf "Entries tagged %s on %s." .Title .Site.Title -}}
+{{- else if and (not $desc) (eq .Kind "taxonomy") -}}
+  {{- $desc = printf "All %s on %s." (.Title | lower) .Site.Title -}}
+{{- else if and (not $desc) .IsPage -}}
+  {{- $summary := .Summary | plainify | strings.TrimSpace | replaceRE `\s+` " " -}}
+  {{- if $summary -}}{{- $desc = $summary | truncate 160 -}}{{- end -}}
+{{- end -}}
+{{- $desc = $desc | default .Site.Params.description -}}
+<title>{{ if eq .Type "resume" }}{{ .Title }}{{ else if .IsHome }}Wesley Deal — {{ .Site.Title }}{{ else if eq .Kind "term" }}Tag: {{ .Title }} — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- if or (eq .Kind "taxonomy") (eq .Kind "term") }}
+<meta name="robots" content="noindex, follow">
+{{- end }}
 {{ partial "favicon.html" . }}
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/open-sauce-two/OpenSauceTwo-SemiBold.woff2" as="font" type="font/woff2" crossorigin>

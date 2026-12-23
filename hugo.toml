@@ -3,12 +3,16 @@ locale = "en-us"
 title = "wesley.deal"
 enableRobotsTXT = true
 
+[frontmatter]
+lastmod = ['updated', 'lastmod', 'date', 'publishDate']
+
 [security]
 allowContent = ['^text/markdown$', '^text/html$']
 
 [params]
 author = "Wesley Deal"
 email = "hello@wesley.deal"
+description = "Personal site of Wesley Deal, Information Systems Engineer — notes on servers, networks, lean software, and web experiments."
 defaultPalette = "gmk-jamon"
 # Sidebar header options: alpenglow, bauhaus, guilloche, halftone,
 # low-orbit, punch-card, skyline, sunset-circuit
@@ -28,3 +32,9 @@ tag = "tags"
 home = ["HTML", "RSS"]
 section = ["HTML", "RSS"]
 page = ["HTML"]
+
+[[cascade]]
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    kind = '{taxonomy,term}'
