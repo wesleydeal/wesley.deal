@@ -1,9 +1,12 @@
 {{- $tags := .GetTerms "tags" -}}
 {{- $target := .RelPermalink -}}
+{{- $noSlash := strings.TrimSuffix "/" $target -}}
+{{- $escaped := replaceRE `([.+*?^$()\[\]{}|\\])` `\$1` $noSlash -}}
+{{- $pattern := printf `%s/?(?:[#?)"'\s]|$)` $escaped -}}
 {{- $slug := path.Base $target -}}
 {{- $backlinks := slice -}}
 {{- range where .Site.RegularPages "RelPermalink" "ne" $target -}}
-  {{- if or (strings.Contains .RawContent $target) (strings.Contains .RawContent (printf "(%s.md)" $slug)) -}}
+  {{- if or (and $noSlash (gt (len (findRE $pattern .RawContent 1)) 0)) (strings.Contains .RawContent (printf "(%s.md)" $slug)) -}}
     {{- $backlinks = $backlinks | append . -}}
   {{- end -}}
 {{- end -}}
