@@ -42,7 +42,6 @@ tags = ["web", "tabletop"]
 - [Mojobob](https://mojobob.com/roleplay/campaign/10kFX/index.html)
 - [Dave Anhorn](https://chartopia.d12dev.com/chart/561/)
 - [perchance](https://perchance.org/random-magical-effect)
-- [randomagic](https://randomagic.glitch.me/)
 
 ## About the Libram
 
@@ -50,7 +49,7 @@ All content on this page, including the spells and the following paragraphs, are
 
 ### First things first!
 
-This list describes 10,000 Chaos Bursts, which may be thought of as eruptions of disorder resulting from poorly controlled magic use. The reader is encouraged to substitute more a mellifluous term in place of "Chaos Burst" if so inclined, but that ís what I'm calling them
+This list describes 10,000 Chaos Bursts, which may be thought of as eruptions of disorder resulting from poorly controlled magic use. The reader is encouraged to substitute more a mellifluous term in place of "Chaos Burst" if so inclined, but that is what I'm calling them
 
 ### What's changed in this edition?
 
@@ -64,21 +63,21 @@ Writing this edition, I deliberately included a handful of pop-culture reference
 
 My wit remains just as dazzling, of course, and it shines from every single entry on the list. Beyond that, other features remain basically the same as in the original edition.
 
-Once again I have used the pronouns "he," "him," and "his" throughout the list, but this is intended to save space rather than as a commentary on sex as it pertaisn to chaos bursts. As before, one shouldn't infer a "boys only" attitude from this; female spellcasters can unleash chaos just as readily as their male counterparts.
+Once again I have used the pronouns "he," "him," and "his" throughout the list, but this is intended to save space rather than as a commentary on sex as it pertains to chaos bursts. As before, one shouldn't infer a "boys only" attitude from this; female spellcasters can unleash chaos just as readily as their male counterparts.
 
-Another aspect that is largely the same is the description of area-affecting Bursts; the list still uses the terms "nearby," "here," "in the area," and the like. If a range is not specified, the Gamemaster should assume an arbitrary distance large enough to be interesting but not so large as to be world-shattering. unless otherwise stated, all area-affecting Bursts should be assumed to originate from or center upon the intended spell's intended target point. The terms "target point" and "spell's target point" are used interchangeably.
+Another aspect that is largely the same is the description of area-affecting Bursts; the list still uses the terms "nearby," "here," "in the area," and the like. If a range is not specified, the Gamemaster should assume an arbitrary distance large enough to be interesting but not so large as to be world-shattering. Unless otherwise stated, all area-affecting Bursts should be assumed to originate from or center upon the intended spell's intended target point. The terms "target point" and "spell's target point" are used interchangeably.
 
 ### Why do Chaos Bursts happen?
 
-Some would suggest that casting a spell is analogous to going to a faucet for a drink of water. A conventional mage is like a normal person. He holds his glass beneath the spigot, turns on the tap, fills his glass to the desired level, and turns off the top. Simple, efficient, and orderly. However, the wild mage doesn't work that way. Instead, he smashes the spigot with a hammer, tries to catch as much water as he wants in his glass, and then tries to reseal the ruptured faucet. Complicated, inefficient, and chaotic. And very likely to get the wild mage soaked in the process. So it is with magic. Instead of opening a precise channel for magical energy, the wild mage tears a gaping hole in reality and hopes to get a paritcular effect. If he can reseal the hole, great. If not, the result is a Chaos Burst.
+Some would suggest that casting a spell is analogous to going to a faucet for a drink of water. A conventional mage is like a normal person. He holds his glass beneath the spigot, turns on the tap, fills his glass to the desired level, and turns off the top. Simple, efficient, and orderly. However, the wild mage doesn't work that way. Instead, he smashes the spigot with a hammer, tries to catch as much water as he wants in his glass, and then tries to reseal the ruptured faucet. Complicated, inefficient, and chaotic. And very likely to get the wild mage soaked in the process. So it is with magic. Instead of opening a precise channel for magical energy, the wild mage tears a gaping hole in reality and hopes to get a particular effect. If he can reseal the hole, great. If not, the result is a Chaos Burst.
 
 ### What happened to the spell I tried to cast?
 
-In the previous edition I suggested that the intended spell be allowed to function unless directly contradicted by the Burst. I now feel this approach to be floawed and propsoe an alternative: the chance that a spell succeeds despite a Burst is equal to 10% per caster level minus 5% per level of the spell. Thus a 5th level mage who triggers a Burst when casting fireball has a 10% per caster level minus 5% per level of the spell. Thus a 5th level mage who triggers a Burst when casting fireball has a 35% (that is , (5 x 10) - (3 x 5)) chance to succeed. Otherwise, the spell fails and is lost from memory. Feel free to devise similar methods as you see fit.
+In the previous edition I suggested that the intended spell be allowed to function unless directly contradicted by the Burst. I now feel this approach to be flawed and propose an alternative: the chance that a spell succeeds despite a Burst is equal to 10% per caster level minus 5% per level of the spell. Thus a 5th level mage who triggers a Burst when casting fireball has a 35% (that is, (5 x 10) - (3 x 5)) chance to succeed. Otherwise, the spell fails and is lost from memory. Feel free to devise similar methods as you see fit.
 
 ### Can conventional mages cause Chaos Bursts?
 
-Sure! In addition to Wild Magic regions, normal mages can cause Bursts if they are disrupted during the casting of a normal spell. Though unlikely at low levels, higher-power spells can wreak havoc if not properly cast. To represent this, consider that a miscast spell has a percent chance equal to the square of one plus its level to cause a Burst. That is, a 1st level spell has a 4% (1+1)2 chance, but a 9th level spell has a 100% (9+1)^2 chance. This can be modified by the mage’s level or some similar value, as determined by the GM.
+Sure! In addition to Wild Magic regions, normal mages can cause Bursts if they are disrupted during the casting of a normal spell. Though unlikely at low levels, higher-power spells can wreak havoc if not properly cast. To represent this, consider that a miscast spell has a percent chance equal to the square of one plus its level to cause a Burst. That is, a 1st level spell has a 4% (1+1)^2 chance, but a 9th level spell has a 100% (9+1)^2 chance. This can be modified by the mage’s level or some similar value, as determined by the GM.
 
 ### Do I get a Saving Throw?
 
@@ -88,7 +87,7 @@ This is up to the GM, but I’d suggest against it for the most part. Unless the
 
 In general, if no duration is specified, then a Burst should be considered permanent until dispelled. Alternatively, it may be appropriate for a Burst to persist for as long as the intended spell would have done, or one round per caster level—whichever is greater. A third possibility is to roll dice to determine the Burst’s duration in turns, hours, days, weeks, or whatever. Yet another option is to assume that the Burst will last until some apparently random condition is met, (a brief list of possible conditions is provided at the end of this document). However, if a Burst has an explicit duration, then it should be assumed that nothing short of divine intervention or a full Wish can cancel the effect before that time. Similarly, if a Burst has an instantaneous duration but a permanent effect, such as 1d10 of the target’s fingers vanishing, then the effect can’t be Dispelled per se; the target might be Healed, but there is no lingering magical effect to Dispel, so other remedies must be sought. As in the previous edition, any effort to dispel a Burst should be considered at least as difficult as an attempt to dispel magic cast by a mage twice the level of the caster who triggered the Burst.
 
-Also, it must be noted that many Bursts produce a beneficial effect in exchange for a heavy price; if the price is negated, then the benefit should also be negated. For example, fit he cater becomes immune to disease by cutting off his thumbs, then he should lose that immunity if his thumbs are restored.
+Also, it must be noted that many Bursts produce a beneficial effect in exchange for a heavy price; if the price is negated, then the benefit should also be negated. For example, if the caster becomes immune to disease by cutting off his thumbs, then he should lose that immunity if his thumbs are restored.
 
 ### Some of these are cool, but some are just downright silly. What gives?
 
@@ -108,15 +107,15 @@ Upon reviewing version 1.20, I found that duplication was much more widespread t
 
 ### What else is this list good for?
 
-While intended for determining Choas Bursts, the table serves equally well in generating the effects of a Wand of Wonder or any similarly chaotic magical disaster. If the rolled BUrst refers to an "intended spell effect," then the GM should determine how this applies, either choosing a spell at random from the character's repertoire or simply rerolling the effect.
+While intended for determining Chaos Bursts, the table serves equally well in generating the effects of a Wand of Wonder or any similarly chaotic magical disaster. If the rolled Burst refers to an "intended spell effect," then the GM should determine how this applies, either choosing a spell at random from the character's repertoire or simply rerolling the effect.
 
 ### What about Gamemaster's option other than that?
 
-GM's option should be exercised only if a Burst would so imbalance a campaign that it becomes unenjoyable. In an attempt to introduce a real quality of randomness to wild magic, this table presents a broad range of effects. In modifying a die roll in favor of one outcome or another, the Gm runs the risk of excluding randomness from the game. Therefore, I recommend that the resultant effect be used without modification whenver possible. I elaborate on this point a little later.
+GM's option should be exercised only if a Burst would so imbalance a campaign that it becomes unenjoyable. In an attempt to introduce a real quality of randomness to wild magic, this table presents a broad range of effects. In modifying a die roll in favor of one outcome or another, the GM runs the risk of excluding randomness from the game. Therefore, I recommend that the resultant effect be used without modification whenever possible. I elaborate on this point a little later.
 
 ### Additional Notes on the Adjudication of Chaos Bursts
 
-Nothing is gained by excessive literalism in interpreting a Burst result; if a Burst calls for the caster’s waterskin to be filled with squid eggs, but the caster carries a canteen, then by all means make the Burst affect his canteen instead. This isn’t a blanket justification forarbitrarily zany interpretation of results, but it should make the Bursts more generally applicable.
+Nothing is gained by excessive literalism in interpreting a Burst result; if a Burst calls for the caster’s waterskin to be filled with squid eggs, but the caster carries a canteen, then by all means make the Burst affect his canteen instead. This isn’t a blanket justification for arbitrarily zany interpretation of results, but it should make the Bursts more generally applicable.
 
 Careful handling by the GM still makes all the difference. Many Bursts have no immediately discernible effect; it would be a great loss to the players to reveal the nature of the effect before it is actually manifest in the course of play. For this reason, spells whose primary purpose is to identify a Burst prematurely should be forbidden, or at least tightly constrained. Sure, a full Wish spell might work, but anything less than that should have at best a very low probability of success. The same goes for “Dispel Chaos Burst” or the like; if the whole point of wild magic is to embrace the dangers and benefits of chaos, then where’s the fun in establishing a bunch of safety nets and escape clauses? Such fail-safes should be avoided. Or let your players try to use them, each time triggering another Burst until they catch on and abandon the pursuit.
 

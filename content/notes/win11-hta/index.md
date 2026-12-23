@@ -74,7 +74,7 @@ And the code:
 	var shell = new ActiveXObject("WScript.Shell");
 	var strBuild = shell.RegRead("HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\CurrentBuild");
 	var buildNum = parseInt(strBuild, 10);
-	if (!isNaN(buildNum) && buildNum >= 322000) {
+	if (!isNaN(buildNum) && buildNum >= 22000) {
 	  window.close();
 	}
 	window.resizeTo(500,245);

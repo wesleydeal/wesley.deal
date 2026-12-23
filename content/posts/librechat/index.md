@@ -138,7 +138,7 @@ Add the following:
 After saving and completing the consent screen setup, return to the **Credentials** page, click **CREATE CREDENTIALS**, and create an Oauth client ID. You’ll want to set it as a Web application named LibreChat with authorized origin `https://subdomain.yourdomain.com` and authorized redirect URI `https://subdomain.yourdomain.com/oauth/google/callback`. Once you click CREATE, you will receive a client ID and client secret. You’ll then add them to your `.env` file:
 
 ```sh
-nano /etc/librechat/.env
+nano /opt/librechat/.env
 ```
 
 ```sh

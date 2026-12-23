@@ -33,19 +33,19 @@ experience:
           analysis; cut anticipated hardware and Microsoft licensing costs by
           >60% with right-sized procurement
         variants:
-          devops: Own bare-metal through container lifecycle across 39 VMs on 6
+          devops: Own bare-metal through container lifecycle across 40 VMs on 6
             Hyper-V/Proxmox hosts and 3 Debian container hosts; cut physical
             footprint 45% via virtualization and Linux adoption, limiting
             Windows licensing to three EPYC all-flash hosts (~50% below
             comparable Dell/HPE quotes).
           security:
-            Overhauled legacy Windows server infrastructure (39 VMs across 6
+            Overhauled legacy Windows server infrastructure (40 VMs across 6
             hosts) via virtualization, standardized OS hardening, centralized
             patching, and Linux adoption—cutting physical server footprint 45%
             and limiting Windows licensing to three hosts.
           neteng:
             Own full-lifecycle server, storage, and network hardware from spec and
-            rack install to retirement (39 VMs across 6 hosts); cut server
+            rack install to retirement (40 VMs across 6 hosts); cut server
             footprint 45% and saved tens of thousands via three EPYC all-flash
             hosts (~50% below comparable Dell/HPE quotes) and two surveillance
             servers.
@@ -74,7 +74,7 @@ experience:
           deployments, patching, and software distribution
         variants:
           security:
-            Hardened and administer ~1,400 endpoints (Windows, macOS, iPads,
+            Hardened and administer 1,400+ endpoints (Windows, macOS, iPads,
             Chromebooks) via Group Policy, Intune, and Mosyle, enforcing
             certificate deployment, least privilege, Defender policies, and
             checksum-verified Win32 packages.
