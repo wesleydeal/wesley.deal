@@ -6,7 +6,6 @@
   const backdrop = document.getElementById("exp-backdrop");
   const closeBtn = document.getElementById("exp-close-btn");
   const tocWrap = document.getElementById("explorer-toc");
-  const tocNav = document.getElementById("explorer-toc-nav");
   const bar = document.getElementById("pjax-bar");
   if (!explorer || !stage) return;
 
@@ -71,6 +70,21 @@
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") closeMobileDrawer();
   });
+
+  const announcer = document.createElement("div");
+  announcer.className = "sr-only";
+  announcer.setAttribute("role", "status");
+  announcer.setAttribute("aria-live", "polite");
+  announcer.setAttribute("aria-atomic", "true");
+
+  function announce(text) {
+    if (!text) return;
+    if (!announcer.isConnected) document.body.appendChild(announcer);
+    announcer.textContent = "";
+    requestAnimationFrame(() => {
+      announcer.textContent = text;
+    });
+  }
 
   // Clicking a section folder link navigates via normal PJAX and expands its sibling folder
   explorer.addEventListener("click", e => {
@@ -196,12 +210,18 @@
     detachNotes = mountSidenotes(stage);
     syncTree(targetUrl.href);
     closeMobileDrawer();
+    announce(document.title);
 
     if (targetUrl.hash) {
       const anchor = document.getElementById(targetUrl.hash.slice(1));
       if (anchor) anchor.scrollIntoView();
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
+      const main = stage.querySelector("main") || stage;
+      if (!main.hasAttribute("tabindex")) {
+        main.setAttribute("tabindex", "-1");
+      }
+      main.focus({ preventScroll: true });
       if (animate) animatePage(previousArt);
     }
   }
