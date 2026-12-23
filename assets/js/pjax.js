@@ -72,17 +72,12 @@
     if (e.key === "Escape") closeMobileDrawer();
   });
 
-  // Explorer section rows: chevron toggles only; anywhere else navigates AND expands
+  // Clicking a section folder link navigates via normal PJAX and expands its sibling folder
   explorer.addEventListener("click", e => {
-    const row = e.target.closest(".tree-folder-row");
-    if (!row) return;
-    if (e.target.closest(".tree-chev")) return;
-    const link = row.querySelector(".tree-folder-link");
+    const link = e.target.closest(".tree-folder-link");
     if (!link || !shouldIntercept(link, e)) return;
-    e.preventDefault();
-    const folder = row.closest("details.tree-folder");
+    const folder = link.closest(".tree-folder-item")?.querySelector("details.tree-folder");
     if (folder) folder.open = true;
-    navigate(link.href, { push: true });
   });
 
   function normalizeTarget(urlStr) {
@@ -95,23 +90,25 @@
     const links = explorer.querySelectorAll("[data-tree-url]");
     let matched = null;
 
-    explorer.querySelectorAll(".tree-folder-row.is-active").forEach(r => r.classList.remove("is-active"));
+    explorer.querySelectorAll(".tree-folder-item.is-active").forEach(item => item.classList.remove("is-active"));
 
     for (const el of links) {
       const linkTarget = el.getAttribute("data-tree-url");
       if (linkTarget === target) {
         el.setAttribute("aria-current", "page");
         matched = el;
-        const folderRow = el.closest(".tree-folder-row");
-        if (folderRow) folderRow.classList.add("is-active");
+        if (el.classList.contains("tree-folder-link")) {
+          const folderItem = el.closest(".tree-folder-item");
+          if (folderItem) folderItem.classList.add("is-active");
+        }
       } else {
         el.removeAttribute("aria-current");
       }
     }
 
-    if (matched) {
-      const folder = matched.closest("details.tree-folder");
-      if (folder && !matched.classList.contains("tree-folder-link") && !folder.open) {
+    if (matched && !matched.classList.contains("tree-folder-link")) {
+      const folder = matched.closest(".tree-folder-item")?.querySelector("details.tree-folder");
+      if (folder && !folder.open) {
         folder.open = true;
       }
     }

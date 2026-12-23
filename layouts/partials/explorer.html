@@ -27,23 +27,27 @@
         {{- $pages := where site.RegularPages "Section" $sec -}}
         {{- $isActiveSection := and (not $cur.IsHome) (eq $cur.Section $sec) -}}
         {{- if gt (len $pages) 0 }}
-        <details class="tree-folder" name="explorer-folders" data-folder="{{ $sec }}" {{ if $isActiveSection }}open{{ end }}>
-          <summary class="tree-folder-row{{ if and $cur.IsSection (eq $cur.Section $sec) }} is-active{{ end }}">
-            <span class="tree-chev" aria-hidden="true"><svg width="10" height="10"><use href="#ico-chev"/></svg></span>
+        <div class="tree-folder-item{{ if and $cur.IsSection (eq $cur.Section $sec) }} is-active{{ end }}">
+          <details class="tree-folder" name="explorer-folders" data-folder="{{ $sec }}" {{ if $isActiveSection }}open{{ end }}>
+            <summary class="tree-folder-row" aria-label="Toggle {{ title $sec }}">
+              <span class="tree-chev" aria-hidden="true"><svg width="10" height="10"><use href="#ico-chev"/></svg></span>
+            </summary>
+            <ul class="tree-children">
+              {{- range $pages.ByDate.Reverse }}
+              {{- $slug := path.Base .RelPermalink -}}
+              <li>
+                <a class="tree-file" href="{{ .RelPermalink }}" title="{{ .Title }}" data-tree-url="{{ .RelPermalink }}" {{ if eq $cur.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>
+                  <span class="tree-slug">{{ $slug }}</span>
+                </a>
+              </li>
+              {{- end }}
+            </ul>
+          </details>
+          <a class="tree-folder-link" href="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" data-tree-url="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" {{ if and $cur.IsSection (eq $cur.Section $sec) }}aria-current="page"{{ end }}>
             <svg class="t-ico" aria-hidden="true"><use href="#ico-{{ $sec }}"/></svg>
-            <a class="tree-folder-link" href="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" data-tree-url="{{ if $secPage }}{{ $secPage.RelPermalink }}{{ else }}/{{ $sec }}/{{ end }}" {{ if and $cur.IsSection (eq $cur.Section $sec) }}aria-current="page"{{ end }}>{{ title $sec }}</a>
-          </summary>
-          <ul class="tree-children">
-            {{- range $pages.ByDate.Reverse }}
-            {{- $slug := path.Base .RelPermalink -}}
-            <li>
-              <a class="tree-file" href="{{ .RelPermalink }}" title="{{ .Title }}" data-tree-url="{{ .RelPermalink }}" {{ if eq $cur.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>
-                <span class="tree-slug">{{ $slug }}</span>
-              </a>
-            </li>
-            {{- end }}
-          </ul>
-        </details>
+            <span class="tree-title">{{ title $sec }}</span>
+          </a>
+        </div>
         {{- end }}
       {{- end }}
 
