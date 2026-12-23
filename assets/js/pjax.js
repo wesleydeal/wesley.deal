@@ -183,6 +183,7 @@
     currentPage = key;
     stage.className = nextStage.className;
     stage.dataset.url = nextStage.dataset.url || targetUrl.pathname;
+    stage.dataset.paletteDefault = nextStage.dataset.paletteDefault || "";
     detachNotes?.();
     stage.dispatchEvent(new CustomEvent("wd:pjax:before-swap"));
     stage.innerHTML = nextStage.innerHTML;
@@ -192,6 +193,7 @@
       history.pushState({ pjax: true, url: targetUrl.href }, "", targetUrl.href);
     }
 
+    window.WD_PALETTES?.init(stage.dataset.paletteDefault);
     syncToc(doc);
     runScripts(stage);
     detachNotes = mountSidenotes(stage);

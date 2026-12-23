@@ -19,6 +19,9 @@
   {{ $print := resources.Get "css/print.css" | minify | fingerprint }}
   <link rel="stylesheet" media="print" href="{{ $print.RelPermalink }}" integrity="{{ $print.Data.Integrity }}">
 {{ end }}
+{{ $palettes := resources.Get "js/palettes.js" | minify | fingerprint }}
+<script src="{{ $palettes.RelPermalink }}" integrity="{{ $palettes.Data.Integrity }}"></script>
+<script>WD_PALETTES.init("{{ .Params.palette | default .Site.Params.defaultPalette }}");</script>
 </head>
 <body{{ if eq .Type "resume" }} class="resume-page"{{ end }}>
 <a class="skip-link" href="#stage">Skip to content</a>
@@ -26,7 +29,7 @@
 <div class="pjax-bar" id="pjax-bar" aria-hidden="true"></div>
 <div class="shell">
   {{ partial "explorer.html" . }}
-  <div class="stage" id="stage" data-url="{{ .RelPermalink }}">
+  <div class="stage" id="stage" data-url="{{ .RelPermalink }}" data-palette-default="{{ .Params.palette | default .Site.Params.defaultPalette }}">
     {{- if not .IsHome }}
       <div class="mobile-header">
         {{ partial "mosaic.html" "mobile-nav" }}
@@ -43,8 +46,6 @@
     {{ block "main" . }}{{ end }}
   </div>
 </div>
-{{ $palettes := resources.Get "js/palettes.js" | minify | fingerprint }}
-<script src="{{ $palettes.RelPermalink }}" integrity="{{ $palettes.Data.Integrity }}"></script>
 <script>WD_PALETTES.mount("{{ .Params.palette | default .Site.Params.defaultPalette }}");</script>
 {{ $pjax := slice (resources.Get "js/sidenotes.js") (resources.Get "js/pjax.js") | resources.Concat "js/navigation.js" | minify | fingerprint }}
 <script src="{{ $pjax.RelPermalink }}" integrity="{{ $pjax.Data.Integrity }}" defer></script>

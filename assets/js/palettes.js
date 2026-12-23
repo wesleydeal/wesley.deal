@@ -213,6 +213,8 @@
   ];
 
   const DEFAULT_PALETTE_ID = "gmk-jamon";
+  const DEFAULT_DARK_PALETTE_ID = "slate-tangerine";
+  const STORAGE_KEY = "wd-palette";
 
   function resolvePalette(id) {
     // Preserve links to the two blue studies now combined into Royal Blue.
@@ -220,6 +222,14 @@
     return PALETTES.find(x => x.id === resolvedId)
       || PALETTES.find(x => x.id === DEFAULT_PALETTE_ID)
       || PALETTES[0];
+  }
+
+  function resolveInitialPalette(defaultId, darkDefaultId = DEFAULT_DARK_PALETTE_ID) {
+    const params = new URLSearchParams(window.location.search);
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+    return params.get("palette") || saved || (prefersDark ? darkDefaultId : (defaultId || DEFAULT_PALETTE_ID));
   }
 
   function applyPalette(id) {
@@ -247,7 +257,9 @@
     document.documentElement.dataset.palette = p.id;
     document.documentElement.dataset.paletteGroup = p.group;
     document.querySelectorAll(".wd-pal-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.id === p.id);
+      const isActive = btn.dataset.id === p.id;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-checked", String(isActive));
     });
     const activeSw = document.querySelector(".wd-pal-active-sw");
     if (activeSw) {
@@ -259,16 +271,20 @@
       toggleBtn.title = `Theme: ${p.name}`;
       toggleBtn.setAttribute("aria-label", `Change theme (current: ${p.name})`);
     }
+    const currentNameEl = document.querySelector(".wd-pal-current");
+    if (currentNameEl) {
+      currentNameEl.textContent = p.name;
+    }
   }
 
-  const STORAGE_KEY = "wd-palette";
+  function initPalette(defaultId, darkDefaultId = DEFAULT_DARK_PALETTE_ID) {
+    const initial = resolveInitialPalette(defaultId, darkDefaultId);
+    applyPalette(initial);
+    return initial;
+  }
 
-  function mountSwitcher(defaultId, darkDefaultId = "slate-tangerine") {
-    const params = new URLSearchParams(window.location.search);
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    let saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
-    const initial = params.get("palette") || saved || (prefersDark ? darkDefaultId : (defaultId || DEFAULT_PALETTE_ID));
+  function mountSwitcher(defaultId, darkDefaultId = DEFAULT_DARK_PALETTE_ID) {
+    const initial = resolveInitialPalette(defaultId, darkDefaultId);
     applyPalette(initial);
 
     const style = document.createElement("style");
@@ -387,6 +403,11 @@
         background: var(--surface);
         border-color: var(--rule);
       }
+      .wd-pal-btn:focus-visible,
+      .wd-pal-toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
       .wd-pal-btn.active {
         background: var(--accent);
         color: var(--hover-ink);
@@ -419,7 +440,7 @@
       <div class="wd-pal-col">
         <div class="wd-pal-group">${label}</div>
         ${PALETTES.filter(p => p.group === groupKey).map(p => `
-          <button class="wd-pal-btn" type="button" data-id="${p.id}">
+          <button class="wd-pal-btn" type="button" role="menuitemradio" aria-checked="false" data-id="${p.id}">
             <span class="wd-dot" style="background:linear-gradient(135deg,${p.paper} 49%,${p.accent} 51%);border-color:${p.rule}"></span>
             <span>${p.name}</span>
           </button>
@@ -430,52 +451,128 @@
     const wrap = document.createElement("div");
     wrap.className = isEmbedded ? "wd-pal-wrap wd-pal-embedded" : "wd-pal-wrap";
     wrap.innerHTML = `
-      <div class="wd-pal-drawer" role="menu">
+      <div class="wd-pal-drawer" role="menu" aria-label="Theme">
         <div class="wd-pal-head"><span>Theme</span></div>
         <div class="wd-pal-cols">
           ${renderCol("Light", "light")}
           ${renderCol("Dark", "dark")}
         </div>
       </div>
-      <button class="wd-pal-toggle" type="button" aria-expanded="false" aria-label="Change theme">
+      <button class="wd-pal-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Change theme">
         <span class="wd-dot wd-pal-active-sw"></span>
         ${isEmbedded ? '<span class="wd-pal-label">Theme</span><span class="wd-pal-current"></span>' : ""}
       </button>
     `;
     (mountTarget || document.body).appendChild(wrap);
 
-    const currentNameEl = wrap.querySelector(".wd-pal-current");
-    function syncEmbeddedLabel(id) {
-      if (!currentNameEl) return;
-      const p = resolvePalette(id);
-      if (p) currentNameEl.textContent = p.name;
+    const toggle = wrap.querySelector(".wd-pal-toggle");
+    const buttons = Array.from(wrap.querySelectorAll(".wd-pal-btn"));
+    const cols = Array.from(wrap.querySelectorAll(".wd-pal-col")).map(col =>
+      Array.from(col.querySelectorAll(".wd-pal-btn"))
+    );
+
+    function openDrawer({ focusActive = true } = {}) {
+      wrap.classList.add("open");
+      toggle.setAttribute("aria-expanded", "true");
+      if (focusActive) {
+        const activeBtn = wrap.querySelector('.wd-pal-btn[aria-checked="true"]') || buttons[0];
+        activeBtn?.focus();
+      }
     }
 
-    const toggle = wrap.querySelector(".wd-pal-toggle");
+    function closeDrawer({ returnFocus = false } = {}) {
+      if (!wrap.classList.contains("open")) return;
+      wrap.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (returnFocus) toggle.focus();
+    }
+
     toggle.addEventListener("click", e => {
       e.stopPropagation();
-      const open = wrap.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+      if (wrap.classList.contains("open")) {
+        closeDrawer();
+      } else {
+        openDrawer({ focusActive: true });
+      }
     });
-    wrap.querySelectorAll(".wd-pal-btn").forEach(btn => {
+
+    toggle.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        openDrawer({ focusActive: true });
+      }
+    });
+
+    wrap.addEventListener("keydown", e => {
+      if (!wrap.classList.contains("open")) return;
+
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeDrawer({ returnFocus: true });
+        return;
+      }
+
+      const currentIndex = buttons.indexOf(document.activeElement);
+      if (e.key === "Home") {
+        e.preventDefault();
+        buttons[0]?.focus();
+        return;
+      }
+      if (e.key === "End") {
+        e.preventDefault();
+        buttons[buttons.length - 1]?.focus();
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        const next = currentIndex < 0 ? 0 : (currentIndex + 1) % buttons.length;
+        buttons[next]?.focus();
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        const prev = currentIndex < 0 ? buttons.length - 1 : (currentIndex - 1 + buttons.length) % buttons.length;
+        buttons[prev]?.focus();
+        return;
+      }
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        if (currentIndex < 0) {
+          buttons[0]?.focus();
+          return;
+        }
+        const colIdx = cols.findIndex(col => col.includes(document.activeElement));
+        if (colIdx === -1) return;
+        const rowIdx = cols[colIdx].indexOf(document.activeElement);
+        const step = e.key === "ArrowRight" ? 1 : -1;
+        const nextCol = cols[(colIdx + step + cols.length) % cols.length];
+        nextCol[Math.min(rowIdx, nextCol.length - 1)]?.focus();
+      }
+    });
+
+    wrap.addEventListener("focusout", e => {
+      if (wrap.classList.contains("open") && e.relatedTarget && !wrap.contains(e.relatedTarget)) {
+        closeDrawer();
+      }
+    });
+
+    buttons.forEach(btn => {
       btn.addEventListener("click", e => {
         e.stopPropagation();
         applyPalette(btn.dataset.id);
-        syncEmbeddedLabel(btn.dataset.id);
         try { localStorage.setItem(STORAGE_KEY, btn.dataset.id); } catch (_) {}
-        wrap.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+        closeDrawer({ returnFocus: true });
       });
     });
+
     document.addEventListener("click", e => {
       if (!wrap.contains(e.target)) {
-        wrap.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+        closeDrawer();
       }
     });
     applyPalette(initial);
-    syncEmbeddedLabel(initial);
   }
 
-  window.WD_PALETTES = { list: PALETTES, apply: applyPalette, mount: mountSwitcher };
+  window.WD_PALETTES = { list: PALETTES, apply: applyPalette, init: initPalette, mount: mountSwitcher };
 })();
